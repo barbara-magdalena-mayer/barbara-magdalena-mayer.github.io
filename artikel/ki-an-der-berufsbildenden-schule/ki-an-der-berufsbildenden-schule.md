@@ -171,7 +171,7 @@ Nicht geht: echte Fälle oder Unterlagen aus dem Betrieb eingeben, Noten von der
 
 ## 7. Zum Ausprobieren
 
-Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](../../spiele/darf-das-in-den-chat/) entscheidest du in acht Situationen, was du einer KI gibst und was nicht. Das Beispiel ist die Pflege, die Fragen stellen sich in jedem Beruf. Eine KI redet mit und liegt nicht immer richtig. Bei jeder Entscheidung siehst du, was im Inneren passiert: wohin deine Eingabe wandert und was dort gespeichert wird.
+Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](https://barbara-magdalena-mayer.github.io/spiele/darf-das-in-den-chat/) entscheidest du in acht Situationen, was du einer KI gibst und was nicht. Das Beispiel ist die Pflege, die Fragen stellen sich in jedem Beruf. Eine KI redet mit und liegt nicht immer richtig. Bei jeder Entscheidung siehst du, was im Inneren passiert: wohin deine Eingabe wandert und was dort gespeichert wird.
 
 ## Quellen
 
