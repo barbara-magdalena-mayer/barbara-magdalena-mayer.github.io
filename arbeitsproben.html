@@ -53,6 +53,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #d4a373;outline-offset:2p
 .copied{font-size:.85rem;color:var(--green)}
 footer{font-size:.8rem;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px}
 footer a{color:var(--green)}
+.werkstatt-idee{display:flex;flex-direction:column;gap:12px;text-align:left;margin:8px 0 18px}
+.werkstatt-idee section{display:flex;flex-direction:column;gap:12px}
+.werkstatt-idee h2{font-family:"Literata",Georgia,serif;font-size:1.4rem;margin:0;line-height:1.2}
+.werkstatt-idee p{margin:0}
+.drei{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:12px;counter-reset:d}
+.drei li{counter-increment:d;background:#fff;border:1px solid rgba(36,56,44,.15);border-radius:14px;padding:14px 16px 14px 56px;position:relative;font-size:1.05rem;line-height:1.45}
+.drei li::before{content:counter(d);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:#b04e6b;color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.drei b{display:block;font-size:1.1rem;margin-bottom:2px}
+p.note{font-size:1rem;opacity:.8}
+.werkstatt-idee a{color:#2f5240}
 </style>
 <link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus-rund.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
 </head>
@@ -63,6 +73,21 @@ footer a{color:var(--green)}
   <span class="eyebrow">Raum 2 · Bildungswissenschaft und KI · Das Plus ist die KI</span>
   <h1>Spielwerkstatt</h1>
   <p class="lead">Lernspiele und Prototypen zu Lernen, Arbeit und KI. Am Beispiel Pflege, auf alle Berufe anwendbar.</p>
+
+  <section class="werkstatt-idee" aria-labelledby="h-lab">
+    <p>Meine Lernspiele laufen im Browser, ohne Anmeldung. Jedes beginnt bei dem, was man schon kann, und führt Schritt für Schritt zu dem, was das Fach verlangt. Ich nenne das <a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#optimum">Lernen am Optimum</a>.</p>
+<section aria-labelledby="h-lab">
+    <span class="eyebrow">Ein dritter Lernort ohne Kamera</span>
+    <h2 id="h-lab">Wie ein Skills Lab. Nur ohne Kamera.</h2>
+    <p>Im Skills Lab übt man Pflege in nachgestellten Situationen. Anders als im Demoraum läuft dort oft eine Kamera mit, und eine dritte Person schaut zu. Danach schaut man gemeinsam hin und spricht darüber, was man getan hat.</p>
+    <p>Meine Lernspiele sind auch so ein Übungsraum: ein dritter Lernort zwischen Schule und Praxis. Aber du übst allein, und es bleibt privat. Darum gibt es keine Kamera. Drei Dinge treten an ihre Stelle:</p>
+    <ol class="drei">
+      <li><b>Leitplanken</b>Das Spiel führt dich Schritt für Schritt durch den Fall.</li>
+      <li><b>Rückfragen</b>Das Spiel fragt: Warum? Und es stellt eine andere Antwort daneben, oft von einer KI, die sich irren kann.</li>
+      <li><b>Rückschau</b>Du schaust danach selbst auf deine Antworten und Begründungen zurück, manchmal zusammen mit einer KI, die auch irren kann. Das ist mein Ersatz für Kamera und Nachbesprechung.</li>
+    </ol>
+    <p class="note">Was du schreibst, bleibt in deinem Browser. Niemand sonst sieht es.</p>
+  </section>
 
   <ul class="links">
     <li class="group">Ganz neu</li>
@@ -88,5 +113,6 @@ footer a{color:var(--green)}
 </main>
 
 <style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="./" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus-rund.svg" alt=""></span></a>
+<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
 </body>
 </html>

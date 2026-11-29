@@ -77,6 +77,16 @@ a.card:hover{border-color:var(--pink)}
 .contact small{font-weight:400;color:var(--muted);font-size:.85rem}
 .mail{font-family:var(--mono);font-size:.85rem;color:var(--muted);user-select:all;word-break:break-all}
 .copied{font-size:.85rem;color:var(--green)}
+.card.frei{border:2px solid #9cc7a8}
+.card.frei .tag{color:var(--green)}
+.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.dl{font-size:.95rem;font-weight:600;text-decoration:none;color:var(--green);border:1px solid #9cc7a8;background:#e3f1e7;border-radius:10px;padding:6px 12px}
+.beginnen{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.grund-chips{display:flex;flex-wrap:wrap;gap:8px}
+.grund-chips a{font-size:.95rem;background:#e3f1e7;color:var(--green);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600}
+.grund-chips a:hover{background:#c3d6c5}
+.beginnen-l{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.beginnen-h{font-weight:600;font-size:1rem}
 .flur{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 4px 16px #24382c33;background:#2b2a33}
 .flur .tuer{cursor:pointer;outline:none}
 .flur .glow{opacity:0;transition:opacity .35s}
@@ -123,6 +133,21 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     </div>
   </header>
 
+  <section class="beginnen" aria-labelledby="h-beginnen">
+    <span class="eyebrow">Hier beginnen</span>
+    <h2 id="h-beginnen">Worum es mir geht</h2>
+    <p>Die Ideen, auf denen alles aufbaut, in einfacher Sprache. Tipp ein Thema an.</p>
+    <nav class="grund-chips" aria-label="Grundlagen"><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#was-ich-mache">Digitale dritte Lernorte</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#ki">Die KI, die irren darf</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#pflegetheorie">Pflegetheorie</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#henderson">Virginia Henderson</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#kww">Kraft · Wille · Wissen</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#peplau">Hildegard Peplau</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#optimum">Das zweigeteilte Optimum</a><a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#arbeiten">Die Arbeitsproben</a></nav>
+    <div class="beginnen-l"><a class="btn" href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html">Alle Grundlagen lesen →</a><a class="beginnen-h" href="https://barbara-magdalena-mayer.github.io/artikel/optimum-zwei-seiten/">Handreichung: Die Idee hinter meinen Lernfällen</a></div>
+  </section>
+
+  <section aria-labelledby="h-frei">
+    <span class="eyebrow">Kostenlos für dich</span>
+    <h2 id="h-frei">Zum Herunterladen und Weitergeben</h2>
+    <p>Diese Sachen sind frei. Lesen, herunterladen, weiterempfehlen. Ganze Unterrichtspakete gibt es im Fundus auf Anfrage.</p>
+    <div class="cards"><div class="card frei"><span class="tag">Kostenlos</span><h3>Acht Schritte für schwere Tage im Beruf</h3><p>Handreichung mit dem Fürsorge-Kompass. Dazu gibt es das Spiel mit den Brillen.</p><div class="dls"><a class="dl" href="https://barbara-magdalena-mayer.github.io/artikel/psychische-gesundheit-im-pflegeberuf/">Lesen</a><a class="dl" href="https://barbara-magdalena-mayer.github.io/artikel/psychische-gesundheit-im-pflegeberuf/psychische-gesundheit-im-pflegeberuf.pdf" download>PDF herunterladen</a><a class="dl" href="https://barbara-magdalena-mayer.github.io/fuersorge-kompass.html">Zum Spiel</a></div></div><div class="card frei"><span class="tag">Kostenlos</span><h3>Deine Schule will KI nutzen. Was ist erlaubt?</h3><p>Handreichung zu Datenschutz, Schweigepflicht und KI-Regeln an berufsbildenden Schulen.</p><div class="dls"><a class="dl" href="https://barbara-magdalena-mayer.github.io/artikel/ki-an-der-berufsbildenden-schule/">Lesen</a><a class="dl" href="https://barbara-magdalena-mayer.github.io/artikel/ki-an-der-berufsbildenden-schule/ki-an-der-berufsbildenden-schule.pdf" download>PDF herunterladen</a><a class="dl" href="https://barbara-magdalena-mayer.github.io/spiele/darf-das-in-den-chat/">Zum Spiel</a></div></div><div class="card frei"><span class="tag">Kostenlos</span><h3>Probestunden für deinen Unterricht</h3><p>Aus jedem Thema im Fundus eine ganze Stunde zum Herunterladen. Frei für den eigenen Unterricht.</p><div class="dls"><a class="dl" href="https://barbara-magdalena-mayer.github.io/fundus.html#h-pakete">Zu den Probestunden</a></div></div></div>
+  </section>
+
   <section aria-labelledby="h-raeume">
     <span class="eyebrow">Zwei Räume</span>
     <h2 id="h-raeume">Was interessiert dich gerade?</h2>
@@ -159,35 +184,8 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     
     <div class="cards tueren">
       <a class="card tuer1" href="https://barbara-magdalena-mayer.github.io/fundus.html"><span class="tag">Raum 1 · Bildungswissenschaft und Pflege</span><h3>Fundus Pflegebildung</h3><p>Folien, Ablaufgerüste und Arbeitsblätter für den Unterricht. Nach Themen geordnet. Wächst mit.</p><span class="go">Eintreten →</span></a>
-      <a class="card night" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html"><span class="tag">Raum 2 · Bildungswissenschaft und KI</span><h3>Spielwerkstatt</h3><p>Das Plus ist die KI. Lernspiele im Browser, mit einer KI, die sich irren kann.</p><span class="go">Eintreten →</span></a>
+      <a class="card night" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html"><span class="tag">Raum 2 · Bildungswissenschaft und KI</span><h3>Spielwerkstatt</h3><p>Das Plus ist die KI. Lernspiele im Browser: ein dritter Lernort wie ein Skills Lab. Statt Kamera schaust du selbst auf deine Begründungen zurück, manchmal mit einer KI, die sich irren kann.</p><span class="go">Eintreten →</span></a>
     </div>
-  </section>
-
-  <section aria-labelledby="h-was">
-    <span class="eyebrow">Raum 2 · Spielwerkstatt</span>
-    <h2 id="h-was">Keine Folienwüste. Ausprobieren.</h2>
-    <p>Meine Lernspiele laufen im Browser, ohne Anmeldung. Jedes beginnt bei dem, was man schon kann, und führt Schritt für Schritt zu dem, was das Fach verlangt. Ich nenne das <a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#optimum">Lernen am Optimum</a>.</p>
-    <div class="cards">
-      <a class="card night" href="https://barbara-magdalena-mayer.github.io/spiele/ueberleitung/"><span class="tag">Ganz neu · Lernspiel</span><h3>Was kommt beim Pflegedienst an?</h3><p>Eine Entlassung aus zwei Blickwinkeln: erst auf der Station, dann im ambulanten Pflegedienst. Mit einem Blick ins Innere des digitalen Formulars.</p><span class="go">Spiel starten →</span></a>
-      <a class="card" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html"><span class="tag">Lernspiele für die Pflegebildung</span><h3>Fälle aus dem Pflegealltag</h3><p>Wunden messen, Werte dokumentieren, Daten schützen. Ich zeige auch, was im Inneren des Computers passiert, mit ein wenig Python.</p><span class="go">Alle Arbeitsproben →</span></a>
-      <div class="card"><span class="tag">In jedem Spiel</span><h3>Eine KI, die sich irren kann</h3><p>Sie klingt sicher und liegt trotzdem manchmal falsch. Man lernt, ihr mit Begründung zu widersprechen. Das ist für mich das Plus.</p></div>
-      <a class="card" href="https://barbara-magdalena-mayer.github.io/spiele/glossar/"><span class="tag">Lernjournal</span><h3>Mein mitwachsendes Glossar</h3><p>Ich lerne selbst mit. Jedes neue Wort aus Spielen, Berichten und Studium kommt dazu, einfach erklärt.</p><span class="go">Zum Glossar →</span></a>
-      <a class="card" href="https://barbara-magdalena-mayer.github.io/artikel/ki-an-der-berufsbildenden-schule/"><span class="tag">Handreichung</span><h3>Eine Schule will KI nutzen. Was ist erlaubt?</h3><p>Datenschutz, Schweigepflicht und EU-KI-Verordnung, verständlich und mit Checklisten.</p><span class="go">Lesen →</span></a>
-      <a class="card" href="https://barbara-magdalena-mayer.github.io/spiele/lernlinie/"><span class="tag">Für jeden Beruf</span><h3>Deine Lernlinie</h3><p>Was hat dich bis hierher gebracht? Stationen, Kraftquellen und ein nächstes Ziel.</p><span class="go">Ausprobieren →</span></a>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-lab">
-    <span class="eyebrow">Ein Übungsraum ohne Kamera</span>
-    <h2 id="h-lab">Wie ein Skills Lab. Nur ohne Kamera.</h2>
-    <p>Im Skills Lab übt man Pflege in nachgestellten Situationen. Oft läuft eine Kamera mit. Danach schaut man gemeinsam hin und spricht darüber, was man getan hat.</p>
-    <p>Meine Lernspiele sind auch so ein Übungsraum: ein dritter Lernort zwischen Schule und Praxis. Aber du übst allein, und es bleibt privat. Darum gibt es keine Kamera. Drei Dinge treten an ihre Stelle:</p>
-    <ol class="drei">
-      <li><b>Leitplanken</b>Das Spiel führt dich Schritt für Schritt durch den Fall.</li>
-      <li><b>Rückfragen</b>Das Spiel fragt: Warum? Und es stellt eine andere Antwort daneben, oft von einer KI, die sich irren kann.</li>
-      <li><b>Rückschau</b>Du siehst deine eigenen Begründungen noch einmal und vergleichst sie mit meiner Antwort. So beobachtest du dich selbst.</li>
-    </ol>
-    <p class="note">Was du schreibst, bleibt in deinem Browser. Niemand sonst sieht es.</p>
   </section>
 
   <section aria-labelledby="h-ich">
@@ -222,5 +220,6 @@ document.getElementById('copy').addEventListener('click',function(){
   try{navigator.clipboard.writeText(t).then(function(){c.textContent='Kopiert';c.hidden=false;setTimeout(function(){c.hidden=true},2000)},fallback)}catch(e){fallback()}
 });
 </script>
+<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
 </body>
 </html>
