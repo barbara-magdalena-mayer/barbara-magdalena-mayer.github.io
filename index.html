@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Barbara Magdalena Mayer · Lernspiele für die Pflegebildung</title>
-<meta name="description" content="Ich baue Lernspiele für die Pflegebildung. Darin übt man, was im Alltag zählt, und prüft eine KI, die sich irren kann. Krankenschwester und Bildungswissenschaftlerin.">
+<title>Barbara Magdalena Mayer · Unterricht und Lernspiele für die Pflegebildung</title>
+<meta name="description" content="Ich baue Unterricht und Lernspiele für die Pflegebildung: einen Fundus mit Unterrichtsmaterial, das mitwächst, und Lernspiele mit einer KI, die sich irren kann. Krankenschwester und Bildungswissenschaftlerin.">
 <link rel="canonical" href="https://barbara-magdalena-mayer.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Barbara Magdalena Mayer · Lernspiele für die Pflegebildung">
-<meta property="og:description" content="Lernspiele für die Pflegebildung. Darin übt man, was im Alltag zählt, und prüft eine KI, die sich irren kann.">
+<meta property="og:title" content="Barbara Magdalena Mayer · Unterricht und Lernspiele für die Pflegebildung">
+<meta property="og:description" content="Unterrichtsmaterial, das mitwächst, und Lernspiele mit einer KI, die sich irren kann. Für die Pflegebildung.">
 <meta property="og:url" content="https://barbara-magdalena-mayer.github.io/">
 <meta property="og:image" content="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus-1200.png">
 <meta property="og:locale" content="de_DE">
@@ -77,6 +77,20 @@ a.card:hover{border-color:var(--pink)}
 .contact small{font-weight:400;color:var(--muted);font-size:.85rem}
 .mail{font-family:var(--mono);font-size:.85rem;color:var(--muted);user-select:all;word-break:break-all}
 .copied{font-size:.85rem;color:var(--green)}
+.flur{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 4px 16px #24382c33;background:#2b2a33}
+.flur .tuer{cursor:pointer;outline:none}
+.flur .glow{opacity:0;transition:opacity .35s}
+.flur .tuer:hover .glow,.flur .tuer:focus-visible .glow{opacity:.18}
+.flur .schild{transform-box:fill-box;transform-origin:50% 0;transition:transform .3s}
+.flur .tafel:hover .schild,.flur .tafel:focus-visible .schild{transform:rotate(-2deg) translateY(-4px)}
+.flur .tuer:focus-visible .chip rect,.flur .tafel:focus-visible .schild>rect:first-child{stroke:#d4a373;stroke-width:6}
+@media(prefers-reduced-motion:reduce){.flur .glow,.flur .schild{transition:none}}
+.bildnachweis{font-size:.8rem;color:var(--muted);font-family:var(--mono);margin-top:-8px}
+.klein-hinweis{font-size:1rem;color:var(--muted)}
+.tueren .card{min-height:190px;padding:22px}
+.tueren h3{font-size:1.5rem}
+.card.tuer1{background:var(--green);border-color:var(--green);color:#fff}
+.card.tuer1 p{color:#dcebe2}.card.tuer1 .tag{color:#ffd1df}.card.tuer1 .go{color:#fff}
 .end{background:var(--night);color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
 .end h2{color:#fff}
 .end p{color:#cfe7e2}
@@ -92,16 +106,16 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
 <link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus-rund.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
 </head>
 <body>
-<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Alles hier sind Arbeitsproben.</b> Texte und vereinfachte Modelle, um zu verstehen und Einblick zu bekommen. Keine Beratung, keine fertigen Produkte.</p>
+
 <main class="wrap">
 
   <header class="hero">
     <div class="hero-text">
       <img class="plus-mark" src="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus.svg" alt="BM+, Logo von Barbara Magdalena Mayer" width="115" height="44">
       <span class="eyebrow">Barbara Magdalena Mayer · Krankenschwester und Bildungswissenschaftlerin</span>
-      <h1>Ich baue Lernspiele für die Pflegebildung.</h1>
-      <p class="lead">Darin übt man, was im Alltag zählt. Und man prüft eine KI, die sich irren kann.</p>
-      <a class="btn" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Arbeitsproben ansehen →</a>
+      <h1>Ich baue Unterricht und Lernspiele für die Pflegebildung.</h1>
+      <p class="lead">Zwei Räume: Unterrichtsmaterial, das mitwächst. Und Lernspiele, in denen man eine KI prüft, die sich irren kann.</p>
+      <p class="ki-hinweis">Alles hier ist von mir entworfen. Ich arbeite mit KI-Unterstützung: beim Programmieren, bei Texten und bei Bildern.</p>
     </div>
     <div class="people">
       <figure class="pf"><img class="foto" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-portraet.webp" alt="Porträt von Barbara Magdalena Mayer: Frau mit Brille, braunen Haaren und grauer Bluse" width="480" height="480"><figcaption>KI-bearbeitetes Porträt</figcaption></figure>
@@ -109,8 +123,48 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     </div>
   </header>
 
+  <section aria-labelledby="h-raeume">
+    <span class="eyebrow">Zwei Räume</span>
+    <h2 id="h-raeume">Was interessiert dich gerade?</h2>
+    <p class="klein-hinweis">Klick auf die Tür oder auf die Tafel.</p>
+    <svg class="flur" viewBox="0 0 1600 534" role="group" aria-labelledby="flur-t" xmlns="http://www.w3.org/2000/svg">
+      <title id="flur-t">Abends im Klinikflur: eine offene Zimmertür und daneben eine rosa Tafel an der Wand</title>
+      <image href="bilder/flur-nachtdienst.webp" x="0" y="0" width="1600" height="534"/>
+      <a class="tuer" href="https://barbara-magdalena-mayer.github.io/fundus.html" aria-label="Raum 1: Bildungswissenschaft und Pflege. Fundus Pflegebildung betreten">
+        <rect class="glow" x="380" y="0" width="680" height="534" fill="#fff3d6"/>
+        <rect x="168" y="84" width="124" height="134" rx="6" fill="#2f5240"/>
+        <text x="230" y="150" text-anchor="middle" font-family="Literata, Georgia, serif" font-size="64" font-weight="600" fill="#fff">1</text>
+        <text x="230" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="17" fill="#fff">FUNDUS</text>
+        <g class="chip"><rect x="560" y="430" width="330" height="54" rx="27" fill="#2f5240"/><text x="725" y="465" text-anchor="middle" font-family="Source Sans 3, system-ui, sans-serif" font-size="24" font-weight="600" fill="#fff">Fundus Pflegebildung →</text></g>
+      </a>
+      <a class="tuer tafel" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html" aria-label="Raum 2: Bildungswissenschaft und KI. Spielwerkstatt betreten">
+        <g class="schild">
+          <rect x="1104" y="56" width="266" height="352" rx="4" fill="#f2a7ad"/>
+          <rect x="1104" y="56" width="266" height="352" rx="4" fill="#000" opacity=".06"/>
+          <circle cx="1237" cy="70" r="6" fill="#c98c90"/>
+          <text font-family="Literata, Georgia, serif" fill="#2b1f22">
+            <tspan x="1237" y="128" text-anchor="middle" font-size="25" font-weight="600">2 · Spielwerkstatt</tspan>
+            <tspan x="1237" y="166" text-anchor="middle" font-size="20">Das Plus ist die KI.</tspan>
+          </text>
+          <line x1="1132" y1="190" x2="1342" y2="190" stroke="#2b1f22" stroke-opacity=".3" stroke-width="2"/>
+          <text font-family="Literata, Georgia, serif" font-size="26" fill="#2b1f22">
+            <tspan x="1134" y="240">– ausprobieren</tspan>
+            <tspan x="1134" y="285">– entscheiden</tspan>
+            <tspan x="1134" y="330">– begründen</tspan>
+          </text>
+          <text x="1237" y="386" text-anchor="middle" font-family="Source Sans 3, system-ui, sans-serif" font-size="20" font-weight="600" fill="#8a3a52">Hinein →</text>
+        </g>
+      </a>
+    </svg>
+    
+    <div class="cards tueren">
+      <a class="card tuer1" href="https://barbara-magdalena-mayer.github.io/fundus.html"><span class="tag">Raum 1 · Bildungswissenschaft und Pflege</span><h3>Fundus Pflegebildung</h3><p>Folien, Ablaufgerüste und Arbeitsblätter für den Unterricht. Nach Themen geordnet. Wächst mit.</p><span class="go">Eintreten →</span></a>
+      <a class="card night" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html"><span class="tag">Raum 2 · Bildungswissenschaft und KI</span><h3>Spielwerkstatt</h3><p>Das Plus ist die KI. Lernspiele im Browser, mit einer KI, die sich irren kann.</p><span class="go">Eintreten →</span></a>
+    </div>
+  </section>
+
   <section aria-labelledby="h-was">
-    <span class="eyebrow">Was ich mache</span>
+    <span class="eyebrow">Raum 2 · Spielwerkstatt</span>
     <h2 id="h-was">Keine Folienwüste. Ausprobieren.</h2>
     <p>Meine Lernspiele laufen im Browser, ohne Anmeldung. Jedes beginnt bei dem, was man schon kann, und führt Schritt für Schritt zu dem, was das Fach verlangt. Ich nenne das <a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#optimum">Lernen am Optimum</a>.</p>
     <div class="cards">
