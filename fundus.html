@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fundus Pflegebildung · Barbara Magdalena Mayer</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Raum „Bildungswissenschaft und Pflege“: Fundus Pflegebildung (Nov. 2026). Gleiche Schriften und Farben wie die Startseite. */
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/literata-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/literata-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+:root{
+  --bg:#faeef1; --ink:#24382c; --muted:#5e5459; --line:#ead5db;
+  --green:#2f5240; --pink:#b04e6b; --pink-dark:#8a3a52; --night:#0b1214; --teal:#7cc7bc; --surface:#ffffff;
+  --display:"Literata",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --plus:#ff0a69;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+.wrap{width:min(760px,100%);margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible{outline:3px solid #d4a373;outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.9rem)}
+h2{font-size:1.6rem}
+p{margin:0;max-width:62ch}
+p.bmm-probe{max-width:none}
+/* Kopf */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:14px;min-width:0}
+.plus-mark{display:block;height:44px;width:auto;align-self:flex-start}
+.lead{font-size:1.2rem;color:var(--muted)}
+.lead b{color:var(--ink)}
+.people{display:flex;align-items:flex-end;gap:10px}
+.people img{display:block;height:auto}
+.foto{width:150px;aspect-ratio:1;max-width:100%;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 14px #24382c22}
+.figur{width:96px}
+.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pf figcaption{font-size:.72rem;color:var(--muted);font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;text-decoration:none;font-weight:600;font-size:1.05rem;background:var(--night);color:#fff;border-radius:14px;padding:14px 22px;box-shadow:0 3px 0 #2c3e43}
+.btn:hover{transform:translateY(-1px)}
+.btn.pink{background:var(--pink);box-shadow:0 3px 0 var(--pink-dark)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.people{order:-1}.foto{width:104px}.figur{width:76px}}
+/* Abschnitte */
+section{display:flex;flex-direction:column;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
+a.card:hover{border-color:var(--pink)}
+.card h3{font-family:var(--display);font-size:1.2rem;margin:0;line-height:1.25}
+.card p{font-size:1rem;color:var(--muted)}
+.card .go{font-weight:600;color:var(--pink);font-size:.95rem;margin-top:auto}
+.card.night{background:var(--night);border-color:var(--night);color:#fff}
+.card.night p{color:#cfe7e2}
+.card.night .go{color:var(--teal)}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.card.night .tag{color:var(--teal)}
+.about{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 12px;font-size:.95rem}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact a,.contact button{font:inherit;font-size:1rem;font-weight:600;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.contact small{font-weight:400;color:var(--muted);font-size:.85rem}
+.mail{font-family:var(--mono);font-size:.85rem;color:var(--muted);user-select:all;word-break:break-all}
+.copied{font-size:.85rem;color:var(--green)}
+.end{background:var(--night);color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.end h2{color:#fff}
+.end p{color:#cfe7e2}
+.end .btn{background:var(--pink);box-shadow:0 3px 0 var(--pink-dark)}
+footer{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.drei{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;counter-reset:d}
+.drei li{counter-increment:d;background:#fff;border:1px solid rgba(36,56,44,.15);border-radius:14px;padding:14px 16px 14px 56px;position:relative;font-size:1.05rem;line-height:1.45}
+.drei li::before{content:counter(d);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.drei b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:2px}
+p.note{margin-top:14px;font-size:1rem;opacity:.8}
+@media(min-width:760px){.drei{grid-template-columns:repeat(3,1fr)}}
+</style>
+<style>
+.raum{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:99px;padding:5px 12px;align-self:flex-start}
+.motto{font-family:var(--display);font-size:1.15rem;color:var(--green)}
+.legende{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legende li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:1rem}
+.legende b{color:var(--ink)}
+.paket{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.paket h3{font-family:var(--display);font-size:1.35rem;margin:0;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 11px;font-size:.9rem}
+.meta span.art{background:var(--green);border-color:var(--green);color:#fff}
+.paket ul{margin:0;padding-left:1.2em}
+.paket li{margin:2px 0}
+.klein{font-size:.95rem;color:var(--muted)}
+.platz{font-size:.95rem;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.passt{display:flex;flex-wrap:wrap;gap:8px}
+.passt a{font-size:.95rem;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.passt a::before{content:"▶ ";color:var(--pink)}
+.tuer{display:flex;flex-direction:column;gap:10px;background:var(--night);color:#fff;border-radius:18px;padding:22px}
+.tuer h2{color:#fff}.tuer p{color:#cfe7e2}
+</style>
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus-rund.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
+</head>
+<body>
+<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Entwurf.</b> Alle Pakete sind Arbeitsproben und wachsen weiter.</p>
+<main class="wrap">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <img class="plus-mark" src="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus.svg" alt="BM+, Logo von Barbara Magdalena Mayer" width="115" height="44">
+    <span class="raum">Raum 1 · Bildungswissenschaft und Pflege</span>
+    <h1>Fundus Pflegebildung</h1>
+    <p class="motto">Unterrichtsmaterial, das mitwächst.</p>
+    <p class="lead">Folien, Ablaufgerüste und Arbeitsblätter für den Unterricht. Selbst erstellt, ohne Bilder und ohne Personennamen. Abbildungen aus euren Lehrbüchern fügt ihr selbst ein.</p>
+    <div class="meta"><span>Für: generalistische Pflegeausbildung, Pflegefachassistenz, Gesundheits- und Sozialberufe</span><span>Einfache Sprache, Fachbegriffe erklärt</span><span>Lernende werden mit „du“ angesprochen</span></div>
+  </header>
+
+  <section aria-labelledby="h-stufen">
+    <span class="eyebrow">So lese ich die Etiketten</span>
+    <h2 id="h-stufen">Arbeitsprobe heißt: Es wächst noch.</h2>
+    <ul class="legende">
+      <li><b>Arbeitsprobe</b> – ein Ausschnitt oder Grundgerüst.</li>
+      <li><b>Umfangreiche Arbeitsprobe</b> – ein vollständiger Ablauf, noch nicht im Unterricht erprobt.</li>
+      <li><b>Erprobtes Unterrichtsmaterial (im Aufbau)</b> – schon im Unterricht benutzt und überarbeitet.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-pakete">
+    <span class="eyebrow">Themen</span>
+    <h2 id="h-pakete">Was es schon gibt</h2>
+    <article class="paket">
+      <h3>Den Bewegungsapparat verstehen</h3>
+      <div class="meta"><span class="art">Umfangreiche Arbeitsprobe</span><span>Niveau: Grundlagen</span><span>Stand: November 2026</span><span>21 Unterrichtsstunden à 45 Minuten</span></div>
+      <ul><li>Knochen und Richtungsbegriffe am Körper</li><li>Gelenke und Muskeln</li><li>Veränderungen im Alter, Arthrose</li><li>Osteoporose</li><li>Rückblick</li></ul>
+      <p class="klein"><b>Enthalten:</b> 3 Foliensätze, Ablaufgerüst, Rückblick-Blatt</p>
+      <p class="platz">Leseprobe folgt.</p>
+      <a class="btn pink" href="mailto:barbara.magdalena.mayer@web.de?subject=Anfrage Fundus: Den Bewegungsapparat verstehen">Anfragen</a>
+    </article>
+    <article class="paket">
+      <h3>Mobilität beobachten und belastungsarm arbeiten</h3>
+      <div class="meta"><span class="art">Umfangreiche Arbeitsprobe</span><span>Niveau: Grundlagen</span><span>Stand: November 2026</span><span>20 Unterrichtsstunden à 45 Minuten</span></div>
+      <ul><li>Mobilität beobachten und Pflegebedarf erfassen</li><li>Arbeitsschutz</li><li>Rücken und Selbstfürsorge</li><li>Kinästhetik</li><li>Positionswechsel und Transfer</li></ul>
+      <p class="klein"><b>Enthalten:</b> 3 Foliensätze, Ablaufgerüst</p>
+      <p class="platz">Leseprobe folgt.</p>
+      <span class="eyebrow">Dazu passt aus der Spielwerkstatt</span>
+      <div class="passt"><a href="https://barbara-magdalena-mayer.github.io/fuersorge-kompass.html">Du kümmerst dich um andere. Wer kümmert sich um dich?</a></div>
+      <a class="btn pink" href="mailto:barbara.magdalena.mayer@web.de?subject=Anfrage Fundus: Mobilität beobachten und belastungsarm arbeiten">Anfragen</a>
+    </article>
+    <article class="paket">
+      <h3>Gehen, Hilfsmittel und Prophylaxen</h3>
+      <div class="meta"><span class="art">Umfangreiche Arbeitsprobe</span><span>Niveau: Grundlagen</span><span>Stand: November 2026</span><span>20 Unterrichtsstunden à 45 Minuten</span></div>
+      <ul><li>Gehen begleiten</li><li>Rollstuhl, Lifter und andere Hilfsmittel</li><li>Folgen von Immobilität</li><li>Kontraktur-, Thrombose- und Dekubitusprophylaxe</li><li>Pneumonieprophylaxe und Wiederholung</li></ul>
+      <p class="klein"><b>Enthalten:</b> 3 Foliensätze, Ablaufgerüst</p>
+      <p class="platz">Leseprobe folgt.</p>
+      <span class="eyebrow">Dazu passt aus der Spielwerkstatt</span>
+      <div class="passt"><a href="https://barbara-magdalena-mayer.github.io/spiele/wunde/">Wunden messen und dokumentieren</a></div>
+      <a class="btn pink" href="mailto:barbara.magdalena.mayer@web.de?subject=Anfrage Fundus: Gehen, Hilfsmittel und Prophylaxen">Anfragen</a>
+    </article>
+    <article class="paket">
+      <h3>Gesund im Pflegeberuf</h3>
+      <div class="meta"><span class="art">Umfangreiche Arbeitsprobe</span><span>Niveau: Aufbau</span><span>Stand: November 2026</span><span>40 Unterrichtsstunden à 45 Minuten</span></div>
+      <ul><li>Gesundheit und Selbstpflege</li><li>Ernährung, Arbeitsschutz und Rücken</li><li>Psychohygiene und Stress</li><li>Mobbing und Bossing</li><li>Gesundheitsprojekt</li></ul>
+      <p class="klein"><b>Enthalten:</b> Unterrichtsplan, 5 Foliensätze, 5 Arbeitsblatt-Sammlungen, Ablaufgerüst, Handout „Psychische Gesundheit in 8 Schritten“</p>
+      <p class="platz">Leseprobe folgt.</p>
+      <span class="eyebrow">Dazu passt aus der Spielwerkstatt</span>
+      <div class="passt"><a href="https://barbara-magdalena-mayer.github.io/artikel/psychische-gesundheit-im-pflegeberuf/">Acht Schritte für schwere Tage im Beruf</a><a href="https://barbara-magdalena-mayer.github.io/fuersorge-kompass.html">Du kümmerst dich um andere. Wer kümmert sich um dich?</a></div>
+      <a class="btn pink" href="mailto:barbara.magdalena.mayer@web.de?subject=Anfrage Fundus: Gesund im Pflegeberuf">Anfragen</a>
+    </article>
+    <article class="paket">
+      <h3>Kommunikation und Pflegerolle</h3>
+      <div class="meta"><span class="art">Umfangreiche Arbeitsprobe</span><span>Niveau: Grundlagen bis Aufbau</span><span>Stand: Juli 2026</span></div>
+      <ul><li>Sender und Empfänger, Watzlawick, Schulz von Thun</li><li>Grundhaltungen nach Rogers</li><li>Konflikte im Team</li><li>Kultursensibel kommunizieren</li><li>Die Pflegerolle: Goffman, Parsons, Merton, Dahrendorf, Habermas</li><li>Beziehung und innere Prozesse</li></ul>
+      <p class="klein"><b>Enthalten:</b> 30 Arbeitsblätter, Workbook, Folienskript, zwölf Übungsfälle, Transferaufgabe</p>
+      <p class="platz">Leseprobe folgt.</p>
+      <span class="eyebrow">Dazu passt aus der Spielwerkstatt</span>
+      <div class="passt"><a href="https://barbara-magdalena-mayer.github.io/ein-satz-vier-seiten.html">Ein Satz, vier Bedeutungen. Welche stimmt?</a><a href="https://barbara-magdalena-mayer.github.io/spiele/kontakt-aufnehmen/">Drei Begegnungen, die nicht laufen wie erhofft</a></div>
+      <a class="btn pink" href="mailto:barbara.magdalena.mayer@web.de?subject=Anfrage Fundus: Kommunikation und Pflegerolle">Anfragen</a>
+    </article>
+    <p class="klein">Weitere Themen entstehen. Lernkontrollen und aktuelle Fachbeiträge folgen.</p>
+  </section>
+
+  <section class="tuer" aria-labelledby="h-tuer">
+    <span class="raum" style="background:var(--pink)">Raum 2 · Bildungswissenschaft und KI</span>
+    <h2 id="h-tuer">Zur Spielwerkstatt</h2>
+    <p>Das Plus ist die KI. Lernspiele im Browser, mit einer KI, die sich irren kann.</p>
+    <a class="btn" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html" style="background:var(--pink);box-shadow:0 3px 0 var(--pink-dark)">In die Spielwerkstatt →</a>
+  </section>
+  <footer><span>Stand: November 2026</span><a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#impressum">Impressum</a><a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#datenschutz">Datenschutz</a></footer>
+</main>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="./" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus-rund.svg" alt=""></span></a>
+</body>
+</html>

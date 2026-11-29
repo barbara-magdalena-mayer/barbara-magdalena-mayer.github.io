@@ -77,6 +77,10 @@ a.card:hover{border-color:var(--pink)}
 .contact small{font-weight:400;color:var(--muted);font-size:.85rem}
 .mail{font-family:var(--mono);font-size:.85rem;color:var(--muted);user-select:all;word-break:break-all}
 .copied{font-size:.85rem;color:var(--green)}
+.tueren .card{min-height:190px;padding:22px}
+.tueren h3{font-size:1.5rem}
+.card.tuer1{background:var(--green);border-color:var(--green);color:#fff}
+.card.tuer1 p{color:#dcebe2}.card.tuer1 .tag{color:#ffd1df}.card.tuer1 .go{color:#fff}
 .end{background:var(--night);color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
 .end h2{color:#fff}
 .end p{color:#cfe7e2}
@@ -99,9 +103,8 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     <div class="hero-text">
       <img class="plus-mark" src="https://barbara-magdalena-mayer.github.io/bilder/logo/bm-plus.svg" alt="BM+, Logo von Barbara Magdalena Mayer" width="115" height="44">
       <span class="eyebrow">Barbara Magdalena Mayer · Krankenschwester und Bildungswissenschaftlerin</span>
-      <h1>Ich baue Lernspiele für die Pflegebildung.</h1>
-      <p class="lead">Darin übt man, was im Alltag zählt. Und man prüft eine KI, die sich irren kann.</p>
-      <a class="btn" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Arbeitsproben ansehen →</a>
+      <h1>Ich baue Unterricht und Lernspiele für die Pflegebildung.</h1>
+      <p class="lead">Zwei Räume: Unterrichtsmaterial, das mitwächst. Und Lernspiele, in denen man eine KI prüft, die sich irren kann.</p>
     </div>
     <div class="people">
       <figure class="pf"><img class="foto" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-portraet.webp" alt="Porträt von Barbara Magdalena Mayer: Frau mit Brille, braunen Haaren und grauer Bluse" width="480" height="480"><figcaption>KI-bearbeitetes Porträt</figcaption></figure>
@@ -109,8 +112,17 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     </div>
   </header>
 
+  <section aria-labelledby="h-raeume">
+    <span class="eyebrow">Zwei Räume</span>
+    <h2 id="h-raeume">Wohin möchtest du?</h2>
+    <div class="cards tueren">
+      <a class="card tuer1" href="https://barbara-magdalena-mayer.github.io/fundus.html"><span class="tag">Raum 1 · Bildungswissenschaft und Pflege</span><h3>Fundus Pflegebildung</h3><p>Folien, Ablaufgerüste und Arbeitsblätter für den Unterricht. Nach Themen geordnet. Wächst mit.</p><span class="go">Eintreten →</span></a>
+      <a class="card night" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html"><span class="tag">Raum 2 · Bildungswissenschaft und KI</span><h3>Spielwerkstatt</h3><p>Das Plus ist die KI. Lernspiele im Browser, mit einer KI, die sich irren kann.</p><span class="go">Eintreten →</span></a>
+    </div>
+  </section>
+
   <section aria-labelledby="h-was">
-    <span class="eyebrow">Was ich mache</span>
+    <span class="eyebrow">Raum 2 · Spielwerkstatt</span>
     <h2 id="h-was">Keine Folienwüste. Ausprobieren.</h2>
     <p>Meine Lernspiele laufen im Browser, ohne Anmeldung. Jedes beginnt bei dem, was man schon kann, und führt Schritt für Schritt zu dem, was das Fach verlangt. Ich nenne das <a href="https://barbara-magdalena-mayer.github.io/grundbegriffe.html#optimum">Lernen am Optimum</a>.</p>
     <div class="cards">
