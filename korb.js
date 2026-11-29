@@ -14,7 +14,7 @@
     peplau:{t:'Peplau',s:'Beziehung in Phasen',u:G+'#t6',a:'t6'},
     optimum:{t:'Lernen am Optimum',s:'Gut handeln, in deinem Tempo',u:G+'#t7',a:'t7'},
     zweiseiten:{t:'Die Idee hinter meinen Lernfällen',s:'Handlungs- und Lernoptimum',u:U+'artikel/optimum-zwei-seiten/'},
-    acht:{t:'Acht Schritte',s:'Handreichung: schwere Tage im Beruf',u:U+'artikel/psychische-gesundheit-im-pflegeberuf/'},
+    acht:{t:'Handreichung: Acht Schritte',s:'mit dem Fürsorge-Kompass',u:U+'artikel/psychische-gesundheit-im-pflegeberuf/'},
     kischule:{t:'KI an der Schule',s:'Handreichung: Was ist erlaubt?',u:U+'artikel/ki-an-der-berufsbildenden-schule/'},
     glossar:{t:'Mein mitwachsendes Glossar',s:'Wörter von A bis Z',u:U+'spiele/glossar/'},
     lernpfad:{t:'Lernpfad Digitale Bildung',s:'Grundbegriffe in vier Teilen',u:U+'lernen-am-optimum-digitale-bildung.html'}
@@ -31,6 +31,7 @@
    +'.korb-l a.drin{background:#e3f1e7;border-color:#9cc7a8}'
    +'.korb-l a.drin::after{content:"✓";position:absolute;top:6px;right:10px;color:#2f5240;font-weight:700}'
    +'.korb-stand{font-size:.9rem;color:#2f5240;font-weight:600;margin:0}'
+   +'.korb-knopf{align-self:flex-start;display:inline-block;margin-top:4px;background:#b04e6b;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px;box-shadow:0 3px 0 #8a3a52}'
    +'.korb-wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   function zeichne(box){
@@ -40,7 +41,7 @@
     var h='<p class="korb-t">🧺 '+(alle?'Dein Korb: alle Grundlagen':'Erst verstehen, dann spielen: die Grundlagen')+'</p>'
       +'<p class="korb-u">'+(alle?'Was du gelesen hast, bekommt ein Häkchen. Das merkt sich nur dein Browser.':'Tipp eine Grundlage an und sammle sie in deinen Korb. Das merkt sich nur dein Browser.')+'</p>'
       +'<div class="korb-l">'+liste.map(function(i){var it=ITEMS[i];return '<a href="'+it.u+'" data-id="'+i+'" class="'+(k[i]?'drin':'')+'">'+it.t+'<small>'+it.s+'</small></a>'}).join('')+'</div>'
-      +'<p class="korb-stand">'+n+' von '+Object.keys(ITEMS).length+' Grundlagen im Korb'+(alle?'':' · <a href="'+G+'#korb" style="color:inherit">ganzen Korb ansehen</a>')+'</p>';
+      +'<p class="korb-stand">'+n+' von '+Object.keys(ITEMS).length+' Grundlagen im Korb'+'</p>'+(alle?'':'<a class="korb-knopf" href="'+G+'#korb">Hier geht\'s zu allen Grundlagen →</a>');
     box.classList.add('korb');box.setAttribute('role','region');box.setAttribute('aria-label','Grundlagen-Korb');box.id=box.id||(alle?'korb':'');
     box.innerHTML=h;
     box.querySelectorAll('.korb-l a').forEach(function(a){a.addEventListener('click',function(){sammle(a.getAttribute('data-id'))})});
