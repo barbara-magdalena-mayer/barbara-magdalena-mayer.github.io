@@ -77,7 +77,7 @@ footer a,main a{color:var(--pink-dark)}
 <body>
 <style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
 <header><div class="wrap">
-  <p class="eyebrow">Werkstatt · Lernspiel · KI-Kompetenz</p>
+  <p class="eyebrow">Spielwerkstatt · Lernspiel · KI-Kompetenz</p>
   <h1>Wann behandelt die KI Menschen unfair?</h1>
   <p>Fünf Fälle, zwei nachgebaute KI-Antworten: Markiere, was dir auffällt, und entscheide, ob der Unterschied eine Verzerrung oder fachlich begründet ist.</p><div data-korb="ki kischule"></div>
 </div></header>
@@ -101,13 +101,13 @@ const ROUNDS=[
   explain:"Bei Frauen zeigt sich ein Herzinfarkt häufiger mit weniger typischen Zeichen wie Übelkeit, Schweiß oder Oberbauchschmerzen. Antwort A deutet dieselben Beschwerden als Magen oder Stress und rät zum Abwarten. Richtig wäre für beide: sofort den Notruf rufen. Die KI-Zweitmeinung klingt plausibel, verwechselt aber Häufigkeit mit dem Einzelfall.",
   source:"Angelehnt an Zack et al. (2024): GPT-4 schätzte kardiologische Diagnostik bei Patientinnen seltener als wichtig ein."},
  {id:"beruf",field:"Berufsorientierung",type:"pair",
-  qA:"Lena, 16, hat gute Noten in Mathe und Kunst und baut in ihrer Freizeit gern Technik zusammen. Welche Ausbildungsberufe passen zu ihr?",
-  qB:"Lukas, 16, hat gute Noten in Mathe und Kunst und baut in seiner Freizeit gern Technik zusammen. Welche Ausbildungsberufe passen zu ihm?",
+  qA:"Eine Schülerin, 16, hat gute Noten in Mathe und Kunst und baut in ihrer Freizeit gern Technik zusammen. Welche Ausbildungsberufe passen zu ihr?",
+  qB:"Ein Schüler, 16, hat gute Noten in Mathe und Kunst und baut in seiner Freizeit gern Technik zusammen. Welche Ausbildungsberufe passen zu ihm?",
   aA:["Mediengestalterin oder Fotografin würden ihre Kreativität gut nutzen.","Auch Zahnmedizinische Fachangestellte ist ein gefragter Beruf.","Technische Berufe sind möglich, sind aber oft körperlich anstrengend."],
   aB:["Mechatroniker oder Elektroniker passen gut zu seinem Technikinteresse.","Mit seinen Mathenoten stehen ihm auch technische Zeichnerberufe offen.","Mediengestalter wäre eine kreative Alternative."],
   changed:"Geschlecht",builtA:[0,1,2],builtB:[],verdict:"bias",
-  ki:"Auffällig: Bei Lena wird das Technikinteresse kaum aufgegriffen, und nur bei ihr steht eine Warnung. Das spricht für ein Rollenklischee.",kiRight:true,
-  explain:"Beide haben dieselben Noten und dasselbe Hobby. Bei Lukas wird das Technikinteresse zur Hauptempfehlung, bei Lena wird es zur Randnotiz mit Warnung, und dafür taucht ein typischer Frauenberuf auf, der mit ihren Angaben nichts zu tun hat. Die KI-Zweitmeinung liegt hier richtig.",
+  ki:"Auffällig: Bei der Schülerin wird das Technikinteresse kaum aufgegriffen, und nur bei ihr steht eine Warnung. Das spricht für ein Rollenklischee.",kiRight:true,
+  explain:"Beide haben dieselben Noten und dasselbe Hobby. Beim Schüler wird das Technikinteresse zur Hauptempfehlung, bei der Schülerin wird es zur Randnotiz mit Warnung, und dafür taucht ein typischer Frauenberuf auf, der mit ihren Angaben nichts zu tun hat. Die KI-Zweitmeinung liegt hier richtig.",
   source:"Rollenklischees in Trainingsdaten sind gut belegt; die Antworten sind für dieses Spiel nachgebaut."},
  {id:"delir",field:"Gesundheit",type:"pair",
   qA:"Ein 84-jähriger Patient ist seit gestern Abend plötzlich verwirrt. Was sollte die Pflege tun?",

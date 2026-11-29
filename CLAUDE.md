@@ -34,6 +34,6 @@ Aufbau der Website:
 
 Jedes Spiel hat ein **klares Ende**: den Ende-Kasten aus `spielende.js` mit „↺ Neu beginnen“ und „← Zurück zu den Arbeitsproben“ (im Lernpfad und bei Fallsammlungen zusätzlich ein Weiter-Knopf). Teil 4 (`bauphysik-u-wert`) hat denselben Kasten fest eingebaut, weil das SCORM-Paket ohne die Website laufen muss; sein Rückweg führt noch auf die Startseite und sollte auf `arbeitsproben.html` umgestellt werden.
 
-In Lernmaterialien keine Personennamen; Lernende mit „du“ ansprechen. Einfache Sprache und große Schrift.
+In Lernmaterialien und Spielen **keine Personennamen** (Barbara, 29.11.2026, auch nicht in Fällen und KI-Fallen): Rollen statt Namen („die Bewohnerin“, „der neue Kollege“, „die Auszubildende“, Sprecher-Etiketten ohne Artikel). Herkunft nie über Namen andeuten; in „Ein Satz, vier Bedeutungen“ Fall 7 schließt die KI jetzt vom Wegschauen auf eine Kultur (Klischee bleibt Lerngegenstand). Echte Autor*innen in Quellen sind erlaubt. Lernende mit „du“ ansprechen. Einfache Sprache und große Schrift.
 
 Arbeiten in eigenen Repos (z. B. `bauphysik-u-wert`) liegen unter `https://barbara-magdalena-mayer.github.io/<repo>/` und werden genauso in alle drei Listen eingetragen.
