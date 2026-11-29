@@ -77,6 +77,15 @@ a.card:hover{border-color:var(--pink)}
 .contact small{font-weight:400;color:var(--muted);font-size:.85rem}
 .mail{font-family:var(--mono);font-size:.85rem;color:var(--muted);user-select:all;word-break:break-all}
 .copied{font-size:.85rem;color:var(--green)}
+.flur{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 4px 16px #24382c1f;background:#f7ecef}
+.flur .tuer{cursor:pointer;outline:none}
+.flur .blatt{transform-box:view-box;transition:transform .45s ease}
+.flur .tuer:hover .blatt,.flur .tuer:focus-visible .blatt{transform:scaleX(.45)}
+.flur .tuer:focus-visible rect[fill="transparent"]{stroke:#d4a373;stroke-width:5}
+.flur .klinke{transform-box:fill-box;transform-origin:100% 50%;transition:transform .2s}
+.flur .tuer:hover .klinke{transform:rotate(18deg)}
+@media(prefers-reduced-motion:reduce){.flur .blatt,.flur .klinke{transition:none}}
+.klein-hinweis{font-size:1rem;color:var(--muted)}
 .tueren .card{min-height:190px;padding:22px}
 .tueren h3{font-size:1.5rem}
 .card.tuer1{background:var(--green);border-color:var(--green);color:#fff}
@@ -115,6 +124,77 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
   <section aria-labelledby="h-raeume">
     <span class="eyebrow">Zwei Räume</span>
     <h2 id="h-raeume">Wohin möchtest du?</h2>
+    <p class="klein-hinweis">Klick auf eine Tür und tritt ein.</p>
+    <svg class="flur" viewBox="0 0 800 470" role="group" aria-labelledby="flur-t" xmlns="http://www.w3.org/2000/svg">
+      <title id="flur-t">Ein heller Klinikflur mit zwei halb geöffneten Türen</title>
+      <defs>
+        <clipPath id="c1"><rect x="120" y="86" width="200" height="314"/></clipPath>
+        <clipPath id="c2"><rect x="480" y="86" width="200" height="314"/></clipPath>
+        <linearGradient id="licht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="licht2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc7bc" stop-opacity=".7"/><stop offset="1" stop-color="#7cc7bc" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecef"/><stop offset="1" stop-color="#efdfe4"/></linearGradient>
+      </defs>
+      <!-- Wand, Sockel, Boden -->
+      <rect x="0" y="0" width="800" height="400" fill="url(#wand)"/>
+      <rect x="0" y="0" width="800" height="22" fill="#e8d6dc"/>
+      <g fill="#fffbe9" opacity=".9"><rect x="60" y="6" width="90" height="8" rx="4"/><rect x="355" y="6" width="90" height="8" rx="4"/><rect x="650" y="6" width="90" height="8" rx="4"/></g>
+      <rect x="0" y="388" width="800" height="12" fill="#d9c3ca"/>
+      <rect x="0" y="400" width="800" height="70" fill="#cfd8d2"/>
+      <g stroke="#bfcac3" stroke-width="2"><line x1="0" y1="430" x2="800" y2="430"/><line x1="200" y1="400" x2="140" y2="470"/><line x1="400" y1="400" x2="400" y2="470"/><line x1="600" y1="400" x2="660" y2="470"/></g>
+      <!-- Handlauf -->
+      <g><rect x="0" y="246" width="800" height="9" rx="4" fill="#b98b5e"/><rect x="0" y="255" width="800" height="3" fill="#9c7049" opacity=".5"/></g>
+      <!-- Händedesinfektion zwischen den Türen -->
+      <g transform="translate(386 150)"><rect x="0" y="0" width="28" height="56" rx="5" fill="#fff" stroke="#c9b6bd" stroke-width="2"/><rect x="6" y="8" width="16" height="22" rx="3" fill="#7cc7bc" opacity=".55"/><rect x="11" y="56" width="6" height="8" fill="#c9b6bd"/></g>
+    
+      <!-- TÜR 1: Fundus -->
+      <a class="tuer" href="https://barbara-magdalena-mayer.github.io/fundus.html" aria-label="Raum 1: Bildungswissenschaft und Pflege. Fundus Pflegebildung betreten">
+        <polygon points="120,400 320,400 380,470 70,470" fill="url(#licht)"/>
+        <rect x="108" y="74" width="224" height="326" rx="4" fill="#ffffff" stroke="#d2bdc4" stroke-width="3"/>
+        <g clip-path="url(#c1)">
+          <rect x="120" y="86" width="200" height="314" fill="#efe3d2"/>
+          <image href="spiele/kontakt-aufnehmen/zimmer-4.webp" x="40" y="86" width="470" height="314" preserveAspectRatio="xMidYMid slice"/>
+          <rect x="120" y="86" width="200" height="314" fill="#fff3d6" opacity=".12"/>
+        </g>
+        <g class="blatt" style="transform-origin:120px 240px">
+          <polygon points="120,86 196,104 196,384 120,400" fill="#e9eef0" stroke="#b9c4c8" stroke-width="2"/>
+          <polygon points="128,96 188,110 188,170 128,160" fill="#cfe2ea" opacity=".8"/>
+          <rect x="181" y="236" width="6" height="22" rx="2" fill="#7a868b"/>
+          <rect class="klinke" x="170" y="238" width="18" height="6" rx="3" fill="#5a666b"/>
+        </g>
+        <g><rect x="150" y="38" width="140" height="28" rx="6" fill="#2f5240"/><text x="220" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fff">1 · FUNDUS</text></g>
+        <rect x="108" y="30" width="224" height="440" fill="transparent"/>
+      </a>
+    
+      <!-- TÜR 2: Spielwerkstatt -->
+      <a class="tuer" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html" aria-label="Raum 2: Bildungswissenschaft und KI. Spielwerkstatt betreten">
+        <polygon points="480,400 680,400 740,470 430,470" fill="url(#licht2)"/>
+        <rect x="468" y="74" width="224" height="326" rx="4" fill="#ffffff" stroke="#d2bdc4" stroke-width="3"/>
+        <g clip-path="url(#c2)">
+          <rect x="480" y="86" width="200" height="314" fill="#0b1214"/>
+          <circle cx="600" cy="210" r="120" fill="#7cc7bc" opacity=".12"/>
+          <!-- Tisch mit Bildschirm -->
+          <rect x="540" y="292" width="140" height="10" rx="3" fill="#3a4a4e"/>
+          <rect x="552" y="302" width="8" height="98" fill="#2c3a3d"/><rect x="664" y="302" width="8" height="98" fill="#2c3a3d"/>
+          <rect x="556" y="196" width="112" height="78" rx="8" fill="#1b2a2e" stroke="#7cc7bc" stroke-width="3"/>
+          <polygon points="600,218 600,252 628,235" fill="#7cc7bc"/>
+          <rect x="604" y="274" width="16" height="18" fill="#2c3a3d"/>
+          <!-- Sprechblase der KI -->
+          <rect x="590" y="128" width="78" height="44" rx="12" fill="#ffffff" opacity=".92"/>
+          <polygon points="610,172 622,172 608,186" fill="#ffffff" opacity=".92"/>
+          <text x="629" y="156" text-anchor="middle" font-family="Literata, Georgia, serif" font-size="20" font-weight="600" fill="#2f5240">BM<tspan fill="#ff0a69" dy="-8" font-size="16">+</tspan></text>
+          <!-- Stuhl -->
+          <rect x="500" y="300" width="40" height="8" rx="3" fill="#b04e6b"/><rect x="500" y="250" width="8" height="58" rx="3" fill="#b04e6b"/><rect x="532" y="308" width="6" height="92" fill="#8a3a52"/><rect x="502" y="308" width="6" height="92" fill="#8a3a52"/>
+        </g>
+        <g class="blatt" style="transform-origin:480px 240px">
+          <polygon points="480,86 556,104 556,384 480,400" fill="#e9eef0" stroke="#b9c4c8" stroke-width="2"/>
+          <polygon points="488,96 548,110 548,170 488,160" fill="#cfe2ea" opacity=".8"/>
+          <rect x="541" y="236" width="6" height="22" rx="2" fill="#7a868b"/>
+          <rect class="klinke" x="530" y="238" width="18" height="6" rx="3" fill="#5a666b"/>
+        </g>
+        <g><rect x="500" y="38" width="160" height="28" rx="6" fill="#0b1214"/><text x="580" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fff">2 · SPIELWERKSTATT</text></g>
+        <rect x="468" y="30" width="224" height="440" fill="transparent"/>
+      </a>
+    </svg>
     <div class="cards tueren">
       <a class="card tuer1" href="https://barbara-magdalena-mayer.github.io/fundus.html"><span class="tag">Raum 1 · Bildungswissenschaft und Pflege</span><h3>Fundus Pflegebildung</h3><p>Folien, Ablaufgerüste und Arbeitsblätter für den Unterricht. Nach Themen geordnet. Wächst mit.</p><span class="go">Eintreten →</span></a>
       <a class="card night" href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html"><span class="tag">Raum 2 · Bildungswissenschaft und KI</span><h3>Spielwerkstatt</h3><p>Das Plus ist die KI. Lernspiele im Browser, mit einer KI, die sich irren kann.</p><span class="go">Eintreten →</span></a>
