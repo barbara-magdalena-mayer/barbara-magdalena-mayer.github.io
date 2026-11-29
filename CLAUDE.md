@@ -7,6 +7,10 @@
 
 Überschrift der Spielwerkstatt (Nov. 2026): **Bildungswissenschaft und KI** – „Das Plus ist die KI.“ Pflege bleibt Barbaras Beispiel und Fach.
 
+**Alles Antippbare hüpft** (Barbara, 29.11.2026): `antippen.js` ist auf jeder Seite vor `</body>` eingebunden (volle Adresse). Es markiert Links, Knöpfe und SVG-Elemente mit Zeiger-Cursor und lässt sie beim Darüberfahren, Fokus und Antippen hüpfen (CSS `translate`, stört keine vorhandenen transform-Animationen); auf Touch-Geräten hüpfen Knöpfe einmal kurz, wenn sie ins Bild kommen; „weniger Bewegung“ wird respektiert. Neue Seiten und Spiele: Skript immer einbinden.
+
+**Grundlagen-Korb** (Barbara, 29.11.2026): Spiele sollen oben einen Kasten „🧺 Erst verstehen, dann spielen: die Grundlagen“ haben, mit Links auf die passenden Abschnitte in `grundbegriffe.html` (Henderson `#t3`, Peplau `#t6`, Lernen am Optimum `#t7`) und auf die zugehörige Handreichung – wie Süßigkeiten in einem Korb einsammeln. Zuerst im Fürsorge-Kompass umgesetzt; ein durchgehender Pfad über alle Spiele ist geplant, noch nicht entschieden.
+
 **Logo „BM+“** (Nov. 2026): Initialen BM in Literata, dunkelgrün `#2f5240`, mit pinkem Plus `#ff0a69` als Hochzahl. Dateien in `bilder/logo/` (hell, dunkel, einfarbig, rund, PNG für Profilbilder). Auf jeder Seite als Browser-Symbol, rund unter der Figur (hüpft, führt zur Startseite), auf Startseite und Arbeitsproben oben statt des Worts „Plus“. Kein rotes Kreuz allein auf Weiß verwenden (Rotkreuz-Emblem ist gesetzlich geschützt).
 
 Beim Einbinden oder Ändern eines Spiels immer `CHECKLISTE.md` vollständig abarbeiten.
