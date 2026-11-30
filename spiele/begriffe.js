@@ -102,6 +102,25 @@ Object.assign(B, {
     bsp:"Du merkst, dass die KI aus dem Wort „Tagesstruktur“ einen ganzen Tagesplan erfunden hat, und widersprichst mit Begründung. Das ist KI-Kompetenz.", also:["ueberleitung","darf-das-in-den-chat","lesehilfe"]}, MA)
 });
 
+/* Aus dem Lernpfad „Lernen am Optimum: Digitale Bildung“ (Lernplattform und Lerneinheit, November 2026) */
+const LP = {datum:"November 2026", herkunft:"Lernpfad Digitale Bildung"};
+Object.assign(B, {
+  scorm: Object.assign({wort:"SCORM", f:"wechsel",
+    kurz:"Eine Regel, wie man eine Lerneinheit verpackt: als ZIP-Datei mit festem Aufbau. Dann läuft sie in fast jeder Lernplattform, zum Beispiel in Moodle oder ILIAS. Die Einheit meldet der Plattform dabei, ob du angefangen hast, wie viele Punkte du hast und ob du fertig bist. SCORM ist alt, aber noch weit verbreitet.",
+    bsp:"Eine Lerneinheit zur Außenwand wird als SCORM-Paket hochgeladen. Die Plattform zeigt danach: bestanden, 75 Punkte.", also:["klassenbuch","baukasten","uwert"]}, LP),
+  xapi: Object.assign({wort:"xAPI", f:"weg",
+    kurz:"Der jüngere Nachfolger von SCORM. Eine Lerneinheit schickt kurze Sätze über das Lernen an einen Datenspeicher, nach dem Muster „Wer – tat was – womit“. Das geht auch außerhalb einer Lernplattform, zum Beispiel aus einer App oder einem Spiel. Der Name steht für Experience API, also Schnittstelle für Lernerfahrungen.",
+    bsp:"Aus einem Lernspiel kommt die Meldung: „Die Auszubildende hat die Wundgröße gemessen.“ Der Datenspeicher sammelt solche Sätze aus vielen Quellen.", also:["baukasten"]}, LP),
+  cmi5: Object.assign({wort:"cmi5", f:"weg",
+    kurz:"Regeln, die xAPI und Lernplattform zusammenbringen. xAPI sagt nur, wie die Sätze über das Lernen aussehen. cmi5 legt zusätzlich fest, wie die Plattform eine Einheit startet, wer gerade lernt und wann eine Einheit als geschafft gilt. Das hat früher SCORM erledigt. Wer heute neue Lerneinheiten baut, soll eher cmi5 nutzen.",
+    bsp:"Eine Lernplattform startet eine Einheit nach cmi5. Die Einheit meldet ihre Ergebnisse dann als xAPI-Sätze zurück.", also:["baukasten"]}, LP)
+});
+Object.assign(SPIELE, {
+  klassenbuch:{t:"Wie Lernplattform und Lerneinheit miteinander sprechen", u:"../klassenbuch/"},
+  baukasten:{t:"Wie baut man eine Lerneinheit?", u:"../baukasten/"},
+  uwert:{t:"Deine Wand verliert Wärme. Wie viel?", u:"../../bauphysik-u-wert/"}
+});
+
 /* Fachliche oder rechtliche Definitionen mit Quelle (sinngemäß, nicht wörtlich) */
 const DEF = {
  "opensource": {
@@ -144,6 +163,27 @@ const DEF = {
   "quelle": {
    "t": "NIST Special Publication 800-145: The NIST Definition of Cloud Computing (2011)",
    "u": "https://csrc.nist.gov/pubs/sp/800/145/final"
+  }
+ },
+ "scorm": {
+  "def": "Sharable Content Object Reference Model: eine Sammlung von E-Learning-Standards, die die ADL Initiative im Jahr 2000 veröffentlicht hat. Sie regelt, wie Lerninhalte über ein gemeinsames Datenmodell und eine Schnittstelle mit der Lernplattform sprechen, wie sie als Paket von einem System ins andere wandern, wie sie beschrieben werden, damit man sie wiederverwenden kann, und in welcher Reihenfolge sie angeboten werden. Für neue Lerneinheiten empfiehlt die ADL heute xAPI und cmi5.",
+  "quelle": {
+   "t": "ADL Initiative: SCORM",
+   "u": "https://adlnet.gov/past-projects/scorm"
+  }
+ },
+ "xapi": {
+  "def": "Eine Spezifikation der ADL Initiative, die Lernleistungen über den ganzen Lernweg hinweg erfasst. Sie entstand im Projekt Tin Can und ist seit 2023 als IEEE 9274.1.1-2023 ein veröffentlichter Standard (auch xAPI 2.0 genannt).",
+  "quelle": {
+   "t": "ADL Initiative: xAPI Officially Becomes a Published IEEE Standard (2023)",
+   "u": "https://adlnet.gov/news/2023/11/22/xAPI-Officially-Becomes-a-Published-IEEE-Standard"
+  }
+ },
+ "cmi5": {
+  "def": "Eine Spezifikation zum Verpacken und Ausliefern von Lerninhalten, 2015 von der AICC und der ADL Initiative als Alternative zu SCORM geschaffen. cmi5 baut auf xAPI auf und ergänzt Regeln für Start, Anmeldung, Sitzung, Rückmeldung und Kursaufbau zwischen Lernplattform und Inhalt.",
+  "quelle": {
+   "t": "ADL Initiative: cmi5 Specification",
+   "u": "https://adlnet.gov/projects/cmi5-specification"
   }
  },
  "dsgvo": {
