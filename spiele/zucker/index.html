@@ -231,7 +231,7 @@ const KETOTIME = {frueh:8*60, mittag:12*60+30, zwischen:15*60+30, abend:18*60+30
 const ALLFOOD = FOOD.concat(...Object.values(KETO)).filter((f,i,a)=>a.findIndex(x=>x.id===f.id)===i);
 const BODY = {
   ohne:{name:"ohne Diabetes", base:88, k:1.1, slow:1,   walk:12, cap:85,  floor:72},
-  mit: {name:"mit Insulinresistenz (Typ-2-Diabetes)", base:125, k:2.0, slow:1.6, walk:40, cap:null, floor:85}
+  mit: {name:"mit Insulinresistenz", base:125, k:2.0, slow:1.6, walk:40, cap:null, floor:85}
 };
 const bump = (dt, tp) => { if (dt <= 0) return 0; const x = dt/tp; return x*Math.exp(1-x); };
 function blood(b, ev, t){
@@ -380,7 +380,7 @@ function s2(){
 function s3(){
   evMit = [];
   dayGame("mit",
-    {title:"Jetzt klemmt das Schloss.", html:`<div class="body-note"><b>Insulinresistenz, kurz erklärt.</b> Der Schlüssel Insulin ist da, aber das Schloss an den Zellen klemmt. Der Zucker kommt schlechter hinein und bleibt länger im Blut. Daraus kann ein <b>Typ-2-Diabetes</b> werden. Ab jetzt reagiert dein Körper so.</div>`},
+    {title:"Jetzt klemmt das Schloss.", html:`<div class="body-note"><b>Insulinresistenz, kurz erklärt.</b> Der Schlüssel Insulin ist da, aber das Schloss an den Zellen klemmt. Der Zucker kommt schlechter hinein und bleibt länger im Blut. Daraus kann ein <b>Typ-2-Diabetes</b> werden, muss aber nicht. Ab jetzt reagiert dein Körper so.</div>`},
     "Bring die App zum Alarm. Dann versuche, den Wert mit Bewegung wieder unter 180 zu bringen.",
     st => st.alarms.length > 0 && st.walkedAfterAlarm && st.now <= HIGH,
     st => msg("ok","Geschafft: Alarm, dann wieder unter 180.",`Um ${hhmm(st.alarms[0].t)} Uhr kam der Alarm bei ${st.alarms[0].v} mg/dl. Mit dem Spaziergang haben die Muskeln Zucker verbraucht, auch ohne viel Insulin. Merke: Für den Alarm rechnet die App nichts Kompliziertes aus. Sie vergleicht jeden neuen Wert mit einer Grenze, die jemand eingestellt hat. Genau das programmierst du gleich.`)
