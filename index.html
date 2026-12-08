@@ -81,6 +81,12 @@ a.card:hover{border-color:var(--pink)}
 .card.frei .tag{color:var(--green)}
 .dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .dl{font-size:.95rem;font-weight:600;text-decoration:none;color:var(--green);border:1px solid #9cc7a8;background:#e3f1e7;border-radius:10px;padding:6px 12px}
+.arbeitsprobe{font-weight:600;margin:0}
+.karte{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:var(--ink)}
+.karte img{width:100%;height:auto;border-radius:12px;display:block}
+.karte:hover{border-color:var(--pink)}
+.karte-text{padding:0 6px;color:var(--muted)}
+.karte .go{padding:0 6px 4px;font-weight:600;color:var(--pink)}
 .ki-hinweis{font-size:.95rem;color:var(--muted);border-left:3px solid var(--plus);padding-left:10px}
 .claim{font-family:var(--display);font-size:clamp(1.3rem,3.5vw,1.7rem);color:var(--green);margin:0;line-height:1.25}
 .quali{font-weight:600;font-size:1.1rem;margin:0}
@@ -135,6 +141,7 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
       <h1>Barbara Magdalena Mayer</h1>
       <p class="claim">Krankenschwester und Bildungswissenschaftlerin (B.&nbsp;A.)</p>
       <p class="lead">Ich arbeite in der Pflegebildung und baue Lernspiele.</p>
+      <p class="arbeitsprobe">Alles hier sind Arbeitsproben. Ich zeige, womit ich mich beschäftige und wie ich Pflegebildung spielerisch umsetze. Es wächst mit.</p>
       <p class="ki-hinweis">Alles hier ist von mir entworfen. Ich arbeite mit KI-Unterstützung: beim Programmieren, bei Texten und bei Bildern.</p>
     </div>
     <div class="people">
@@ -142,6 +149,12 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
             <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#h-ueber" aria-label="Über mich"><img class="figur" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-figur.webp" alt="Gezeichnete Figur von Barbara: Frau mit Brille, graue Bluse, Jeans"></a>
     </div>
   </header>
+
+  <section aria-labelledby="h-karte">
+    <span class="eyebrow">Neu · Ideenlandkarte</span>
+    <h2 id="h-karte">Worauf Pflegebildung aufbaut</h2>
+    <a class="karte" href="https://barbara-magdalena-mayer.github.io/landkarte/"><img src="https://barbara-magdalena-mayer.github.io/bilder/ideenlandkarte.webp" alt="Gezeichnete Landkarte mit Inseln: Reflexion nach Dewey, Kolb und Gibbs, Lernziele nach Bloom, KI-Kompetenz, Lernen am Optimum, Grundbedürfnisse nach Henderson, Beziehung nach Peplau, vom Neuling zur Expertin nach Benner" width="1400" height="914" loading="lazy"><span class="karte-text">Neun Inseln, neun Ideen: Theorien in eigenen Worten, mit Pflegebeispiel, Quelle und passendem Lernspiel. Auf manchen Inseln liegt ein Schatz zum Ausmalen.</span><span class="go">Zur Karte →</span></a>
+  </section>
 
   <section class="beginnen" aria-labelledby="h-beginnen">
     <span class="eyebrow">Hier beginnen</span>

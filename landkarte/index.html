@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ideenlandkarte Pflegebildung · Barbara Magdalena Mayer</title>
+<meta name="description" content="Ideenlandkarte: Theorien, auf denen Pflegebildung aufbaut, in eigenen Worten erklärt, mit Pflegebeispiel, Quelle und passendem Lernspiel. Arbeitsprobe von Barbara Magdalena Mayer.">
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
+</head>
+<body>
+<style>
+@font-face{font-family:"Literata";font-weight:500;font-display:swap;src:url("../fonts/literata-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-weight:700;font-display:swap;src:url("../fonts/literata-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600 700;font-display:swap;src:url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2")}
+/* VOICE everyday, learning journal
+   IDEA a hand-drawn sea chart: each idea is an island you can land on
+   PICTURE the whole archipelago in clean line art (also printable for colouring)
+   COLOUR sea #cfe6e2, sand #f6ecd8, ink #24382c, pink #d6336c accent
+   TYPE Literata + Source Sans 3 (her site fonts)
+   LAYOUT title line, map full width, panel under the map; phone: map scrolls sideways, panel below */
+:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#10191a);--ink:light-dark(#24382c,#e8efe9);--muted:light-dark(#53665a,#a9bcb1);--sea:light-dark(#cfe6e2,#16302f);--wave:light-dark(#9cc9c1,#2f5753);--sand:light-dark(#f6ecd8,#2b2a22);--line:light-dark(#24382c,#d9e4dc);--pink:light-dark(#c2255c,#ff7aa8);--card:light-dark(#ffffff,#18211f);--edge:light-dark(#dccfb6,#33403c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+.intro{max-width:62ch;color:var(--muted);margin:0}
+.zurueck{margin-bottom:14px}.zurueck a{color:var(--ink);font-weight:600}
+.entwurf{display:inline-block;background:var(--sand);border:1px solid var(--edge);border-radius:8px;padding:4px 10px;font-size:14px;margin-bottom:12px}
+.mapwrap{overflow-x:auto;border-radius:18px;border:2px solid var(--line);background:var(--sea)}
+.mapwrap svg{display:block;width:100%;min-width:760px;height:auto}
+.wisch{font-size:14px;color:var(--muted);margin:8px 0 0}
+@media(min-width:780px){.wisch{display:none}}
+.isle{cursor:pointer}
+.isle .land{fill:var(--sand);stroke:var(--line);stroke-width:3}
+.isle .shore{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 7;opacity:.55}
+.isle .ico{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.isle .ico .f{fill:var(--line);stroke:none}
+.isle .tag{fill:var(--card);stroke:var(--line);stroke-width:2}
+.isle text{font:600 19px "Source Sans 3",sans-serif;fill:var(--ink)}
+.isle text.who{font:400 15px "Source Sans 3",sans-serif;fill:var(--muted)}
+.isle:hover .land,.isle:focus-visible .land{fill:color-mix(in srgb,var(--sand),var(--pink) 18%)}
+.isle.on .land{fill:color-mix(in srgb,var(--sand),var(--pink) 28%);stroke:var(--pink)}
+.isle:focus{outline:none}
+.isle .bob{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
+.isle:hover .bob,.isle.on .bob{transform:translateY(-6px)}
+.sea text{font:italic 500 20px Literata,serif;fill:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips button{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.panel{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.panel{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.panel h2{font:700 clamp(28px,3.4vw,38px)/1.1 Literata,Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.panel .von{color:var(--muted);margin:0 0 14px}
+.panel h3{font:700 19px Literata,Georgia,serif;margin:18px 0 6px}
+.panel ol,.panel ul{margin:0;padding-left:1.3em}
+.panel li{margin:3px 0}
+.panel li b{font-weight:700}
+.bsp{background:var(--sand);border-radius:12px;padding:14px 16px;border:1px solid var(--edge)}
+.bsp h3{margin-top:0}
+.meta{font-size:15px;color:var(--muted);border-top:1px solid var(--edge);padding-top:12px;margin-top:16px}
+.meta a,.panel a{color:var(--pink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{display:inline-block;border:2px solid var(--pink);border-radius:999px;padding:6px 14px;text-decoration:none}
+.schatz{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin-top:16px;padding:14px;border:2px dashed var(--pink);border-radius:14px}
+.schatz img{border-radius:8px;border:1px solid var(--edge);background:#fff}
+@media(max-width:480px){.schatz{grid-template-columns:minmax(0,1fr)}}
+.eigen{display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px;font-weight:600;margin-bottom:8px}
+footer{font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.isle .bob{transition:none}}
+</style>
+
+<div class="band">
+  <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/">← Zur Startseite</a></nav>
+  <span class="entwurf">Arbeitsprobe · wächst mit</span>
+  <h1>Ideenlandkarte Pflegebildung</h1>
+  <p class="intro">Jede Insel ist eine Idee, auf der Pflegebildung aufbaut. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passt. Auf manchen Inseln liegt ein Schatz. Die Karte wächst mit.</p>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="mapwrap" id="mapwrap"><svg id="map" viewBox="0 0 1200 780" role="group" aria-label="Landkarte mit Inseln. Jede Insel öffnet eine Erklärung."></svg></div>
+  <p class="wisch">Die Karte lässt sich zur Seite wischen.</p>
+  <ul class="chips" id="chips" aria-label="Alle Inseln"></ul>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</div>
+
+<div class="band"><footer>Arbeitsprobe von Barbara Magdalena Mayer · Erklärungen in eigenen Worten, Quellen bei jeder Insel · Entworfen mit KI-Unterstützung · Stand: Dezember 2026 · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#impressum">Impressum</a> · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#datenschutz">Datenschutz</a></footer></div>
+
+<script>
+{
+const S='https://barbara-magdalena-mayer.github.io/';
+const SP={ueb:['Was kommt beim Pflegedienst an?',S+'spiele/ueberleitung/'],linie:['Deine Lernlinie',S+'spiele/lernlinie/'],glossar:['Mitwachsendes Glossar',S+'spiele/glossar/'],chat:['Darf das in den Chat?',S+'spiele/darf-das-in-den-chat/'],lese:['Wem gehört die Software?',S+'spiele/lesehilfe/'],satz:['Ein Satz, vier Bedeutungen',S+'ein-satz-vier-seiten.html'],grund:['Grundlagen',S+'grundbegriffe.html'],kompass:['Fürsorge-Kompass',S+'fuersorge-kompass.html']};
+const I=[
+{id:'dewey',x:150,y:175,r:72,name:'Reflektierendes Denken',who:'John Dewey',ico:'denk',
+ von:'John Dewey (1859–1952), amerikanischer Philosoph und Pädagoge',
+ kern:'Lernen beginnt, wenn etwas nicht glatt läuft. Eine Unsicherheit oder ein Problem bringt uns zum Nachdenken. Wer dann nicht sofort handelt, sondern Vermutungen bildet und sie prüft, denkt reflektierend. Erfahrung allein reicht dafür nicht. Erst das Nachdenken darüber macht sie zu Wissen.',
+ schritte:['<b>Irritation:</b> Etwas stimmt nicht, du weißt nicht sofort weiter.','<b>Problem benennen:</b> Was genau ist die Frage?','<b>Vermutung bilden:</b> Was könnte die Ursache sein?','<b>Durchdenken:</b> Was würde folgen, wenn die Vermutung stimmt?','<b>Prüfen:</b> Durch Beobachten oder Handeln testen, ob sie stimmt.'],
+ pflege:'Eine Bewohnerin lässt seit zwei Tagen ihr Essen stehen. Statt „Sie hat keinen Hunger“ einzutragen, fragst du dich: Was hat sich verändert? Du vermutest Schmerzen beim Kauen, schaust in den Mund und findest eine Druckstelle durch die Prothese.',
+ quelle:'Dewey, J. (1910, überarbeitet 1933): How We Think. Boston: D. C. Heath.',sp:['ueb','linie'],datum:'8. Dezember 2026'},
+{id:'kolb',x:330,y:115,r:66,name:'Lernzyklus',who:'David A. Kolb',ico:'kreis',
+ von:'David A. Kolb, amerikanischer Lernforscher; baut auf Dewey, Kurt Lewin und Jean Piaget auf',
+ kern:'Lernen aus Erfahrung ist ein Kreislauf mit vier Phasen. Wer nur erlebt und nicht nachdenkt, lernt wenig. Wer nur nachdenkt und nichts ausprobiert, bleibt in der Theorie. Erst wenn alle vier Phasen durchlaufen sind, entsteht neues Können. Der Kreis beginnt danach von vorn, auf einer höheren Stufe.',
+ schritte:['<b>Konkrete Erfahrung:</b> Du erlebst eine Situation.','<b>Reflektierendes Beobachten:</b> Du schaust zurück: Was ist passiert?','<b>Abstrakte Begriffsbildung:</b> Du leitest eine allgemeine Regel ab.','<b>Aktives Experimentieren:</b> Du probierst die Regel in einer neuen Situation aus.'],
+ pflege:'Du misst einen sehr hohen Blutdruck. Beim Zurückschauen fällt dir auf: Die Manschette war zu schmal für den kräftigen Oberarm. Daraus wird die Regel: Die Manschettengröße richtet sich nach dem Armumfang. Beim nächsten Messen wählst du die passende Manschette und vergleichst.',
+ quelle:'Kolb, D. A. (1984): Experiential Learning. Experience as the Source of Learning and Development. Englewood Cliffs: Prentice Hall.',sp:['linie','ueb'],datum:'8. Dezember 2026'},
+{id:'gibbs',x:345,y:318,r:70,name:'Reflexionszyklus',who:'Graham Gibbs',ico:'sechs',
+ von:'Graham Gibbs, britischer Hochschulforscher',
+ kern:'Gibbs macht aus dem Lernzyklus eine Anleitung in sechs Schritten, die man nacheinander durchgeht. Neu ist ein eigener Schritt für Gefühle: Was man in einer Situation gefühlt hat, gehört zur Reflexion dazu und wird nicht übersprungen. In der Pflegeausbildung ist dieses Modell weit verbreitet.',
+ schritte:['<b>Beschreibung:</b> Was ist passiert?','<b>Gefühle:</b> Was habe ich gedacht und gefühlt?','<b>Bewertung:</b> Was war gut, was war schwierig?','<b>Analyse:</b> Wie lässt sich das erklären?','<b>Schlussfolgerung:</b> Was hätte ich anders machen können?','<b>Handlungsplan:</b> Was mache ich beim nächsten Mal?'],
+ pflege:'Beim ersten Aufstehen nach einer Operation wird einem Patienten schwindelig. Du setzt ihn sofort zurück (Beschreibung). Du bist erschrocken (Gefühle). Gut: Du hast schnell reagiert. Schwierig: Du hattest vorher keinen Blutdruck gemessen (Bewertung). Nach langem Liegen kann der Kreislauf beim Aufrichten absacken (Analyse). Vorher messen und langsamer aufrichten (Schlussfolgerung). Beim nächsten Mal: erst an der Bettkante sitzen lassen und nachfragen (Handlungsplan).',
+ quelle:'Gibbs, G. (1988): Learning by Doing. A Guide to Teaching and Learning Methods. Oxford: Further Education Unit, Oxford Polytechnic.',sp:['ueb','kompass'],datum:'8. Dezember 2026',schatz:{t:'Mandala: Sechs Fragen nach einem Dienst',text:'Ein Mandala zum Ausmalen. Außen große Blüten zum Ankommen, im mittleren Ring die sechs Schritte nach Gibbs mit ihren Fragen, danach immer feinere Formen bis zur Mitte: Was nehme ich mit? Gut nach einem schweren Dienst.',pdf:'mandala-sechs-fragen.pdf',img:'mandala-sechs-fragen.jpg'}},
+{id:'bloom',x:615,y:165,r:84,name:'Lernziele in Stufen',who:'Benjamin S. Bloom',ico:'treppe',
+ von:'Benjamin S. Bloom (1913–1999) und Kollegen; 2001 überarbeitet von Lorin W. Anderson und David R. Krathwohl',
+ kern:'Die Taxonomie ordnet Lernziele im Denken nach Stufen: von einfach zu anspruchsvoll. Höhere Stufen bauen auf den unteren auf. Lehrende nutzen sie, um Lernziele mit passenden Verben zu formulieren und Aufgaben auf verschiedenen Stufen zu stellen. In der überarbeiteten Fassung von 2001 stehen Verben statt Hauptwörter, und „Erschaffen“ ist die oberste Stufe.',
+ schritte:['<b>Erinnern</b> (1956: Wissen): nennen, aufzählen','<b>Verstehen:</b> erklären, mit eigenen Worten sagen','<b>Anwenden:</b> durchführen, in einer Situation nutzen','<b>Analysieren:</b> vergleichen, Ursachen erkennen','<b>Bewerten</b> (1956: an letzter Stelle): beurteilen, begründet entscheiden','<b>Erschaffen</b> (1956: Synthese): etwas Neues planen und entwickeln'],
+ pflege:'Thema Dekubitus: Risikofaktoren nennen (Erinnern). Erklären, warum Druck die Haut schädigt (Verstehen). Eine Bewohnerin nach Plan umlagern (Anwenden). Zwei Hautbefunde vergleichen (Analysieren). Beurteilen, ob die Maßnahmen wirken (Bewerten). Einen eigenen Bewegungsplan entwickeln (Erschaffen).',
+ quelle:'Bloom, B. S. u. a. (1956): Taxonomy of Educational Objectives. Handbook I: Cognitive Domain. New York: McKay. · Anderson, L. W. & Krathwohl, D. R. (Hg.) (2001): A Taxonomy for Learning, Teaching, and Assessing. New York: Longman.',sp:['glossar'],datum:'8. Dezember 2026'},
+{id:'ki',x:975,y:165,r:84,name:'KI-Kompetenz',who:'Long & Magerko',ico:'turm',
+ von:'Duri Long und Brian Magerko, Georgia Institute of Technology; im Recht: EU-KI-Verordnung',
+ kern:'KI-Kompetenz heißt: KI kritisch einschätzen, gut mit ihr zusammenarbeiten und sie als Werkzeug nutzen können, bei der Arbeit wie zu Hause. Dazu gehört zu wissen, was KI ist, was sie kann und nicht kann, wie sie ungefähr funktioniert, wie man sie verantwortungsvoll nutzt und wie Menschen sie wahrnehmen. Long und Magerko beschreiben dafür 17 Kompetenzen in fünf Fragen. Die EU-KI-Verordnung definiert den Begriff in Artikel 3 Nr. 56. Artikel 4 verlangt, dass Anbieter und Einrichtungen, die KI einsetzen, Maßnahmen für die KI-Kompetenz ihres Personals ergreifen.',
+ schritte:['<b>Was ist KI?</b>','<b>Was kann KI?</b> Und was nicht?','<b>Wie funktioniert KI?</b>','<b>Wie sollte KI genutzt werden?</b> Ethik, Datenschutz, Verantwortung','<b>Wie nehmen Menschen KI wahr?</b>'],
+ pflege:'Eine KI schlägt aus dem Wort „Tagesstruktur“ einen festen Tagesplan vor. KI-kompetent ist, wer erkennt: Die KI kennt die Person nicht. Sie füllt eine Lücke mit etwas Wahrscheinlichem. Also fragst du nach, bevor du den Vorschlag übernimmst.',
+ quelle:'Long, D. & Magerko, B. (2020): What is AI Literacy? Competencies and Design Considerations. In: Proceedings of CHI 2020. · Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 3 Nr. 56 und Art. 4.',sp:['ueb','chat','lese'],datum:'November 2026'},
+{id:'optimum',x:610,y:440,r:96,name:'Lernen am Optimum',who:'eigene Idee',ico:'sonne',eigen:true,
+ von:'Barbara Magdalena Mayer; aufgebaut auf Henderson (Kraft, Wille, Wissen)',
+ kern:'Jeder Lernort beginnt beim Besten, was jemand jetzt kann, und führt zu dem, was das Fach verlangt. Das Optimum hat zwei Seiten: das, was die lernende Person heute schafft, und das, was der Beruf erwartet. Dazwischen liegt der Weg. Eine KI kann als Zweitstimme mitlaufen. Sie kann sich irren, und man setzt sich mit Begründung gegen sie durch.',
+ schritte:['<b>Beim Besten beginnen,</b> was jemand jetzt kann','<b>Das Ziel des Fachs</b> klar zeigen','<b>Entscheiden und begründen</b> statt nur ankreuzen','<b>Zurückschauen:</b> die eigenen Begründungen noch einmal ansehen'],
+ pflege:'In einem Lernspiel wählst du eine Antwort und begründest sie. Danach siehst du eine andere Antwort, manchmal von einer KI, und vergleichst. Niemand bewertet dich von außen. Du schaust selbst auf deine Begründung zurück.',
+ quelle:'Eigene Didaktik, beschrieben in der Handreichung „Die Idee hinter meinen Lernfällen“.',sp:['grund','ueb'],datum:'Oktober 2026',extra:['Handreichung lesen',S+'artikel/optimum-zwei-seiten/']},
+{id:'henderson',x:205,y:560,r:90,name:'Grundbedürfnisse',who:'Virginia Henderson',ico:'haus',
+ von:'Virginia Henderson (1897–1996), amerikanische Pflegewissenschaftlerin',
+ kern:'Pflege hilft einem Menschen bei allem, was zu Gesundheit, Genesung oder einem friedlichen Sterben beiträgt und was er selbst tun würde, wenn er die nötige Kraft, den Willen oder das Wissen hätte. Ziel ist, dass er so bald wie möglich wieder unabhängig ist. Henderson beschreibt dafür 14 Grundbedürfnisse.',
+ schritte:['normal atmen','ausreichend essen und trinken','ausscheiden','sich bewegen und eine gute Haltung einnehmen','schlafen und ruhen','sich passend kleiden','die Körpertemperatur halten','sauber und gepflegt sein','Gefahren meiden und andere nicht gefährden','sich mitteilen: Gefühle, Bedürfnisse, Ängste','nach dem eigenen Glauben leben','etwas leisten, das Sinn gibt','spielen und sich erholen','lernen, entdecken, neugierig sein'],
+ liste:'ol',
+ pflege:'Ein Mann nach einem Schlaganfall kann sich nicht allein anziehen. Fehlt ihm die Kraft im Arm, der Wille, weil er mutlos ist, oder das Wissen, wie es einhändig geht? Je nach Antwort sieht deine Hilfe ganz anders aus.',
+ quelle:'Henderson, V. (1966): The Nature of Nursing. New York: Macmillan. · Henderson, V. (1960): Basic Principles of Nursing Care. Genf: International Council of Nurses.',sp:['ueb','grund'],datum:'Oktober 2026',schatz:{t:'Mandala: Vierzehn Fragen an einen Menschen',text:'Ein Mandala zum Ausmalen. In zwei Ringen stehen die 14 Grundbedürfnisse, jedes mit einer Frage an einen Menschen, den du gepflegt hast. In der Mitte: Kraft, Wille oder Wissen?',pdf:'mandala-vierzehn-fragen.pdf',img:'mandala-vierzehn-fragen.jpg'}},
+{id:'peplau',x:470,y:650,r:80,name:'Beziehung in der Pflege',who:'Hildegard E. Peplau',ico:'bruecke',
+ von:'Hildegard E. Peplau (1909–1999), amerikanische Pflegewissenschaftlerin',
+ kern:'Pflege ist ein Prozess zwischen zwei Menschen. Pflegende und gepflegte Person lernen beide in dieser Beziehung. Die Beziehung durchläuft Phasen, und die Pflegende wechselt dabei zwischen verschiedenen Rollen.',
+ schritte:['<b>Orientierung:</b> sich kennenlernen, das Problem gemeinsam klären','<b>Identifikation:</b> die Person erkennt, wer ihr helfen kann','<b>Nutzung:</b> die Person nimmt die Hilfe aktiv in Anspruch','<b>Ablösung:</b> die Person braucht die Hilfe nicht mehr, die Beziehung endet'],
+ rollen:'Rollen der Pflegenden: Fremde, Ressource (gibt Auskunft), Lehrende, Beratende, Stellvertretende, Führende.',
+ pflege:'Am ersten Tag ist eine neue Bewohnerin misstrauisch und still (Orientierung). Nach einer Woche fragt sie gezielt nach dir (Identifikation). Sie lässt sich von dir zeigen, wie sie ihren Blutzucker selbst misst (Nutzung). Später macht sie es allein (Ablösung).',
+ quelle:'Peplau, H. E. (1952): Interpersonal Relations in Nursing. New York: G. P. Putnam’s Sons.',sp:['satz','grund'],datum:'Oktober 2026'},
+{id:'benner',x:965,y:520,r:92,name:'Vom Neuling zur Expertin',who:'Patricia Benner',ico:'berg',
+ von:'Patricia Benner, amerikanische Pflegewissenschaftlerin; nach dem Stufenmodell von Stuart und Hubert Dreyfus',
+ kern:'Pflegerisches Können wächst in fünf Stufen. Am Anfang braucht man feste Regeln. Mit Erfahrung erkennt man Situationen als Ganzes und handelt aus dem Gespür heraus. Die Stufe gilt für ein bestimmtes Gebiet: Wer in ein neues Fachgebiet wechselt, fängt dort wieder weiter unten an, auch mit viel Erfahrung.',
+ schritte:['<b>Neuling:</b> handelt nach Regeln, sieht noch nicht, was wichtig ist','<b>Fortgeschrittene Anfängerin:</b> erkennt wiederkehrende Merkmale','<b>Kompetent:</b> plant bewusst, setzt Prioritäten','<b>Erfahren:</b> erfasst Situationen als Ganzes','<b>Expertin:</b> handelt intuitiv aus großer Erfahrung'],
+ pflege:'Eine Auszubildende misst Puls, Blutdruck und Temperatur genau nach Liste. Die erfahrene Kollegin schaut den Patienten nur kurz an und sagt: „Da stimmt was nicht.“ Eine halbe Stunde später zeigen die Werte, dass sie recht hatte.',
+ quelle:'Benner, P. (1984): From Novice to Expert. Excellence and Power in Clinical Nursing Practice. Menlo Park: Addison-Wesley.',sp:['linie'],datum:'8. Dezember 2026'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function blob(r,n=11,j=.18){const p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1-j/2+rnd()*j);p.push([Math.cos(a)*rr*1.25,Math.sin(a)*rr*.82])}
+ let d='';for(let i=0;i<n;i++){const p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];if(!i)d+=`M${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+ d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d+'Z'}
+const ICO={
+ denk:'<path d="M-26,-6a26,22 0 1,1 20,21l-12,12l2,-14a26,22 0 0,1 -10,-19z"/><path d="M-6,-14a7,7 0 1,1 8,7c-2,1 -2,3 -2,5"/><circle class="f" cx="0" cy="6" r="2.6"/>',
+ kreis:'<path d="M0,-26a26,26 0 0,1 26,26"/><path d="M26,0a26,26 0 0,1 -26,26"/><path d="M0,26a26,26 0 0,1 -26,-26"/><path d="M-26,0a26,26 0 0,1 26,-26"/><path d="M20,-6l6,6l6,-6M6,20l-6,6l6,6M-20,6l-6,-6l-6,6M-6,-20l6,-6l-6,-6"/>',
+ sechs:'<circle cx="0" cy="0" r="26"/>'+[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2-Math.PI/2;return `<circle class="f" cx="${(Math.cos(a)*26).toFixed(1)}" cy="${(Math.sin(a)*26).toFixed(1)}" r="5"/>`}).join('')+'<text x="0" y="7" text-anchor="middle" style="font:700 20px Literata,serif;stroke:none;fill:var(--line)">6</text>',
+ treppe:'<path d="M-36,22h12v-8h12v-8h12v-8h12v-8h12v-8h12v40z"/><path d="M28,-30v-14l10,5l-10,5"/>',
+ turm:'<path d="M-10,30l4,-50h12l4,50z"/><path d="M-12,-20h24M-8,-4h16M-9,12h18"/><path d="M-6,-20v-8h12v8"/><path d="M8,-26l40,-14M8,-22l40,6" style="stroke-dasharray:4 5"/><text x="-1" y="-29" text-anchor="middle" style="font:700 13px sans-serif;stroke:none;fill:var(--line)">?</text>',
+ sonne:'<circle cx="0" cy="0" r="18"/><path d="M0,-18v36" />'+[0,1,2,3,4,5,6,7].map(i=>{const a=i/8*Math.PI*2;return `<path d="M${(Math.cos(a)*26).toFixed(1)},${(Math.sin(a)*26).toFixed(1)}L${(Math.cos(a)*36).toFixed(1)},${(Math.sin(a)*36).toFixed(1)}"/>`}).join('')+'<path class="f" d="M0,-18a18,18 0 0,1 0,36z" style="opacity:.25"/>',
+ haus:'<path d="M-30,-2l30,-26l30,26"/><path d="M-22,-8v32h44v-32"/><path d="M0,16c-8,-6 -12,-10 -12,-15a6,6 0 0,1 12,-2a6,6 0 0,1 12,2c0,5 -4,9 -12,15z"/>',
+ bruecke:'<circle cx="-34" cy="-20" r="7"/><path d="M-46,6q0,-16 12,-16q12,0 12,16"/><circle cx="34" cy="-20" r="7"/><path d="M22,6q0,-16 12,-16q12,0 12,16"/><path d="M-24,12q24,-22 48,0"/><path d="M-24,12h48M-12,12v-7M0,12v-10M12,12v-7"/>',
+ berg:'<path d="M-44,26l30,-46l14,18l12,-14l32,42z"/><path d="M-30,20l10,-4l6,4l10,-6l8,2l8,-8l8,0" style="stroke-dasharray:3 4"/><path d="M14,-16v-20l14,6l-14,6"/>'
+};
+const map=document.getElementById('map');
+let waves='';seed=11;for(let k=0;k<70;k++){const x=rnd()*1180+10,y=rnd()*760+10;waves+=`<path d="M${x.toFixed(0)},${y.toFixed(0)}q8,-6 16,0t16,0" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"/>`}
+const boat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"><path d="M-24,0h48l-8,12h-32z" fill="var(--card)"/><path d="M0,0v-36l20,30h-20"/><path d="M0,-34l-16,28h16" /></g>`;
+const fish=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="var(--line)" stroke-width="2"><path d="M-12,0q12,-10 22,0q-10,10 -22,0zM10,0l8,-6v12z"/><circle cx="-4" cy="-1" r="1.4" fill="var(--line)"/></g>`;
+const gull=(x,y)=>`<path d="M${x-12},${y}q6,-7 12,0q6,-7 12,0" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+const routes=[['dewey','kolb'],['kolb','gibbs'],['dewey','gibbs'],['gibbs','optimum'],['bloom','optimum'],['ki','optimum'],['optimum','henderson'],['optimum','peplau'],['optimum','benner'],['henderson','peplau']];
+const P=Object.fromEntries(I.map(o=>[o.id,o]));
+let svg=`<g class="sea">${waves}`;
+routes.forEach(([a,b])=>{const A=P[a],B=P[b],mx=(A.x+B.x)/2+(A.y-B.y)*.12,my=(A.y+B.y)/2+(B.x-A.x)*.12;svg+=`<path d="M${A.x},${A.y}Q${mx},${my} ${B.x},${B.y}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".5"/>`});
+svg+=boat(790,330,1)+boat(120,410,.8)+boat(1110,370,.7)+fish(760,640)+fish(330,450)+fish(1090,690)+gull(520,60)+gull(548,48)+gull(800,90);
+svg+=`<text x="215" y="400" text-anchor="middle">Reflexion</text><text x="790" y="740" text-anchor="middle">Meer der Ideen</text>`;
+svg+=`<g transform="translate(1110 90)" fill="none" stroke="var(--line)" stroke-width="2"><circle r="34"/><circle r="5" fill="var(--line)"/><path d="M0,-46l7,40l-7,6l-7,-6zM0,46l7,-40l-7,-6l-7,6z" fill="var(--card)"/><path d="M-46,0l40,-6l6,6l-6,6zM46,0l-40,-6l-6,6l6,6z"/><text y="-52" text-anchor="middle" style="font:700 16px Literata,serif;fill:var(--line);stroke:none">N</text></g></g>`;
+seed=3;
+I.forEach(o=>{const d=blob(o.r),w=Math.max(o.name.length*9.6,o.who.length*7.6)+28;
+ svg+=`<g class="isle" id="i-${o.id}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.name+', '+o.who)}" transform="translate(${o.x} ${o.y})">
+ <path class="land" d="${d}"/><path class="shore" d="${d}" transform="scale(.82)"/>
+ <g class="bob"><g class="ico" transform="translate(0 -14)">${ICO[o.ico]}</g></g>${o.schatz?`<g class="ico truhe" transform="translate(${o.r*.95} ${-o.r*.25})"><rect x="-15" y="-6" width="30" height="18" rx="2" style="fill:var(--card)"/><path d="M-15,-6q0,-12 15,-12q15,0 15,12" style="fill:var(--card)"/><path d="M-15,2h30M0,-2v8" stroke-width="2"/><path d="M14,-20l4,-6M20,-14l6,-3M-14,-20l-4,-6" stroke-width="2" style="stroke:var(--pink)"/></g>`:''}
+ <rect class="tag" x="${-w/2}" y="${o.r*.82-30}" width="${w}" height="50" rx="10"/>
+ <text text-anchor="middle" y="${o.r*.82-8}">${esc(o.name)}</text><text class="who" text-anchor="middle" y="${o.r*.82+12}">${esc(o.who)}</text></g>`});
+map.innerHTML=svg;
+document.getElementById('chips').innerHTML=I.map(o=>`<li><button type="button" data-id="${o.id}" aria-pressed="false">${esc(o.name)}</button></li>`).join('');
+const panel=document.getElementById('panel');
+function show(id,scroll){const o=P[id];if(!o)return;
+ document.querySelectorAll('.isle').forEach(g=>g.classList.toggle('on',g.dataset.id===id));
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ const L=o.liste==='ol'?'ol':'ol';
+ const links=o.sp.map(k=>`<a href="${SP[k][1]}">${esc(SP[k][0])}</a>`).join('')+(o.extra?`<a href="${o.extra[1]}">${esc(o.extra[0])}</a>`:'');
+ panel.innerHTML=`<div>${o.eigen?'<span class="eigen">Eigene Idee, keine fremde Theorie</span>':''}<h2>${esc(o.name)}</h2><p class="von">${esc(o.von)}</p>
+ <p>${esc(o.kern)}</p><h3>${o.id==='henderson'?'Die 14 Grundbedürfnisse':o.id==='ki'?'Fünf Fragen':'Die Idee in Schritten'}</h3><${L}>${o.schritte.map(s=>`<li>${s}</li>`).join('')}</${L}>${o.rollen?`<p style="margin-top:10px">${esc(o.rollen)}</p>`:''}</div>
+ <div><div class="bsp"><h3>So sieht es im Pflegealltag aus</h3><p style="margin:0">${esc(o.pflege)}</p></div>
+ <h3>Passt zu</h3><div class="links">${links}</div>${o.schatz?`<div class="schatz"><img src="${o.schatz.img}" alt="Mandala mit Feldern und Fragen zum Ausmalen" width="120" height="120"><div><span class="eigen">Schatz auf dieser Insel</span><h3 style="margin-top:2px">${esc(o.schatz.t)}</h3><p style="margin:0 0 8px">${esc(o.schatz.text)}</p><a href="${o.schatz.pdf}" download>PDF herunterladen (A4)</a></div></div>`:''}
+ <p class="meta"><b>Quelle:</b> ${esc(o.quelle)}<br><b>Erklärung</b> in eigenen Worten${o.eigen?'':', in Anlehnung an die Quelle'}<br><b>Aufgenommen:</b> ${esc(o.datum)}</p></div>`;
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ if(scroll)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+map.addEventListener('click',e=>{const g=e.target.closest('.isle');if(g)show(g.dataset.id,innerWidth<860)});
+map.addEventListener('keydown',e=>{const g=e.target.closest('.isle');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id,true)}});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+const start=(location.hash||'').slice(1);show(P[start]?start:'gibbs',false);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P[h])show(h,false)});
+}
+</script>
+
+<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
+</body>
+</html>
