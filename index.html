@@ -81,6 +81,15 @@ a.card:hover{border-color:var(--pink)}
 .card.frei .tag{color:var(--green)}
 .dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .dl{font-size:.95rem;font-weight:600;text-decoration:none;color:var(--green);border:1px solid #9cc7a8;background:#e3f1e7;border-radius:10px;padding:6px 12px}
+@font-face{font-family:"Dancing Script";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/dancing-script-latin-600-normal.woff2") format("woff2")}
+.motto{position:relative;display:inline-block;margin:2px 0 4px;padding:4px 6px 6px 0}
+.zucker{font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(1.7rem,5.2vw,2.4rem);line-height:1.15;background:linear-gradient(100deg,#2f5240 0%,#2f5240 38%,#ff7aa8 46%,#fff3c4 50%,#ff7aa8 54%,#c2255c 62%,#2f5240 72%,#2f5240 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glanz 7s ease-in-out 1s infinite}
+@keyframes glanz{0%{background-position:100% 0}45%{background-position:0% 0}100%{background-position:0% 0}}
+.funken{position:absolute;inset:-6px -14px -6px -6px;width:calc(100% + 20px);height:calc(100% + 12px);pointer-events:none;overflow:visible}
+.funken path{fill:#ff0a69;opacity:0;transform-box:fill-box;transform-origin:center;animation:funkeln 7s ease-in-out infinite}
+.funken .f1{animation-delay:1.6s}.funken .f2{animation-delay:2.2s;fill:#e0a400}.funken .f3{animation-delay:2.9s}.funken .f4{animation-delay:3.4s;fill:#2f5240}
+@keyframes funkeln{0%,100%{opacity:0;transform:scale(.3) rotate(0)}6%{opacity:1;transform:scale(1.1) rotate(45deg)}14%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.zucker{animation:none;background-position:0 0}.funken path{animation:none;opacity:.8;transform:none}}
 .arbeitsprobe{font-weight:600;margin:0}
 .karte{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:var(--ink)}
 .karte img{width:100%;height:auto;border-radius:12px;display:block}
@@ -139,9 +148,10 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     <div class="hero-text">
       <img class="plus-mark" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt="Logo barmagmay mit Plus, von Barbara Magdalena Mayer" width="64" height="64">
       <h1>Barbara Magdalena Mayer</h1>
+      <p class="motto" aria-label="Pflegebildung, spielerisch umgesetzt."><span class="zucker">Pflegebildung, spielerisch umgesetzt.</span><svg class="funken" viewBox="0 0 300 60" aria-hidden="true"><path class="f1" d="M20,14l2,6l6,2l-6,2l-2,6l-2,-6l-6,-2l6,-2z"/><path class="f2" d="M150,4l1.5,4.5l4.5,1.5l-4.5,1.5l-1.5,4.5l-1.5,-4.5l-4.5,-1.5l4.5,-1.5z"/><path class="f3" d="M282,30l2,6l6,2l-6,2l-2,6l-2,-6l-6,-2l6,-2z"/><path class="f4" d="M96,50l1.2,3.6l3.6,1.2l-3.6,1.2l-1.2,3.6l-1.2,-3.6l-3.6,-1.2l3.6,-1.2z"/><path class="f2" d="M222,6l1.2,3.6l3.6,1.2l-3.6,1.2l-1.2,3.6l-1.2,-3.6l-3.6,-1.2l3.6,-1.2z"/></svg></p>
       <p class="claim">Krankenschwester und Bildungswissenschaftlerin (B.&nbsp;A.)</p>
       <p class="lead">Ich arbeite in der Pflegebildung und baue Lernspiele.</p>
-      <p class="arbeitsprobe">Alles hier sind Arbeitsproben. Ich zeige, womit ich mich beschäftige und wie ich Pflegebildung spielerisch umsetze. Es wächst mit.</p>
+      <p class="arbeitsprobe">Alles hier sind Arbeitsproben. Ich zeige, womit ich mich gerade beschäftige. Es wächst mit.</p>
       <p class="ki-hinweis">Alles hier ist von mir entworfen. Ich arbeite mit KI-Unterstützung: beim Programmieren, bei Texten und bei Bildern.</p>
     </div>
     <div class="people">
