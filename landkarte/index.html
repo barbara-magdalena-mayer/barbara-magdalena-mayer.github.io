@@ -21,7 +21,7 @@
    COLOUR sea #cfe6e2, sand #f6ecd8, ink #24382c, pink #d6336c accent
    TYPE Literata + Source Sans 3 (her site fonts)
    LAYOUT title line, map full width, panel under the map; phone: map scrolls sideways, panel below */
-:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#10191a);--ink:light-dark(#24382c,#e8efe9);--muted:light-dark(#53665a,#a9bcb1);--sea:light-dark(#cfe6e2,#16302f);--wave:light-dark(#9cc9c1,#2f5753);--sand:light-dark(#f6ecd8,#2b2a22);--line:light-dark(#24382c,#d9e4dc);--pink:light-dark(#c2255c,#ff7aa8);--card:light-dark(#ffffff,#18211f);--edge:light-dark(#dccfb6,#33403c)}
+:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#10191a);--ink:light-dark(#24382c,#e8efe9);--muted:light-dark(#53665a,#a9bcb1);--sea:light-dark(#b9dcf0,#10293d);--wave:light-dark(#6fa9d2,#3a6f95);--sand:light-dark(#f6ecd8,#2b2a22);--line:light-dark(#24382c,#d9e4dc);--pink:light-dark(#c2255c,#ff7aa8);--card:light-dark(#ffffff,#18211f);--edge:light-dark(#dccfb6,#33403c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -47,6 +47,9 @@ h1{font:700 clamp(32px,5vw,48px)/1.05 Literata,Georgia,serif;letter-spacing:-.02
 .isle:focus{outline:none}
 .isle .bob{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
 .isle:hover .bob,.isle.on .bob{transform:translateY(-6px)}
+.welle{transform-box:fill-box;animation:welle 2.6s ease-in-out 2}
+@keyframes welle{0%,100%{transform:translate(0,0)}30%{transform:translate(9px,-3px)}65%{transform:translate(-5px,2px)}}
+@media(prefers-reduced-motion:reduce){.welle{animation:none}}
 .deko{cursor:pointer}
 .deko:focus{outline:none}.deko:focus-visible .wackel{filter:drop-shadow(0 0 3px var(--pink))}
 .deko .wackel{transform-box:fill-box;transform-origin:50% 80%}
@@ -184,7 +187,7 @@ const ICO={
  berg:'<path d="M-44,26l30,-46l14,18l12,-14l32,42z"/><path d="M-30,20l10,-4l6,4l10,-6l8,2l8,-8l8,0" style="stroke-dasharray:3 4"/><path d="M14,-16v-20l14,6l-14,6"/>'
 };
 const map=document.getElementById('map');
-let waves='';seed=11;for(let k=0;k<70;k++){const x=rnd()*1180+10,y=rnd()*760+10;waves+=`<path d="M${x.toFixed(0)},${y.toFixed(0)}q8,-6 16,0t16,0" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"/>`}
+let waves='';seed=11;for(let k=0;k<90;k++){const x=rnd()*1180+10,y=rnd()*760+10;waves+=`<path class="welle" style="animation-delay:${(rnd()*1.2).toFixed(2)}s" d="M${x.toFixed(0)},${y.toFixed(0)}q8,-6 16,0t16,0${k%3?'':'t16,0'}" fill="none" stroke="var(--wave)" stroke-width="2.2" stroke-linecap="round"/>`}
 const boat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"><path d="M-24,0h48l-8,12h-32z" fill="var(--card)"/><path d="M0,0v-36l20,30h-20"/><path d="M0,-34l-16,28h16" /></g>`;
 const fish=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="var(--line)" stroke-width="2"><path d="M-12,0q12,-10 22,0q-10,10 -22,0zM10,0l8,-6v12z"/><circle cx="-4" cy="-1" r="1.4" fill="var(--line)"/></g>`;
 const gull=(x,y)=>`<path d="M${x-12},${y}q6,-7 12,0q6,-7 12,0" fill="none" stroke="var(--line)" stroke-width="2"/>`;
