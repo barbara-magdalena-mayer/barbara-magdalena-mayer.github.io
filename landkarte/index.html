@@ -77,7 +77,7 @@ footer{font-size:14px;color:var(--muted)}
   <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/">← Zur Startseite</a></nav>
   <span class="entwurf">Arbeitsprobe · erste Fassung · wächst mit</span>
   <h1>Meine Ideenlandkarte</h1>
-  <p class="intro">Eine erste, vorläufige Sammlung. Jede Insel ist eine Idee, die mir in der Pflegebildung begegnet ist und mit der ich mich gerade beschäftige. Manches wird sich noch ändern. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passt. Auf manchen Inseln liegt ein Schatz. Die Karte wächst mit.</p>
+  <p class="intro">Eine erste, vorläufige Sammlung. Jede Insel ist eine Idee, die mir in der Pflegebildung begegnet ist und mit der ich mich gerade beschäftige. Manches wird sich noch ändern. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passen könnte. Auf manchen Inseln liegt ein Schatz. Die Karte wächst mit.</p>
 </div>
 
 <div class="band" style="padding-top:0">
@@ -197,7 +197,7 @@ function show(id,scroll){const o=P[id];if(!o)return;
  panel.innerHTML=`<div>${o.eigen?'<span class="eigen">Eigene Idee, keine fremde Theorie</span>':''}<h2>${esc(o.name)}</h2><p class="von">${esc(o.von)}</p>
  <p>${esc(o.kern)}</p><h3>${o.id==='henderson'?'Die 14 Grundbedürfnisse':o.id==='ki'?'Fünf Fragen':'Die Idee in Schritten'}</h3><${L}>${o.schritte.map(s=>`<li>${s}</li>`).join('')}</${L}>${o.rollen?`<p style="margin-top:10px">${esc(o.rollen)}</p>`:''}</div>
  <div><div class="bsp"><h3>So sieht es im Pflegealltag aus</h3><p style="margin:0">${esc(o.pflege)}</p></div>
- <h3>Passt zu</h3><div class="links">${links}</div>${o.schatz?`<div class="schatz"><img src="${o.schatz.img}" alt="Mandala mit Feldern und Fragen zum Ausmalen" width="120" height="120"><div><span class="eigen">Schatz auf dieser Insel</span><h3 style="margin-top:2px">${esc(o.schatz.t)}</h3><p style="margin:0 0 8px">${esc(o.schatz.text)}</p><a href="${o.schatz.pdf}" download>PDF herunterladen (A4)</a></div></div>`:''}
+ <h3>Könnte dazu passen</h3><div class="links">${links}</div>${o.schatz?`<div class="schatz"><img src="${o.schatz.img}" alt="Mandala mit Feldern und Fragen zum Ausmalen" width="120" height="120"><div><span class="eigen">Schatz auf dieser Insel</span><h3 style="margin-top:2px">${esc(o.schatz.t)}</h3><p style="margin:0 0 8px">${esc(o.schatz.text)}</p><a href="${o.schatz.pdf}" download>PDF herunterladen (A4)</a></div></div>`:''}
  <p class="meta"><b>Quelle:</b> ${esc(o.quelle)}<br><b>Erklärung</b> in eigenen Worten${o.eigen?'':', in Anlehnung an die Quelle'}<br><b>Aufgenommen:</b> ${esc(o.datum)}</p></div>`;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(scroll)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
