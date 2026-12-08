@@ -66,6 +66,7 @@ h1{font:700 clamp(32px,5vw,48px)/1.05 Literata,Georgia,serif;letter-spacing:-.02
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .links a{display:inline-block;border:2px solid var(--pink);border-radius:999px;padding:6px 14px;text-decoration:none}
 .schatz{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin-top:16px;padding:14px;border:2px dashed var(--pink);border-radius:14px}
+.schatz.ohnebild{grid-template-columns:minmax(0,1fr)}
 .schatz img{border-radius:8px;border:1px solid var(--edge);background:#fff}
 @media(max-width:480px){.schatz{grid-template-columns:minmax(0,1fr)}}
 .eigen{display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px;font-weight:600;margin-bottom:8px}
@@ -77,7 +78,7 @@ footer{font-size:14px;color:var(--muted)}
   <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/">← Zur Startseite</a></nav>
   <span class="entwurf">Arbeitsprobe · erste Fassung · wächst mit</span>
   <h1>Meine Ideenlandkarte</h1>
-  <p class="intro">Eine erste, vorläufige Sammlung. Jede Insel ist eine Idee, die mir in der Pflegebildung begegnet ist und mit der ich mich gerade beschäftige. Manches wird sich noch ändern. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passen könnte. Auf manchen Inseln liegt ein Schatz. Die Karte wächst mit.</p>
+  <p class="intro">Eine erste, vorläufige Sammlung. Jede Insel ist eine Idee, die mir in der Pflegebildung begegnet ist und mit der ich mich gerade beschäftige. Manches wird sich noch ändern. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passen könnte. Auf manchen Inseln liegt ein Schatz, und der Kompass oben rechts zeigt nicht nach Norden, sondern zu dir. Die Karte wächst mit.</p>
 </div>
 
 <div class="band" style="padding-top:0">
@@ -94,6 +95,13 @@ footer{font-size:14px;color:var(--muted)}
 const S='https://barbara-magdalena-mayer.github.io/';
 const SP={ueb:['Was kommt beim Pflegedienst an?',S+'spiele/ueberleitung/'],linie:['Deine Lernlinie',S+'spiele/lernlinie/'],glossar:['Mitwachsendes Glossar',S+'spiele/glossar/'],chat:['Darf das in den Chat?',S+'spiele/darf-das-in-den-chat/'],lese:['Wem gehört die Software?',S+'spiele/lesehilfe/'],satz:['Ein Satz, vier Bedeutungen',S+'ein-satz-vier-seiten.html'],grund:['Grundlagen',S+'grundbegriffe.html'],kompass:['Fürsorge-Kompass',S+'fuersorge-kompass.html']};
 const I=[
+{id:'kompass',x:1122,y:76,kompass:true,name:'Fürsorge-Kompass',who:'eigene Idee',eigen:true,
+ von:'Barbara Magdalena Mayer; aufgebaut auf Henderson (Kraft, Wille, Wissen) und Peplau (Beziehung und Rollen), Arbeitsbedingungen nach WHO und BAuA',
+ kern:'Ein Kompass für schwere Tage im Beruf. Du schätzt ein, wo dir gerade Unterstützung fehlen könnte, und wählst einen kleinen nächsten Schritt. Die Handreichung beschreibt acht Schritte, wie man in einem fordernden Beruf auf sich achten kann. Im Spiel stellst du den Kompass selbst ein und liest ihn durch verschiedene Brillen: Theorie, Arbeitsbedingungen und eine KI, der man nicht alles glauben sollte. Beides ersetzt keine professionelle Hilfe.',
+ schritte:['Eigene Belastungszeichen früh erkennen','Mit dem Fürsorge-Kompass den nächsten kleinen Schritt wählen','Professionelle Grenzen setzen, ohne unnahbar zu werden','Schwierige Gespräche klar und wertschätzend führen','Belastungen nicht individualisieren: Arbeitsbedingungen zählen','Pausen und sichere Unterbrechungen ernst nehmen','Bei akuter Überforderung zuerst Sicherheit herstellen','Einen persönlichen Unterstützungsplan erstellen'],
+ pflege:'Nach drei Spätdiensten in Folge merkst du, dass du zu Hause nicht mehr abschalten kannst. Der Kompass fragt: Fehlt dir gerade die Kraft, der Wille oder das Wissen, was dir guttut? Vielleicht ist der nächste kleine Schritt, eine feste Pause im Dienst mit dem Team abzusprechen.',
+ quelle:'Eigene Handreichung „Acht Schritte für schwere Tage im Beruf“ mit Quellen, u. a. WHO „Mental health at work“ und BAuA „Psychische Faktoren“.',sp:[],datum:'November 2026',
+ schatz:{t:'Fürsorge-Kompass: Handreichung und Spiel',text:'Der Kompass auf dieser Karte zeigt nicht nach Norden, sondern zu dir. Lies die Handreichung oder stell den Kompass im Spiel selbst ein.',links:[['Handreichung lesen',S+'artikel/psychische-gesundheit-im-pflegeberuf/'],['Handreichung als PDF',S+'artikel/psychische-gesundheit-im-pflegeberuf/psychische-gesundheit-im-pflegeberuf.pdf'],['Zum Spiel',S+'fuersorge-kompass.html']]}},
 {id:'dewey',x:150,y:175,r:72,name:'Reflektierendes Denken',who:'John Dewey',ico:'denk',
  von:'John Dewey (1859–1952), amerikanischer Philosoph und Pädagoge',
  kern:'Lernen beginnt, wenn etwas nicht glatt läuft. Eine Unsicherheit oder ein Problem bringt uns zum Nachdenken. Wer dann nicht sofort handelt, sondern Vermutungen bildet und sie prüft, denkt reflektierend. Erfahrung allein reicht dafür nicht. Erst das Nachdenken darüber macht sie zu Wissen.',
@@ -118,7 +126,7 @@ const I=[
  schritte:['<b>Erinnern</b> (1956: Wissen): nennen, aufzählen','<b>Verstehen:</b> erklären, mit eigenen Worten sagen','<b>Anwenden:</b> durchführen, in einer Situation nutzen','<b>Analysieren:</b> vergleichen, Ursachen erkennen','<b>Bewerten</b> (1956: an letzter Stelle): beurteilen, begründet entscheiden','<b>Erschaffen</b> (1956: Synthese): etwas Neues planen und entwickeln'],
  pflege:'Thema Dekubitus: Risikofaktoren nennen (Erinnern). Erklären, warum Druck die Haut schädigt (Verstehen). Eine Bewohnerin nach Plan umlagern (Anwenden). Zwei Hautbefunde vergleichen (Analysieren). Beurteilen, ob die Maßnahmen wirken (Bewerten). Einen eigenen Bewegungsplan entwickeln (Erschaffen).',
  quelle:'Bloom, B. S. u. a. (1956): Taxonomy of Educational Objectives. Handbook I: Cognitive Domain. New York: McKay. · Anderson, L. W. & Krathwohl, D. R. (Hg.) (2001): A Taxonomy for Learning, Teaching, and Assessing. New York: Longman.',sp:['glossar'],datum:'8. Dezember 2026'},
-{id:'ki',x:975,y:165,r:84,name:'KI-Kompetenz',who:'Long & Magerko',ico:'turm',
+{id:'ki',x:930,y:170,r:84,name:'KI-Kompetenz',who:'Long & Magerko',ico:'turm',
  von:'Duri Long und Brian Magerko, Georgia Institute of Technology; im Recht: EU-KI-Verordnung',
  kern:'KI-Kompetenz heißt: KI kritisch einschätzen, gut mit ihr zusammenarbeiten und sie als Werkzeug nutzen können, bei der Arbeit wie zu Hause. Dazu gehört zu wissen, was KI ist, was sie kann und nicht kann, wie sie ungefähr funktioniert, wie man sie verantwortungsvoll nutzt und wie Menschen sie wahrnehmen. Long und Magerko beschreiben dafür 17 Kompetenzen in fünf Fragen. Die EU-KI-Verordnung definiert den Begriff in Artikel 3 Nr. 56. Artikel 4 verlangt, dass Anbieter und Einrichtungen, die KI einsetzen, Maßnahmen für die KI-Kompetenz ihres Personals ergreifen.',
  schritte:['<b>Was ist KI?</b>','<b>Was kann KI?</b> Und was nicht?','<b>Wie funktioniert KI?</b>','<b>Wie sollte KI genutzt werden?</b> Ethik, Datenschutz, Verantwortung','<b>Wie nehmen Menschen KI wahr?</b>'],
@@ -178,16 +186,16 @@ let svg=`<g class="sea">${waves}`;
 routes.forEach(([a,b])=>{const A=P[a],B=P[b],mx=(A.x+B.x)/2+(A.y-B.y)*.12,my=(A.y+B.y)/2+(B.x-A.x)*.12;svg+=`<path d="M${A.x},${A.y}Q${mx},${my} ${B.x},${B.y}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".5"/>`});
 svg+=boat(790,330,1)+boat(120,410,.8)+boat(1110,370,.7)+fish(760,640)+fish(330,450)+fish(1090,690)+gull(520,60)+gull(548,48)+gull(800,90);
 svg+=`<text x="215" y="400" text-anchor="middle">Reflexion</text><text x="790" y="740" text-anchor="middle">Meer der Ideen</text>`;
-svg+=`<g transform="translate(1110 90)" fill="none" stroke="var(--line)" stroke-width="2"><circle r="34"/><circle r="5" fill="var(--line)"/><path d="M0,-46l7,40l-7,6l-7,-6zM0,46l7,-40l-7,-6l-7,6z" fill="var(--card)"/><path d="M-46,0l40,-6l6,6l-6,6zM46,0l-40,-6l-6,6l6,6z"/><text y="-52" text-anchor="middle" style="font:700 16px Literata,serif;fill:var(--line);stroke:none">N</text></g></g>`;
+svg+=`</g>`;
 seed=3;
-I.forEach(o=>{const d=blob(o.r),w=Math.max(o.name.length*9.6,o.who.length*7.6)+28;
+I.forEach(o=>{if(o.kompass){svg+=`<g class="isle kompass" id="i-${o.id}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.name)}: Schatz mit Handreichung und Spiel" transform="translate(${o.x} ${o.y})"><circle class="land" r="40"/><g class="bob" fill="none" stroke="var(--line)" stroke-width="2"><circle r="30"/><circle r="5" fill="var(--line)"/><path d="M0,-46l7,40l-7,6l-7,-6z" style="fill:var(--pink);stroke:var(--line)"/><path d="M0,46l7,-40l-7,-6l-7,6z" fill="var(--card)"/><path d="M-46,0l40,-6l6,6l-6,6zM46,0l-40,-6l-6,6l6,6z" fill="var(--card)"/><path d="M0,-12c-6,-5 -10,-1 -6,4l6,6l6,-6c4,-5 0,-9 -6,-4z" style="fill:var(--pink);stroke:none" transform="translate(0 14) scale(.8)"/></g><g class="ico truhe" transform="translate(-46 36)"><rect x="-15" y="-6" width="30" height="18" rx="2" style="fill:var(--card)"/><path d="M-15,-6q0,-12 15,-12q15,0 15,12" style="fill:var(--card)"/><path d="M-15,2h30M0,-2v8" stroke-width="2"/></g><rect class="tag" x="-72" y="52" width="144" height="30" rx="10"/><text text-anchor="middle" y="73" style="font-size:15px">${esc(o.name)}</text></g>`;return}const d=blob(o.r),w=Math.max(o.name.length*9.6,o.who.length*7.6)+28;
  svg+=`<g class="isle" id="i-${o.id}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.name+', '+o.who)}" transform="translate(${o.x} ${o.y})">
  <path class="land" d="${d}"/><path class="shore" d="${d}" transform="scale(.82)"/>
  <g class="bob"><g class="ico" transform="translate(0 -14)">${ICO[o.ico]}</g></g>${o.schatz?`<g class="ico truhe" transform="translate(${o.r*.95} ${-o.r*.25})"><rect x="-15" y="-6" width="30" height="18" rx="2" style="fill:var(--card)"/><path d="M-15,-6q0,-12 15,-12q15,0 15,12" style="fill:var(--card)"/><path d="M-15,2h30M0,-2v8" stroke-width="2"/><path d="M14,-20l4,-6M20,-14l6,-3M-14,-20l-4,-6" stroke-width="2" style="stroke:var(--pink)"/></g>`:''}
  <rect class="tag" x="${-w/2}" y="${o.r*.82-30}" width="${w}" height="50" rx="10"/>
  <text text-anchor="middle" y="${o.r*.82-8}">${esc(o.name)}</text><text class="who" text-anchor="middle" y="${o.r*.82+12}">${esc(o.who)}</text></g>`});
 map.innerHTML=svg;
-document.getElementById('chips').innerHTML=I.map(o=>`<li><button type="button" data-id="${o.id}" aria-pressed="false">${esc(o.name)}</button></li>`).join('');
+document.getElementById('chips').innerHTML=[...I.filter(o=>!o.kompass),...I.filter(o=>o.kompass)].map(o=>`<li><button type="button" data-id="${o.id}" aria-pressed="false">${esc(o.name)}</button></li>`).join('');
 const panel=document.getElementById('panel');
 function show(id,scroll){const o=P[id];if(!o)return;
  document.querySelectorAll('.isle').forEach(g=>g.classList.toggle('on',g.dataset.id===id));
@@ -195,9 +203,9 @@ function show(id,scroll){const o=P[id];if(!o)return;
  const L=o.liste==='ol'?'ol':'ol';
  const links=o.sp.map(k=>`<a href="${SP[k][1]}">${esc(SP[k][0])}</a>`).join('')+(o.extra?`<a href="${o.extra[1]}">${esc(o.extra[0])}</a>`:'');
  panel.innerHTML=`<div>${o.eigen?'<span class="eigen">Eigene Idee, keine fremde Theorie</span>':''}<h2>${esc(o.name)}</h2><p class="von">${esc(o.von)}</p>
- <p>${esc(o.kern)}</p><h3>${o.id==='henderson'?'Die 14 Grundbedürfnisse':o.id==='ki'?'Fünf Fragen':'Die Idee in Schritten'}</h3><${L}>${o.schritte.map(s=>`<li>${s}</li>`).join('')}</${L}>${o.rollen?`<p style="margin-top:10px">${esc(o.rollen)}</p>`:''}</div>
+ <p>${esc(o.kern)}</p><h3>${o.id==='henderson'?'Die 14 Grundbedürfnisse':o.id==='kompass'?'Acht Schritte für schwere Tage im Beruf':o.id==='ki'?'Fünf Fragen':'Die Idee in Schritten'}</h3><${L}>${o.schritte.map(s=>`<li>${s}</li>`).join('')}</${L}>${o.rollen?`<p style="margin-top:10px">${esc(o.rollen)}</p>`:''}</div>
  <div><div class="bsp"><h3>So sieht es im Pflegealltag aus</h3><p style="margin:0">${esc(o.pflege)}</p></div>
- <h3>Könnte dazu passen</h3><div class="links">${links}</div>${o.schatz?`<div class="schatz"><img src="${o.schatz.img}" alt="Mandala mit Feldern und Fragen zum Ausmalen" width="120" height="120"><div><span class="eigen">Schatz auf dieser Insel</span><h3 style="margin-top:2px">${esc(o.schatz.t)}</h3><p style="margin:0 0 8px">${esc(o.schatz.text)}</p><a href="${o.schatz.pdf}" download>PDF herunterladen (A4)</a></div></div>`:''}
+ ${links?`<h3>Könnte dazu passen</h3><div class="links">${links}</div>`:''}${o.schatz?`<div class="schatz${o.schatz.img?'':' ohnebild'}">${o.schatz.img?`<img src="${o.schatz.img}" alt="Mandala mit Feldern und Fragen zum Ausmalen" width="120" height="120">`:''}<div><span class="eigen">Schatz auf dieser Insel</span><h3 style="margin-top:2px">${esc(o.schatz.t)}</h3><p style="margin:0 0 8px">${esc(o.schatz.text)}</p>${o.schatz.pdf?`<a href="${o.schatz.pdf}" download>PDF herunterladen (A4)</a>`:''}${o.schatz.links?`<div class="links">${o.schatz.links.map(l=>`<a href="${l[1]}">${esc(l[0])}</a>`).join('')}</div>`:''}</div></div>`:''}
  <p class="meta"><b>Quelle:</b> ${esc(o.quelle)}<br><b>Erklärung</b> in eigenen Worten${o.eigen?'':', in Anlehnung an die Quelle'}<br><b>Aufgenommen:</b> ${esc(o.datum)}</p></div>`;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(scroll)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
