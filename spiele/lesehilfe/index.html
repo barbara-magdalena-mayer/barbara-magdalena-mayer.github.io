@@ -283,7 +283,7 @@ function kopf(){
   <div><span class="eyebrow">Digitale Bildung · Lernen am Optimum: Lesehilfe 1</span>
   <h1>Wem gehört die Software? <span class="q">Einen Bericht über Digitales verstehen</span></h1></div>
   <p class="lead">In Berichten über Kliniken, Schulen und KI stehen Wörter wie Open Source, Cloud oder Anbieterabhängigkeit. Hier liest du einen kurzen Bericht und entschlüsselst die Wörter Schritt für Schritt. Am Ende hast du eine eigene Begriffsliste.</p><div data-korb="ki glossar"></div>
-  <details class="ziele"><summary>Das kannst du danach: ${n} von ${STUFEN} geschafft</summary><ul>${ZIELE.map((z,i)=>`<li class="${i<n?"got":""}">${z}</li>`).join("")}</ul></details>`;
+  <details class="ziele"><summary>Das kannst du hier üben: ${n} von ${STUFEN} geschafft</summary><ul>${ZIELE.map((z,i)=>`<li class="${i<n?"got":""}">${z}</li>`).join("")}</ul></details>`;
 }
 function go(n){ st.stufe = Math.max(st.stufe, n); st.cur = n; save(); render(); const h = app.querySelector("h2"); if (h) { h.setAttribute("tabindex","-1"); try { h.focus({preventScroll:true}); } catch(e){} } const p = $("#stage"); if (p) window.scrollTo({top: p.offsetTop - 12, behavior:"smooth"}); }
 function head(nr, t){ return `<div class="stepno">Stufe ${nr} von ${STUFEN}</div><h2>${t}</h2>`; }

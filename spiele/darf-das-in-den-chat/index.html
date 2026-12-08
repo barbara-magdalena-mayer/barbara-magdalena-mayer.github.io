@@ -405,7 +405,7 @@ function head(){
 }
 function zieleBox(){
   const n = doneCount();
-  return `<details class="ziele"><summary>Das kannst du danach: ${n} von ${S.length} geschafft</summary><ul>${S.map(s=>`<li class="${state.ans[s.id]&&state.ans[s.id].done?"got":""}">${esc(s.ziel)}</li>`).join("")}</ul></details>`;
+  return `<details class="ziele"><summary>Das kannst du hier üben: ${n} von ${S.length} geschafft</summary><ul>${S.map(s=>`<li class="${state.ans[s.id]&&state.ans[s.id].done?"got":""}">${esc(s.ziel)}</li>`).join("")}</ul></details>`;
 }
 function doneCount(){ return S.filter(s => state.ans[s.id] && state.ans[s.id].done).length; }
 
