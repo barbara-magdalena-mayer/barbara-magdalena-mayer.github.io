@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
-.wrap{width:min(760px,100%);margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+.wrap{width:min(880px,100%);margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
 a{color:var(--green)}
 a:focus-visible,button:focus-visible{outline:3px solid #d4a373;outline-offset:2px}
 .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
@@ -140,11 +140,27 @@ footer{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 1
 .drei b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:2px}
 p.note{margin-top:14px;font-size:1rem;opacity:.8}
 @media(min-width:760px){.drei{grid-template-columns:repeat(3,1fr)}}
-.spiel-start{background:var(--night);color:#fff;border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
-.spiel-start .eyebrow{color:var(--teal)}
-.spiel-start h2{color:#fff;font-size:1.9rem}
-.spiel-start p{color:#cfe7e2;font-size:1.08rem;line-height:1.55}
-.spiel-start .btn{background:var(--pink);box-shadow:0 3px 0 var(--pink-dark);font-size:1.15rem;padding:16px 26px}
+/* Schlanker Kopf, damit das Spiel gleich am Anfang steht */
+.hero.slim{display:flex;align-items:center;gap:14px}
+.hero.slim .plus-mark{height:42px;width:42px;flex:none}
+.hero.slim h1{font-size:clamp(1.25rem,4.5vw,1.7rem)}
+.hero.slim .motto{margin:0;padding:0}
+.hero.slim .zucker{font-size:clamp(1.15rem,4vw,1.45rem)}
+.hero.slim .figur{width:52px;margin-left:auto}
+/* Insel-Hüpfen als Hauptattraktion */
+.spiel-start{position:relative;overflow:hidden;color:#fff;border-radius:26px;min-height:min(840px,calc(100svh - 92px));display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding:clamp(24px,5vw,52px);background:radial-gradient(120% 90% at 80% 0%,#17705f 0%,#0d5247 42%,#07332f 78%,#052622 100%);box-shadow:0 18px 44px #07332f40}
+.spiel-start .eyebrow{color:#a8ddd2;position:relative;z-index:3}
+.spiel-start h2{color:#fff;font-size:clamp(3.1rem,11vw,5.6rem);line-height:.98;position:relative;z-index:3;text-shadow:0 3px 18px #05262266}
+.spiel-start p{color:#e6f4ef;font-size:clamp(1.08rem,3.4vw,1.3rem);line-height:1.55;max-width:34ch;position:relative;z-index:3}
+.sammlung{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:3;margin:2px 0}
+.sammlung span{border:1px solid #ffffff55;background:#05262266;border-radius:999px;padding:6px 14px;font-size:.98rem;font-weight:600;color:#fff}
+.spiel-start .btn{background:var(--pink);box-shadow:0 4px 0 var(--pink-dark);font-size:clamp(1.2rem,4.5vw,1.45rem);padding:20px 34px;border-radius:18px;position:relative;z-index:3}
+.spiel-start .weiter{color:#cfe7e2;font-weight:600;position:relative;z-index:3}
+.szene{position:absolute;inset:auto 0 0 0;height:62%;z-index:1;pointer-events:none}
+.szene svg{position:absolute;inset:0;width:100%;height:100%}
+.insel-name{position:absolute;z-index:2;transform:translate(-50%,-50%);background:#f3e3bd;color:#4a3a1e;border:1px solid #d9bd7f;border-radius:999px;padding:3px 12px;font-size:clamp(.78rem,2.8vw,.95rem);font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #05262255}
+.figur-sticker{position:absolute;z-index:2;width:clamp(96px,26vw,152px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 26px #05262288;transform:rotate(-4deg)}
+@media(max-width:600px){.spiel-start{min-height:calc(100svh - 84px);padding:22px 20px}.spiel-start p{max-width:30ch}.szene{height:56%}}
 </style>
 <link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
 </head>
@@ -152,27 +168,93 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
 
 <main class="wrap">
 
-  <header class="hero">
+  <header class="hero slim">
+    <img class="plus-mark" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt="Logo barmagmay mit Plus, von Barbara Magdalena Mayer" width="64" height="64">
     <div class="hero-text">
-      <img class="plus-mark" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt="Logo barmagmay mit Plus, von Barbara Magdalena Mayer" width="64" height="64">
       <h1>Barbara Magdalena Mayer</h1>
-      <p class="motto" aria-label="Pflegebildung, spielerisch umgesetzt."><span class="zucker">Pflegebildung, spielerisch umgesetzt.</span><svg class="funken" viewBox="0 0 300 60" aria-hidden="true"><path class="f1" d="M20,14l2,6l6,2l-6,2l-2,6l-2,-6l-6,-2l6,-2z"/><path class="f2" d="M150,4l1.5,4.5l4.5,1.5l-4.5,1.5l-1.5,4.5l-1.5,-4.5l-4.5,-1.5l4.5,-1.5z"/><path class="f3" d="M282,30l2,6l6,2l-6,2l-2,6l-2,-6l-6,-2l6,-2z"/><path class="f4" d="M96,50l1.2,3.6l3.6,1.2l-3.6,1.2l-1.2,3.6l-1.2,-3.6l-3.6,-1.2l3.6,-1.2z"/><path class="f2" d="M222,6l1.2,3.6l3.6,1.2l-3.6,1.2l-1.2,3.6l-1.2,-3.6l-3.6,-1.2l3.6,-1.2z"/></svg></p>
-      <p class="claim">Krankenschwester und Bildungswissenschaftlerin (B.&nbsp;A.)</p>
-      <p class="lead">Ich arbeite in der Pflegebildung und baue Lernspiele.</p>
-      <p class="arbeitsprobe">Alles hier sind Arbeitsproben. Ich zeige, womit ich mich gerade beschäftige. Es wächst mit.</p>
-      <p class="ki-hinweis">Alles hier ist von mir entworfen. Ich arbeite mit KI-Unterstützung: beim Programmieren, bei Texten und bei Bildern.</p>
+      <p class="motto" aria-label="Pflegebildung, spielerisch umgesetzt."><span class="zucker">Pflegebildung, spielerisch umgesetzt.</span></p>
     </div>
-    <div class="people">
-      <figure class="pf"><img class="foto" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-portraet.webp" alt="Porträt von Barbara Magdalena Mayer: Frau mit Brille, braunen Haaren und grauer Bluse" width="480" height="480"><figcaption>KI-bearbeitetes Porträt</figcaption></figure>
-            <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#h-ueber" aria-label="Über mich"><img class="figur" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-figur.webp" alt="Gezeichnete Figur von Barbara: Frau mit Brille, graue Bluse, Jeans"></a>
-    </div>
+    <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#h-ueber" aria-label="Über mich"><img class="figur" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-figur.webp" alt="Gezeichnete Figur von Barbara Magdalena Mayer"></a>
   </header>
 
   <section class="spiel-start" aria-labelledby="h-spiel">
     <span class="eyebrow">Hier beginnen · Spiel</span>
     <h2 id="h-spiel">Insel-Hüpfen</h2>
-    <p>Hüpf über die Inseln meines Ideengartens und sammle Schätze in deinem Fischernetz: Ausmalbilder, Gesprochene Happen und Handreichungen. Am Ende kannst du dir ansehen, was du gefunden hast – und dich dann auf der Karte weiter zu den Inseln begeben.</p>
+    <p>Hüpf über die Inseln meines Ideengartens und sammle Schätze in deinem Fischernetz. Am Ende kannst du dir ansehen, was du gefunden hast. Wer mag, geht danach weiter zu den Inseln auf der Karte.</p>
+    <div class="sammlung" aria-label="Das gibt es zu finden"><span>Ausmalbilder</span><span>Gesprochene Happen</span><span>Handreichungen</span></div>
     <a class="btn" href="spiele/insel-huepfen/">Insel-Hüpfen spielen →</a>
+    <a class="weiter" href="https://barbara-magdalena-mayer.github.io/landkarte/">Danach weiter zur Karte →</a>
+    <div class="szene" aria-hidden="true">
+      <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="sand" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#f7e8c3"/><stop offset="70%" stop-color="#ecd3a0"/><stop offset="100%" stop-color="#d9b878"/>
+          </radialGradient>
+        </defs>
+        <!-- Wasserlinien -->
+        <g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round">
+          <path d="M40 120 q60 -16 120 0 t120 0"/><path d="M760 84 q60 -16 120 0 t120 0"/>
+          <path d="M120 300 q60 -16 120 0 t120 0"/><path d="M820 300 q60 -16 120 0 t120 0"/>
+          <path d="M420 470 q60 -16 120 0 t120 0"/>
+        </g>
+        <!-- Insel links: Fürsorge-Kompass -->
+        <g>
+          <ellipse cx="215" cy="392" rx="205" ry="66" fill="#0a443c" opacity=".55"/>
+          <path d="M28 378 q30 -34 96 -42 q84 -12 168 2 q86 12 104 40 q10 26 -34 42 q-70 24 -168 20 q-104 -4 -152 -28 q-34 -16 -14 -34Z" fill="url(#sand)"/>
+          <path d="M28 378 q30 -34 96 -42 q84 -12 168 2 q86 12 104 40 q10 26 -34 42 q-70 24 -168 20 q-104 -4 -152 -28 q-34 -16 -14 -34Z" fill="none" stroke="#b98f4e" stroke-width="7" stroke-dasharray="3 11" stroke-linecap="round"/>
+          <path d="M52 404 q90 30 196 24 q84 -4 128 -24" fill="none" stroke="#c8a15e" stroke-width="10" stroke-opacity=".45" stroke-linecap="round"/>
+          <g fill="#8d8577"><circle cx="70" cy="368" r="10"/><circle cx="118" cy="348" r="7"/><circle cx="330" cy="356" r="9"/><circle cx="368" cy="386" r="7"/><circle cx="96" cy="416" r="8"/><circle cx="300" cy="424" r="10"/></g>
+          <g fill="#b5ab98"><circle cx="84" cy="360" r="5"/><circle cx="344" cy="348" r="5"/><circle cx="316" cy="416" r="5"/></g>
+        </g>
+        <!-- Insel Mitte: Bindung und Sicherheit -->
+        <g>
+          <ellipse cx="600" cy="300" rx="190" ry="58" fill="#0a443c" opacity=".55"/>
+          <path d="M428 288 q26 -30 88 -38 q78 -10 156 2 q80 10 96 36 q8 24 -32 38 q-64 22 -156 18 q-96 -4 -140 -26 q-30 -14 -12 -30Z" fill="url(#sand)"/>
+          <path d="M428 288 q26 -30 88 -38 q78 -10 156 2 q80 10 96 36 q8 24 -32 38 q-64 22 -156 18 q-96 -4 -140 -26 q-30 -14 -12 -30Z" fill="none" stroke="#b98f4e" stroke-width="7" stroke-dasharray="3 11" stroke-linecap="round"/>
+          <path d="M452 312 q84 26 182 20 q76 -4 118 -22" fill="none" stroke="#c8a15e" stroke-width="10" stroke-opacity=".45" stroke-linecap="round"/>
+          <g fill="#8d8577"><circle cx="468" cy="280" r="9"/><circle cx="512" cy="262" r="6"/><circle cx="706" cy="268" r="8"/><circle cx="740" cy="296" r="6"/><circle cx="492" cy="324" r="7"/><circle cx="676" cy="332" r="9"/></g>
+          <g fill="#b5ab98"><circle cx="480" cy="272" r="4"/><circle cx="718" cy="260" r="4"/><circle cx="690" cy="324" r="4"/></g>
+        </g>
+        <!-- Insel rechts: Kleine Momente -->
+        <g>
+          <ellipse cx="972" cy="420" rx="198" ry="62" fill="#0a443c" opacity=".55"/>
+          <path d="M792 406 q28 -32 92 -40 q80 -12 162 2 q84 12 100 38 q10 26 -34 40 q-66 24 -162 20 q-100 -4 -146 -28 q-32 -14 -12 -32Z" fill="url(#sand)"/>
+          <path d="M792 406 q28 -32 92 -40 q80 -12 162 2 q84 12 100 38 q10 26 -34 40 q-66 24 -162 20 q-100 -4 -146 -28 q-32 -14 -12 -32Z" fill="none" stroke="#b98f4e" stroke-width="7" stroke-dasharray="3 11" stroke-linecap="round"/>
+          <path d="M816 432 q86 28 188 22 q80 -4 124 -24" fill="none" stroke="#c8a15e" stroke-width="10" stroke-opacity=".45" stroke-linecap="round"/>
+          <g fill="#8d8577"><circle cx="832" cy="396" r="9"/><circle cx="878" cy="378" r="6"/><circle cx="1088" cy="384" r="9"/><circle cx="1124" cy="412" r="7"/><circle cx="856" cy="444" r="8"/><circle cx="1060" cy="452" r="10"/></g>
+          <g fill="#b5ab98"><circle cx="846" cy="388" r="4"/><circle cx="1102" cy="376" r="4"/><circle cx="1074" cy="444" r="4"/></g>
+        </g>
+        <!-- Fischernetz mit Schätzen -->
+        <g>
+          <path d="M742 196 q66 44 58 116 q-4 44 -44 62 q-52 22 -96 -6 q-40 -26 -34 -78 q6 -64 58 -92 q30 -16 58 -2Z" fill="#052622" fill-opacity=".35" stroke="#e8d9ae" stroke-width="4"/>
+          <g stroke="#e8d9ae" stroke-opacity=".55" stroke-width="2">
+            <path d="M646 238 q70 34 148 10"/><path d="M634 292 q76 36 164 8"/><path d="M652 344 q62 28 132 4"/>
+            <path d="M676 206 q-16 84 8 160"/><path d="M724 196 q-8 92 10 178"/><path d="M770 216 q-20 80 -6 148"/>
+          </g>
+          <!-- Schatztruhen im Netz -->
+          <g>
+            <rect x="664" y="300" width="52" height="34" rx="6" fill="#a9742c"/><path d="M664 306 q26 -20 52 0 l0 8 l-52 0Z" fill="#c08a35"/><rect x="684" y="302" width="12" height="16" rx="3" fill="#f2c14e"/>
+            <rect x="726" y="268" width="46" height="30" rx="6" fill="#a9742c"/><path d="M726 274 q23 -18 46 0 l0 7 l-46 0Z" fill="#c08a35"/><rect x="743" y="270" width="11" height="14" rx="3" fill="#f2c14e"/>
+            <rect x="700" y="336" width="42" height="28" rx="6" fill="#a9742c"/><path d="M700 342 q21 -16 42 0 l0 6 l-42 0Z" fill="#c08a35"/><rect x="715" y="338" width="10" height="13" rx="3" fill="#f2c14e"/>
+          </g>
+          <path d="M742 196 q-40 -34 -96 -40" fill="none" stroke="#e8d9ae" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- Fisch -->
+        <path d="M330 210 q26 -20 54 -6 q-10 12 -10 22 q0 10 10 22 q-28 14 -54 -6 q-14 -16 0 -32Z" fill="#a8ddd2" opacity=".8"/>
+        <circle cx="356" cy="222" r="4" fill="#07332f"/>
+
+        <!-- Themennamen auf den Inseln -->
+        <g font-family="Source Sans 3,system-ui,sans-serif" font-size="31" font-weight="600" fill="#4a3a1e" text-anchor="middle">
+          <rect x="72" y="356" width="286" height="48" rx="24" fill="#f3e3bd" stroke="#d9bd7f"/>
+          <text x="215" y="389">Fürsorge-Kompass</text>
+          <rect x="408" y="262" width="384" height="48" rx="24" fill="#f3e3bd" stroke="#d9bd7f"/>
+          <text x="600" y="295">Bindung und Sicherheit</text>
+          <rect x="848" y="386" width="248" height="48" rx="24" fill="#f3e3bd" stroke="#d9bd7f"/>
+          <text x="972" y="419">Kleine Momente</text>
+        </g>
+      </svg>
+      <img class="figur-sticker" src="https://barbara-magdalena-mayer.github.io/bilder/barbara-portraet.webp" alt="" style="right:5%;top:-5%">
+    </div>
   </section>
 
   <section aria-labelledby="h-karte">
