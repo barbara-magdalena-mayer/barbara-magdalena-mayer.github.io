@@ -1,12 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Drei Entscheidungen, eine KI, die irren kann</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: Kopfband; Einstellungen als Karte; im Spiel zwei Spalten (Situation | Henderson-Waage), auf dem Handy gestapelt */
 :root{--bg:#F9EEF1;--surface:#ffffff;--sunk:#F3E3E8;--fg:#24382C;--muted:#5E5459;--line:#EAD5DB;--accent:#2F5240;--accent-fg:#ffffff;--head:#D5E2D6;--head-fg:#24382C;--head-sub:#3E5A49;--ki:#FBF3F6;--ki-line:#A8486A;--good:#2F5240;--good-bg:#E3EEE4;--mid:#6B5A60;--mid-bg:#F4ECEF;--bad:#A8486A;--bad-bg:#F8DDE5;--track:#EAD5DB;--pink:#B04E6B;--font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
@@ -74,28 +75,47 @@ button:not(:disabled):hover{animation:wackeln .45s ease-in-out}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
 <script src="spielende.js"></script>
-<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-</head>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" rel="icon" type="image/svg+xml"/><link href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* Einklappbare Karten (Vorschau) */
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
+details.klapp[open]>summary::after{content:"\2013"}
+details.klapp>summary h2,details.klapp>summary h3{margin:0}
+details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
+details.klapp-unter>summary{padding:8px 2px}
+.klapp-hinweis{opacity:.85}
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
+  table.klapp-tabelle tr.klapp-kopf{display:none}
+  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
+  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
+  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
+}
+@media print{details.klapp>summary::after{display:none}}
+</style></head>
 <body>
 <style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
-
 <header><div class="wrap"><h1>Drei Entscheidungen, eine KI, die irren kann</h1><p>Ein Pflegefall mit drei Entscheidungen. Kraft, Wille und Wissen nach Henderson gelten für Person X und für dich als Pflegeperson. Das Optimum hast du erreicht, wenn du den komplexen Fall ohne Hilfen löst und Fehler der KI erkennst.</p><div data-korb="henderson kww optimum ki zweiseiten"></div></div></header>
 <main><div class="wrap">
-<section class="card blog-card" aria-labelledby="blog-before-title">
- <p class="eyebrow">Vor dem Spiel · Denkfolie</p><h2 id="blog-before-title">Die Idee hinter meinen Lernfällen</h2>
- <p>In diesem Lernspiel suchst du nicht nur nach einer guten Handlung. Du beobachtest auch, welche Unterstützung dir beim Weiterlernen hilft.</p>
- <ul><li><strong>Handlungsoptimum:</strong> Was ist jetzt sicher, angemessen und realistisch?</li><li><strong>Lernoptimum:</strong> Welche Hilfe ermöglicht meinen nächsten Lernschritt?</li></ul>
- <p class="muted">Lies die <a href="artikel/optimum-zwei-seiten/">kurze Vertiefung zum Blogbeitrag</a> oder starte direkt mit dem Fall.</p>
-</section>
+<details aria-labelledby="blog-before-title" class="card blog-card klapp" open=""><summary><h2 id="blog-before-title">Die Idee hinter meinen Lernfällen</h2></summary>
+<p class="eyebrow">Vor dem Spiel · Denkfolie</p>
+<p>In diesem Lernspiel suchst du nicht nur nach einer guten Handlung. Du beobachtest auch, welche Unterstützung dir beim Weiterlernen hilft.</p>
+<ul><li><strong>Handlungsoptimum:</strong> Was ist jetzt sicher, angemessen und realistisch?</li><li><strong>Lernoptimum:</strong> Welche Hilfe ermöglicht meinen nächsten Lernschritt?</li></ul>
+<p class="muted">Lies die <a href="artikel/optimum-zwei-seiten/">kurze Vertiefung zum Blogbeitrag</a> oder starte direkt mit dem Fall.</p>
+</details>
 <div id="app"></div>
-<section class="card blog-card after" id="afterBlog" hidden aria-labelledby="blog-after-title">
- <p class="eyebrow">Nach dem Spiel · Reflexion</p><h2 id="blog-after-title">Was bleibt nach deiner Entscheidung?</h2>
- <p>Im Lernfall ging es nicht um eine versteckte Musterlösung. Entscheidend ist, wie du beobachtet, begründet und Unterstützung genutzt hast.</p>
- <ul><li>Was war unter den gegebenen Bedingungen dein Handlungsoptimum?</li><li>Welche Hilfe hat dein Lernoptimum unterstützt?</li><li>Was wäre dein nächster Lernschritt?</li></ul>
- <div class="row"><a class="primary" href="artikel/optimum-zwei-seiten/">Blogbeitrag vertiefen</a><a class="ghost" href="artikel/optimum-zwei-seiten/">Die zwei Optima nachlesen</a></div>
-</section>
+<details aria-labelledby="blog-after-title" class="card blog-card after klapp" hidden="" id="afterBlog"><summary><h2 id="blog-after-title">Was bleibt nach deiner Entscheidung?</h2></summary>
+<p class="eyebrow">Nach dem Spiel · Reflexion</p>
+<p>Im Lernfall ging es nicht um eine versteckte Musterlösung. Entscheidend ist, wie du beobachtet, begründet und Unterstützung genutzt hast.</p>
+<ul><li>Was war unter den gegebenen Bedingungen dein Handlungsoptimum?</li><li>Welche Hilfe hat dein Lernoptimum unterstützt?</li><li>Was wäre dein nächster Lernschritt?</li></ul>
+<div class="row"><a class="primary" href="artikel/optimum-zwei-seiten/">Blogbeitrag vertiefen</a><a class="ghost" href="artikel/optimum-zwei-seiten/">Die zwei Optima nachlesen</a></div>
+</details>
 </div></main>
-
 <script>
 const LEVEL={1:{name:'Einstieg',ki:'keine',kiText:'Keine KI-Unterstützung'},2:{name:'Erweiterung',ki:'plausibel',kiText:'KI antwortet plausibel, aber nicht immer richtig'},3:{name:'Komplex',ki:'fehlleitend',kiText:'KI antwortet unsinnig oder gefährlich'}};
 const HELP={full:'Viele Hilfen',some:'Wenige Hilfen',none:'Ohne Hilfen'};
@@ -247,9 +267,22 @@ function summary(){
 }
 setup();
 </script>
-
-<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="./" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
-<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
-<script src="https://barbara-magdalena-mayer.github.io/korb.js" defer></script>
-</body>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a aria-label="Barbara – zur Startseite" class="bmm-figur" href="./"><span class="bmm-box"><img alt="" src="bilder/barbara-figur.webp"/><img alt="" class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg"/></span></a>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/antippen.js"></script>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/korb.js"></script>
+<script>
+(function(){
+  function zielOeffnen(){
+    if(!location.hash) return;
+    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!z) return;
+    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
+    if(z.tagName==='DETAILS') z.open=true;
+  }
+  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
+  var vorher=[];
+  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
+  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
+})();
+</script></body>
 </html>

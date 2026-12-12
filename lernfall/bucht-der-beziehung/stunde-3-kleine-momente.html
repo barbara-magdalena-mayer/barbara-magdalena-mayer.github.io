@@ -1,14 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
 <title>Kleine Momente, große Beziehung · Ein Einstieg · Bucht der Beziehung</title>
-<meta name="description" content="Ein Einstieg zur Bucht der Beziehung: Validation an einer Abendszene und die offene Frage, wo Validation aufhört und Lügen anfängt. Arbeitsprobe von Barbara Magdalena Mayer.">
-<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-</head>
+<meta content="Ein Einstieg zur Bucht der Beziehung: Validation an einer Abendszene und die offene Frage, wo Validation aufhört und Lügen anfängt. Arbeitsprobe von Barbara Magdalena Mayer." name="description"/>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* Einklappbare Karten (Vorschau) */
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
+details.klapp[open]>summary::after{content:"\2013"}
+details.klapp>summary h2,details.klapp>summary h3{margin:0}
+details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
+details.klapp-unter>summary{padding:8px 2px}
+.klapp-hinweis{opacity:.85}
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
+  table.klapp-tabelle tr.klapp-kopf{display:none}
+  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
+  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
+  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
+}
+@media print{details.klapp>summary::after{display:none}}
+</style></head>
 <body>
 <style>
 @font-face{font-family:"Literata";font-weight:500;font-display:swap;src:url("../../fonts/literata-latin-600-normal.woff2") format("woff2")}
@@ -57,79 +79,83 @@ textarea{width:100%;min-height:80px;font:17px/1.5 "Source Sans 3",sans-serif;bor
   .arbeitsblatt{page-break-before:always}
 }
 </style>
-
 <div class="band">
-  <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/landkarte/#kleine-momente">← Zurück zur Landkarte (Insel: Kleine Momente, große Beziehung)</a></nav>
-  <span class="entwurf">Arbeitsprobe · erste Fassung · Bucht der Beziehung · Ein Einstieg</span>
-  <h1>Kleine Momente, große Beziehung</h1>
-  <p class="intro">Ein Einstieg in Validation: an einer einzigen Abendszene. Und eine Frage, die offen bleiben darf: Wo hört Validation auf, und wo fängt Lügen an?</p>
-  <p class="meta">Ein erfundener Lernfall. Bezug zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“: Ebene 3 (Information, Anleitung und Beratung) und Ebene 4 (Durchführung).</p>
+<nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/landkarte/#kleine-momente">← Zurück zur Landkarte (Insel: Kleine Momente, große Beziehung)</a></nav>
+<span class="entwurf">Arbeitsprobe · erste Fassung · Bucht der Beziehung · Ein Einstieg</span>
+<h1>Kleine Momente, große Beziehung</h1>
+<p class="intro">Ein Einstieg in Validation: an einer einzigen Abendszene. Und eine Frage, die offen bleiben darf: Wo hört Validation auf, und wo fängt Lügen an?</p>
+<p class="meta">Ein erfundener Lernfall. Bezug zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“: Ebene 3 (Information, Anleitung und Beratung) und Ebene 4 (Durchführung).</p><p class="klapp-hinweis">Tippe auf eine Überschrift, um den Abschnitt zu öffnen. So kannst du direkt zu dem Punkt gehen, der dich interessiert.</p>
+<details class="kasten klapp" open=""><summary><h2>Die Abendszene</h2></summary>
 
-  <section class="kasten">
-    <h2>Die Abendszene</h2>
-    <div class="fall">
-      <p><b>Die Person</b> ist 82 Jahre alt und lebt seit einem Jahr im Pflegeheim. Sie hat eine Demenz in mittlerer Phase. Früher hat sie lange in einer Großküche gearbeitet: Sie war immer früh auf und hat für viele gekocht. Seit fünf Jahren ist sie verwitwet. Ihre Tochter kommt sonntags. Sie mag Schlager aus ihrer Jugend und vertraute Handarbeit wie Kartoffelschälen und Tischdecken.</p>
-      <p>Es ist gegen Abend. Die Person steht mit Jacke an der Tür und sagt: <b>„Ich muss nach Hause, meine Mutter wartet.“</b> Wenn man sie übergeht oder drängt, wird sie laut.</p>
-    </div>
-  </section>
-
-  <section class="kasten">
-    <h2>Erst du</h2>
-    <p>Was würdest du in diesem Moment sagen? Schreib deinen ersten Satz auf, bevor du weiterliest. Er bleibt nur hier bei dir und wird nirgends gespeichert.</p>
-    <textarea aria-label="Mein erster Satz"></textarea>
-  </section>
-
-  <section class="kasten">
-    <h2>Drei Antworten im Vergleich</h2>
-    <div class="wahl"><b>Korrigieren:</b> „Ihre Mutter ist tot. Sie wohnen jetzt hier.“<br>Die Fakten stimmen. Aber das Gefühl dahinter bleibt ungehört. Die Person wird vermutlich lauter oder zieht sich zurück.</div>
-    <div class="wahl"><b>Zustimmen:</b> „Ja, Ihre Mutter wartet. Ich bringe Sie gleich hin.“<br>Das beruhigt vielleicht kurz. Aber es bestätigt etwas, das nicht stimmt. Und es macht ein Versprechen, das niemand halten kann.</div>
-    <div class="wahl"><b>Auf das Gefühl antworten:</b> „Sie wollen nach Hause. Sie waren immer für andere da. Auf Sie konnte man sich verlassen.“<br>Dieser Satz widerspricht nicht und stimmt auch nicht zu. Er greift auf, was die Person antreibt: Pflichtgefühl und Fürsorge, aus ihrem Leben in der Großküche. Danach kann eine vertraute Aufgabe helfen, zum Beispiel gemeinsam den Tisch zu decken.</div>
-    <p>Vergleich jetzt deinen ersten Satz: Welcher der drei Antworten ist er am nächsten?</p>
-  </section>
-
-  <section class="kasten">
-    <h2>Kurz erklärt: Validation</h2>
-    <p>Validation heißt hier: Gefühle ernst nehmen, statt Fakten zu korrigieren. Der Ansatz geht auf Naomi Feil zurück. Nicole Richard hat daraus die Integrative Validation entwickelt. So wie ich sie verstehe, hat sie drei Schritte:</p>
-    <ol>
-      <li><b>Wahrnehmen:</b> Welches Gefühl, welcher Antrieb steckt hinter dem, was die Person sagt oder tut?</li>
-      <li><b>Benennen und bestätigen:</b> Das Gefühl in kurzen, einfachen Sätzen aussprechen.</li>
-      <li><b>An das Leben anknüpfen:</b> Lebensthemen aufgreifen, die zu dem Gefühl passen.</li>
-    </ol>
-  </section>
-
-  <section class="kasten sand">
-    <h2>Die offene Frage</h2>
-    <p>Die Tochter ist dankbar, dass ihre Mutter ruhiger ist. Aber sie fragt: <b>„Lüge ich meine Mutter an, wenn ich nicht widerspreche?“</b></p>
-    <p>Hier gibt es keine fertige Antwort. Zwei Dinge sind gleichzeitig wichtig: ehrlich zu sein und dass es der Person gut geht. Denk darüber nach:</p>
-    <ul>
-      <li>Wo hört für dich Validation auf, und wo fängt Lügen an?</li>
-      <li>Ist Schweigen über die tote Mutter etwas anderes als „Ja, sie wartet“? Warum?</li>
-      <li>Was würdest du der Tochter sagen? Begründe deinen Satz.</li>
-    </ul>
-    <textarea aria-label="Meine Antwort an die Tochter"></textarea>
-  </section>
-
-  <section class="kasten">
-    <h2>Zum Weiterdenken zu dritt</h2>
-    <p>Wenn ihr die Szene ausprobieren wollt: Eine Person spielt die Person an der Tür, eine antwortet, eine beobachtet und notiert, welcher Satz das Gefühl getroffen hat.</p>
-    <p>Danach geht ihr bewusst aus der Rolle heraus, zum Beispiel mit einem Satz wie „Ich bin wieder ich.“ Zuerst sagen die Spielenden, wie es ihnen ging. Erst dann spricht die beobachtende Person.</p>
-  </section>
-
-  <section>
-    <p class="meta"><b>Quellen:</b> DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz. Osnabrück: DNQP. Hier nur die öffentlich bekannte Struktur, kein Volltext. Angelehnt an die Fassung von 2019. 2026 wurde der Standard zum ersten Mal aktualisiert. Wer heute damit arbeitet, liest bitte in der aktualisierten Fassung nach. · Feil, N. &amp; de Klerk-Rubin, V. (2023): Validation. Ein Weg zum Verständnis verwirrter alter Menschen. 12. Auflage. München: Ernst Reinhardt. · Richard, N. &amp; Richard, M. (2016): Integrative Validation nach Richard®. Menschen mit Demenz wertschätzend begegnen. 2. Auflage. Bollendorf: Institut für Integrative Validation.<br>Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet. Erste Fassung. <b>Aufgenommen:</b> Dezember 2026.</p>
-    <div class="links">
-      <a href="https://barbara-magdalena-mayer.github.io/landkarte/#kleine-momente">Zur Insel „Kleine Momente, große Beziehung“ auf der Landkarte</a>
-      <a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Alle Arbeitsproben</a>
-    </div>
-    <nav class="nav">
-      <a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-2-verstehenshypothese.html">← Was will mir dieses Verhalten sagen?</a>
-      <a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-4-wohlbefinden.html">Woran sehe ich, dass es ihr gutgeht? →</a>
-    </nav>
-  </section>
+<div class="fall">
+<p><b>Die Person</b> ist 82 Jahre alt und lebt seit einem Jahr im Pflegeheim. Sie hat eine Demenz in mittlerer Phase. Früher hat sie lange in einer Großküche gearbeitet: Sie war immer früh auf und hat für viele gekocht. Seit fünf Jahren ist sie verwitwet. Ihre Tochter kommt sonntags. Sie mag Schlager aus ihrer Jugend und vertraute Handarbeit wie Kartoffelschälen und Tischdecken.</p>
+<p>Es ist gegen Abend. Die Person steht mit Jacke an der Tür und sagt: <b>„Ich muss nach Hause, meine Mutter wartet.“</b> Wenn man sie übergeht oder drängt, wird sie laut.</p>
 </div>
+</details>
+<details class="kasten klapp"><summary><h2>Erst du</h2></summary>
 
+<p>Was würdest du in diesem Moment sagen? Schreib deinen ersten Satz auf, bevor du weiterliest. Er bleibt nur hier bei dir und wird nirgends gespeichert.</p>
+<textarea aria-label="Mein erster Satz"></textarea>
+</details>
+<details class="kasten klapp"><summary><h2>Drei Antworten im Vergleich</h2></summary>
+
+<div class="wahl"><b>Korrigieren:</b> „Ihre Mutter ist tot. Sie wohnen jetzt hier.“<br/>Die Fakten stimmen. Aber das Gefühl dahinter bleibt ungehört. Die Person wird vermutlich lauter oder zieht sich zurück.</div>
+<div class="wahl"><b>Zustimmen:</b> „Ja, Ihre Mutter wartet. Ich bringe Sie gleich hin.“<br/>Das beruhigt vielleicht kurz. Aber es bestätigt etwas, das nicht stimmt. Und es macht ein Versprechen, das niemand halten kann.</div>
+<div class="wahl"><b>Auf das Gefühl antworten:</b> „Sie wollen nach Hause. Sie waren immer für andere da. Auf Sie konnte man sich verlassen.“<br/>Dieser Satz widerspricht nicht und stimmt auch nicht zu. Er greift auf, was die Person antreibt: Pflichtgefühl und Fürsorge, aus ihrem Leben in der Großküche. Danach kann eine vertraute Aufgabe helfen, zum Beispiel gemeinsam den Tisch zu decken.</div>
+<p>Vergleich jetzt deinen ersten Satz: Welcher der drei Antworten ist er am nächsten?</p>
+</details>
+<details class="kasten klapp"><summary><h2>Kurz erklärt: Validation</h2></summary>
+
+<p>Validation heißt hier: Gefühle ernst nehmen, statt Fakten zu korrigieren. Der Ansatz geht auf Naomi Feil zurück. Nicole Richard hat daraus die Integrative Validation entwickelt. So wie ich sie verstehe, hat sie drei Schritte:</p>
+<ol>
+<li><b>Wahrnehmen:</b> Welches Gefühl, welcher Antrieb steckt hinter dem, was die Person sagt oder tut?</li>
+<li><b>Benennen und bestätigen:</b> Das Gefühl in kurzen, einfachen Sätzen aussprechen.</li>
+<li><b>An das Leben anknüpfen:</b> Lebensthemen aufgreifen, die zu dem Gefühl passen.</li>
+</ol>
+</details>
+<details class="kasten sand klapp"><summary><h2>Die offene Frage</h2></summary>
+
+<p>Die Tochter ist dankbar, dass ihre Mutter ruhiger ist. Aber sie fragt: <b>„Lüge ich meine Mutter an, wenn ich nicht widerspreche?“</b></p>
+<p>Hier gibt es keine fertige Antwort. Zwei Dinge sind gleichzeitig wichtig: ehrlich zu sein und dass es der Person gut geht. Denk darüber nach:</p>
+<ul>
+<li>Wo hört für dich Validation auf, und wo fängt Lügen an?</li>
+<li>Ist Schweigen über die tote Mutter etwas anderes als „Ja, sie wartet“? Warum?</li>
+<li>Was würdest du der Tochter sagen? Begründe deinen Satz.</li>
+</ul>
+<textarea aria-label="Meine Antwort an die Tochter"></textarea>
+</details>
+<details class="kasten klapp"><summary><h2>Zum Weiterdenken zu dritt</h2></summary>
+
+<p>Wenn ihr die Szene ausprobieren wollt: Eine Person spielt die Person an der Tür, eine antwortet, eine beobachtet und notiert, welcher Satz das Gefühl getroffen hat.</p>
+<p>Danach geht ihr bewusst aus der Rolle heraus, zum Beispiel mit einem Satz wie „Ich bin wieder ich.“ Zuerst sagen die Spielenden, wie es ihnen ging. Erst dann spricht die beobachtende Person.</p>
+</details>
+<section>
+<p class="meta"><b>Quellen:</b> DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz. Osnabrück: DNQP. Hier nur die öffentlich bekannte Struktur, kein Volltext. Angelehnt an die Fassung von 2019. 2026 wurde der Standard zum ersten Mal aktualisiert. Wer heute damit arbeitet, liest bitte in der aktualisierten Fassung nach. · Feil, N. &amp; de Klerk-Rubin, V. (2023): Validation. Ein Weg zum Verständnis verwirrter alter Menschen. 12. Auflage. München: Ernst Reinhardt. · Richard, N. &amp; Richard, M. (2016): Integrative Validation nach Richard®. Menschen mit Demenz wertschätzend begegnen. 2. Auflage. Bollendorf: Institut für Integrative Validation.<br/>Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet. Erste Fassung. <b>Aufgenommen:</b> Dezember 2026.</p>
+<div class="links">
+<a href="https://barbara-magdalena-mayer.github.io/landkarte/#kleine-momente">Zur Insel „Kleine Momente, große Beziehung“ auf der Landkarte</a>
+<a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Alle Arbeitsproben</a>
+</div>
+<nav class="nav">
+<a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-2-verstehenshypothese.html">← Was will mir dieses Verhalten sagen?</a>
+<a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-4-wohlbefinden.html">Woran sehe ich, dass es ihr gutgeht? →</a>
+</nav>
+</section>
+</div>
 <div class="band"><footer>Arbeitsprobe von Barbara Magdalena Mayer · Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet · Stand: Dezember 2026 · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#impressum">Impressum</a> · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#datenschutz">Datenschutz</a></footer></div>
-
-<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
-</body>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/antippen.js"></script>
+<script>
+(function(){
+  function zielOeffnen(){
+    if(!location.hash) return;
+    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!z) return;
+    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
+    if(z.tagName==='DETAILS') z.open=true;
+  }
+  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
+  var vorher=[];
+  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
+  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
+})();
+</script></body>
 </html>

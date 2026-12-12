@@ -1,11 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Du kümmerst dich um andere. Wer kümmert sich um dich?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: Kopfband; links der Kompass mit Reglern und Brillen-Buttons, rechts die Deutung durch die aufgesetzte Brille und der eigene nächste Schritt. Farben aus Barbaras Fürsorge-Kompass-Grafik. */
 :root{--bg:#F7F4EE;--surface:#FFFFFF;--sunk:#EFEAE0;--fg:#0F3D4C;--muted:#56706D;--line:#DCD5C8;--navy:#0F3D4C;--teal:#176B68;--coral:#E89178;--coral-ink:#B5543A;--hen:#2F6B3F;--hen-bg:#E3EFE5;--pep:#7A3E8C;--pep-bg:#F1E5F4;--arb:#9A6A12;--arb-bg:#F7ECD6;--ki:#B0304F;--ki-bg:#FBE3EA;--good:#2F6B3F;--good-bg:#E3EFE5;--bad:#B0304F;--bad-bg:#FBE3EA;--compass-bg:#FFFFFF;--font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -74,50 +75,69 @@ textarea{display:block;width:100%;min-height:80px;resize:vertical;border:1px sol
 @media(max-width:860px){.grid{grid-template-columns:1fr}.glasses{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script src="spielende.js"></script>
-<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-</head>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" rel="icon" type="image/svg+xml"/><link href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* Einklappbare Karten (Vorschau) */
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
+details.klapp[open]>summary::after{content:"\2013"}
+details.klapp>summary h2,details.klapp>summary h3{margin:0}
+details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
+details.klapp-unter>summary{padding:8px 2px}
+.klapp-hinweis{opacity:.85}
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
+  table.klapp-tabelle tr.klapp-kopf{display:none}
+  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
+  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
+  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
+}
+@media print{details.klapp>summary::after{display:none}}
+</style></head>
 <body>
 <style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
-
 <header><div class="wrap"><h1>Du kümmerst dich um andere. Wer kümmert sich um dich?</h1><p>Stell deinen Kompass ein. Die Nadel zeigt, wo gerade der größte Unterstützungsbedarf liegen könnte. Dann setz nacheinander verschiedene Brillen auf: Jede deutet denselben Kompass anders. Eine davon ist eine KI, und der solltest du nicht alles glauben.</p><p class="control-cue">Bedienung: Regler antippen oder ziehen. Brillen, Bereiche und beschriftete Bereiche im Kompass kannst du antippen.</p><div data-korb="henderson peplau optimum acht"></div><p style="margin-top:10px"><a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html" style="color:inherit;font-weight:700">← Zurück zur Spielwerkstatt</a></p></div></header>
 <main><div class="wrap stack">
- <div class="grid">
-  <section class="card stack">
-   <div class="glasses" role="group" aria-label="Brille wählen" id="glasses"></div>
-   <div class="compass"><svg id="cmp" viewBox="-85 0 670 500" role="img" aria-label="Fürsorge-Kompass mit deinen Werten"></svg></div>
-   <div class="stack" style="gap:8px">
-    <div class="row" style="justify-content:space-between"><span class="label">Deine Standortbestimmung (1 bis 10)</span><span class="muted" id="sample">Beispielwerte</span></div>
-    <div class="sliders" id="sliders"></div>
-   </div>
-  </section>
-  <section class="stack">
-   <div class="card stack">
-    <div class="row" style="justify-content:space-between"><span class="label">Bereich</span><div class="areas" id="areas" role="group" aria-label="Bereich wählen"></div></div>
-    <div id="lens"></div>
-   </div>
-   <div class="card stack">
-    <h2>Dein nächster kleiner Schritt</h2>
-    <p class="muted">Für die nächsten sieben Tage. So konkret, dass du später prüfen kannst, ob er stattgefunden hat.</p>
-    <label for="mystep" class="label">Mein Schritt</label>
-    <textarea id="mystep" inputmode="text" autocapitalize="sentences" spellcheck="true" placeholder="Zum Beispiel: Am Mittwoch nach dem Dienst zehn Minuten mit meiner Vertrauensperson telefonieren."></textarea>
-    <div class="row"><button class="primary" id="check">Schritt prüfen</button></div>
-    <div id="checkres" aria-live="polite"></div>
-   </div>
-  </section>
- </div>
- <section class="card stack">
-  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Alle Brillen auf einen Blick</h2><button class="ghost" id="cmpbtn" aria-expanded="false">Vergleich zeigen</button></div>
-  <div class="cmp" id="cmptable" hidden></div>
- </section>
- <section class="card stack">
-  <h3>Über dieses Lernspiel</h3>
-  <p class="muted" style="max-width:68ch">Der Fürsorge-Kompass stammt aus Barbaras Handreichung „Acht Schritte für schwere Tage im Beruf“. Hier wird er mit verschiedenen Brillen gelesen: Henderson fragt nach Kraft, Wille und Wissen. Peplau fragt nach Beziehungen und Rollen. Die Arbeitsbedingungen-Brille fragt mit WHO und BAuA, was gar kein persönliches Problem ist, sondern ein strukturelles. Die KI-Brille klingt überzeugend und liegt trotzdem oft daneben.</p>
-  <p class="muted" style="max-width:68ch">Die Prüfung deines Schritts macht keine KI, sondern eine einfache, offen gezeigte Regel. Auch das gehört zum Lernen: zu sehen, was eine Regel erkennt und was sie übersieht.</p>
-  <p class="help">Dieses Spiel ersetzt keine Beratung. Wenn Beschwerden anhalten oder zunehmen: Hausarztpraxis, betriebsärztlicher Dienst, psychotherapeutische Praxis oder Beratungsstelle. Die TelefonSeelsorge ist rund um die Uhr erreichbar unter 0800 1110111 oder 0800 1110222. In akuter Gefahr: 112.</p>
-  <p class="muted"><strong>Konzept:</strong> Barbara Magdalena Mayer · Technische Umsetzung mit KI-Unterstützung · Theorien: Henderson (1966), Peplau (1952) · Arbeitsbedingungen nach WHO „Mental health at work“ und BAuA „Psychische Faktoren“</p>
- </section>
-</div></main>
+<div class="grid">
+<section class="card stack">
+<div aria-label="Brille wählen" class="glasses" id="glasses" role="group"></div>
+<div class="compass"><svg aria-label="Fürsorge-Kompass mit deinen Werten" id="cmp" role="img" viewbox="-85 0 670 500"></svg></div>
+<div class="stack" style="gap:8px">
+<div class="row" style="justify-content:space-between"><span class="label">Deine Standortbestimmung (1 bis 10)</span><span class="muted" id="sample">Beispielwerte</span></div>
+<div class="sliders" id="sliders"></div>
+</div>
+</section>
+<section class="stack">
+<div class="card stack">
+<div class="row" style="justify-content:space-between"><span class="label">Bereich</span><div aria-label="Bereich wählen" class="areas" id="areas" role="group"></div></div>
+<div id="lens"></div>
+</div>
+<div class="card stack">
+<h2>Dein nächster kleiner Schritt</h2>
+<p class="muted">Für die nächsten sieben Tage. So konkret, dass du später prüfen kannst, ob er stattgefunden hat.</p>
+<label class="label" for="mystep">Mein Schritt</label>
+<textarea autocapitalize="sentences" id="mystep" inputmode="text" placeholder="Zum Beispiel: Am Mittwoch nach dem Dienst zehn Minuten mit meiner Vertrauensperson telefonieren." spellcheck="true"></textarea>
+<div class="row"><button class="primary" id="check">Schritt prüfen</button></div>
+<div aria-live="polite" id="checkres"></div>
+</div>
+</section>
+</div>
+<details class="card stack klapp"><summary><h2 style="margin:0">Alle Brillen auf einen Blick</h2></summary>
+<div class="row" style="justify-content:space-between"><button aria-expanded="false" class="ghost" id="cmpbtn">Vergleich zeigen</button></div>
+<div class="cmp" hidden="" id="cmptable"></div>
+</details>
+<details class="card stack klapp"><summary><h3>Über dieses Lernspiel</h3></summary>
 
+<p class="muted" style="max-width:68ch">Der Fürsorge-Kompass stammt aus Barbaras Handreichung „Acht Schritte für schwere Tage im Beruf“. Hier wird er mit verschiedenen Brillen gelesen: Henderson fragt nach Kraft, Wille und Wissen. Peplau fragt nach Beziehungen und Rollen. Die Arbeitsbedingungen-Brille fragt mit WHO und BAuA, was gar kein persönliches Problem ist, sondern ein strukturelles. Die KI-Brille klingt überzeugend und liegt trotzdem oft daneben.</p>
+<p class="muted" style="max-width:68ch">Die Prüfung deines Schritts macht keine KI, sondern eine einfache, offen gezeigte Regel. Auch das gehört zum Lernen: zu sehen, was eine Regel erkennt und was sie übersieht.</p>
+<p class="help">Dieses Spiel ersetzt keine Beratung. Wenn Beschwerden anhalten oder zunehmen: Hausarztpraxis, betriebsärztlicher Dienst, psychotherapeutische Praxis oder Beratungsstelle. Die TelefonSeelsorge ist rund um die Uhr erreichbar unter 0800 1110111 oder 0800 1110222. In akuter Gefahr: 112.</p>
+<p class="muted"><strong>Konzept:</strong> Barbara Magdalena Mayer · Technische Umsetzung mit KI-Unterstützung · Theorien: Henderson (1966), Peplau (1952) · Arbeitsbedingungen nach WHO „Mental health at work“ und BAuA „Psychische Faktoren“</p>
+</details>
+</div></main>
 <script>
 const AREAS=[{id:'o',name:'Orientierung',sub:'Reflexion, Lernen, Leben außerhalb der Arbeit',ang:0,dx:0,dy:-1},{id:'b',name:'Beziehungen',sub:'Kontakt zu Menschen, die dir guttun',ang:90,dx:1,dy:0},{id:'k',name:'Körper',sub:'Schlaf, Essen, Bewegung, Erholung',ang:180,dx:0,dy:1},{id:'g',name:'Gefühle',sub:'Wahrnehmen, ausdrücken, regulieren',ang:270,dx:-1,dy:0}];
 const LENSES={
@@ -233,8 +253,22 @@ function cmpTable(){
 const _p=panel;panel=function(){_p();cmpTable()};
 draw();panel();
 </script>
-<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="./" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
-<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
-<script src="https://barbara-magdalena-mayer.github.io/korb.js" defer></script>
-</body>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a aria-label="Barbara – zur Startseite" class="bmm-figur" href="./"><span class="bmm-box"><img alt="" src="bilder/barbara-figur.webp"/><img alt="" class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg"/></span></a>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/antippen.js"></script>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/korb.js"></script>
+<script>
+(function(){
+  function zielOeffnen(){
+    if(!location.hash) return;
+    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!z) return;
+    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
+    if(z.tagName==='DETAILS') z.open=true;
+  }
+  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
+  var vorher=[];
+  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
+  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
+})();
+</script></body>
 </html>

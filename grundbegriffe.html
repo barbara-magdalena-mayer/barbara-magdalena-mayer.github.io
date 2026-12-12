@@ -1,12 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Grundbegriffe: Pflegetheorie, Virginia Henderson, Kraft – Wille – Wissen, Hildegard Peplau und Lernen am Optimum – verständlich erklärt.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="Grundbegriffe: Pflegetheorie, Virginia Henderson, Kraft – Wille – Wissen, Hildegard Peplau und Lernen am Optimum – verständlich erklärt." name="description"/>
 <title>Grundbegriffe · Lernen am Optimum</title>
-<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link as="font" crossorigin="" href="fonts/source-sans-3-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <style>
 @font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/literata-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/literata-latin-600-normal.woff2") format("woff2")}
@@ -97,327 +98,310 @@ button:focus-visible,a:focus-visible{outline:3px solid #d4a373;outline-offset:2p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kww-card .ex{transition:none}}
 .area-title{font-family:var(--display);font-size:1.25rem;margin:22px 0 4px;padding-top:14px;border-top:2px solid var(--line)}
 </style>
-<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-</head>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" rel="icon" type="image/svg+xml"/><link href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* Einklappbare Karten (Vorschau) */
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
+details.klapp[open]>summary::after{content:"\2013"}
+details.klapp>summary h2,details.klapp>summary h3{margin:0}
+details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
+details.klapp-unter>summary{padding:8px 2px}
+.klapp-hinweis{opacity:.85}
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
+  table.klapp-tabelle tr.klapp-kopf{display:none}
+  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
+  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
+  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
+}
+@media print{details.klapp>summary::after{display:none}}
+</style></head>
 <body>
 <style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Alles hier sind Arbeitsproben.</b> Vereinfachte Modelle, um zu verstehen und Einblick zu bekommen. Sie zeigen, was möglich ist. Keine Beratung, keine fertigen Produkte.</p>
 <div class="wrap">
+<a class="back" href="./">← Zur Startseite</a>
+<header class="hero">
+<span class="eyebrow">Grundbegriffe · zum Einstieg</span>
+<h1>Worum es mir geht</h1>
+<p class="lead">Diese Seite ist für alle, die weder aus der Pflege noch aus der Didaktik kommen. Sie erklärt in wenigen Schritten die Ideen, mit denen ich arbeite – von der Pflegetheorie bis zu meinem eigenen Ansatz.</p>
+<nav aria-label="Inhalt" class="toc">
+<a href="#was-ich-mache">Digitale dritte Lernorte</a>
+<a href="#beispiel">Nur ein Beispiel</a>
+<a href="#ki">Die KI, die irren darf</a>
+<a href="#pflegetheorie">Pflegetheorie</a>
+<a href="#henderson">Virginia Henderson</a>
+<a href="#kww">Kraft · Wille · Wissen</a>
+<a href="#beziehung">Beide Seiten</a>
+<a href="#peplau">Hildegard Peplau</a>
+<a href="#optimum">Das zweigeteilte Optimum</a>
+<a href="#arbeiten">Die Arbeitsproben</a>
+<a href="#quellen">Quellen</a>
+</nav>
+<div data-korb="alle"></div>
+</header><p class="klapp-hinweis">Tippe auf eine Überschrift, um den Abschnitt zu öffnen. So kannst du direkt zu dem Punkt gehen, der dich interessiert.</p>
+<details aria-labelledby="t1" class="term klapp" id="was-ich-mache" open=""><summary><div class="term-head"><span class="num">01</span><h2 id="t1">Was ich mache: digitale dritte Lernorte</h2></div></summary>
 
-  <a class="back" href="./">← Zur Startseite</a>
+<p>In der beruflichen Bildung lernt man an zwei bekannten Orten: in der Schule und im Betrieb. Als <strong>dritten Lernort</strong> bezeichnet man einen zusätzlichen Übungsraum dazwischen – in der Pflegeausbildung zum Beispiel ein Übungsraum mit Puppen und Simulationen, das sogenannte Skills Lab.</p>
+<p>Ich baue solche dritten Lernorte <strong>digital</strong>: begehbare Räume, Lernspiele und Fälle im Browser. Man kann sie jederzeit und von überall betreten, ausprobieren, Fehler machen und neu anfangen – ohne dass jemandem dabei etwas passiert. Man liest dort nicht nur, man handelt und muss begründen, warum.</p>
+<div class="inshort"><b>Kurz gesagt</b>Ich gestalte digitale Übungsorte, in denen man berufliches Handeln unter Unsicherheit ausprobieren kann.</div>
+</details>
+<details aria-labelledby="t1b" class="term klapp" id="beispiel"><summary><div class="term-head"><span class="num">02</span><h2 id="t1b">Pflege ist nur das Beispiel</h2></div></summary>
 
-  <header class="hero">
-    <span class="eyebrow">Grundbegriffe · zum Einstieg</span>
-    <h1>Worum es mir geht</h1>
-    <p class="lead">Diese Seite ist für alle, die weder aus der Pflege noch aus der Didaktik kommen. Sie erklärt in wenigen Schritten die Ideen, mit denen ich arbeite – von der Pflegetheorie bis zu meinem eigenen Ansatz.</p>
-    <nav class="toc" aria-label="Inhalt">
-      <a href="#was-ich-mache">Digitale dritte Lernorte</a>
-      <a href="#beispiel">Nur ein Beispiel</a>
-      <a href="#ki">Die KI, die irren darf</a>
-      <a href="#pflegetheorie">Pflegetheorie</a>
-      <a href="#henderson">Virginia Henderson</a>
-      <a href="#kww">Kraft · Wille · Wissen</a>
-      <a href="#beziehung">Beide Seiten</a>
-      <a href="#peplau">Hildegard Peplau</a>
-      <a href="#optimum">Das zweigeteilte Optimum</a>
-      <a href="#arbeiten">Die Arbeitsproben</a>
-      <a href="#quellen">Quellen</a>
-    </nav>
-    <div data-korb="alle"></div>
-  </header>
+<p>Alle meine bisherigen Arbeiten spielen im Gesundheitswesen, weil ich dort meine Berufserfahrung habe. Die Pflege ist aber nur das <strong>Beispiel</strong>, nicht das Thema.</p>
+<p class="muted">Die Bauweise könnte sich auch auf andere Berufe übertragen lassen, in denen man Situationen einschätzen, entscheiden und sein Handeln begründen muss, etwa im Handwerk, im Büro oder in der Sozialarbeit. Ausprobiert habe ich das bisher an einem Beispiel aus dem Bau. Deshalb erkläre ich auf dieser Seite auch die Pflegetheorien – damit man die Beispiele versteht, ohne aus der Pflege zu kommen.</p>
+</details>
+<details aria-labelledby="t1c" class="term klapp" id="ki"><summary><div class="term-head"><span class="num">03</span><h2 id="t1c">Was ich ausprobiere: eine KI, die irren darf</h2></div></summary>
 
-  <section class="term" id="was-ich-mache" aria-labelledby="t1">
-    <div class="term-head"><span class="num">01</span><h2 id="t1">Was ich mache: digitale dritte Lernorte</h2></div>
-    <p>In der beruflichen Bildung lernt man an zwei bekannten Orten: in der Schule und im Betrieb. Als <strong>dritten Lernort</strong> bezeichnet man einen zusätzlichen Übungsraum dazwischen – in der Pflegeausbildung zum Beispiel ein Übungsraum mit Puppen und Simulationen, das sogenannte Skills Lab.</p>
-    <p>Ich baue solche dritten Lernorte <strong>digital</strong>: begehbare Räume, Lernspiele und Fälle im Browser. Man kann sie jederzeit und von überall betreten, ausprobieren, Fehler machen und neu anfangen – ohne dass jemandem dabei etwas passiert. Man liest dort nicht nur, man handelt und muss begründen, warum.</p>
-    <div class="inshort"><b>Kurz gesagt</b>Ich gestalte digitale Übungsorte, in denen man berufliches Handeln unter Unsicherheit ausprobieren kann.</div>
-  </section>
-
-  <section class="term" id="beispiel" aria-labelledby="t1b">
-    <div class="term-head"><span class="num">02</span><h2 id="t1b">Pflege ist nur das Beispiel</h2></div>
-    <p>Alle meine bisherigen Arbeiten spielen im Gesundheitswesen, weil ich dort meine Berufserfahrung habe. Die Pflege ist aber nur das <strong>Beispiel</strong>, nicht das Thema.</p>
-    <p class="muted">Die Bauweise könnte sich auch auf andere Berufe übertragen lassen, in denen man Situationen einschätzen, entscheiden und sein Handeln begründen muss, etwa im Handwerk, im Büro oder in der Sozialarbeit. Ausprobiert habe ich das bisher an einem Beispiel aus dem Bau. Deshalb erkläre ich auf dieser Seite auch die Pflegetheorien – damit man die Beispiele versteht, ohne aus der Pflege zu kommen.</p>
-  </section>
-
-  <section class="term" id="ki" aria-labelledby="t1c">
-    <div class="term-head"><span class="num">03</span><h2 id="t1c">Was ich ausprobiere: eine KI, die irren darf</h2></div>
-    <p>In meine Lernorte kann man eine <strong>simulierte KI</strong> dazuschalten. Sie gibt Hinweise und eröffnet zusätzliche Perspektiven – aber sie liegt mal richtig, mal halb richtig und mal falsch. Das ist Absicht.</p>
-    <p>Im Berufsalltag begegnen uns KI-Werkzeuge längst. Sie klingen oft überzeugend, auch wenn sie irren. In meinen Lernorten übt man genau das: einen Hinweis nicht einfach zu übernehmen, sondern zu prüfen, was daran stimmt – und am Ende selbst zu entscheiden.</p>
-    <div class="brille">
-      <span><b>Ohne KI</b><small>Was weiß ich selbst?</small></span>
-      <span><b>Mit KI</b><small>Was ist an dem Hinweis belastbar?</small></span>
-      <span><b>KI liegt falsch</b><small>Was entscheide ich trotzdem – und warum?</small></span>
-    </div>
-    <p class="small-note">Die KI ist simuliert: Ihre Antworten sind von mir vorher festgelegt – auch die falschen.</p>
-    <div class="inshort"><b>Kurz gesagt</b>Die KI ist kein Lehrer, sondern eine zusätzliche Stimme, die man prüfen muss.</div>
-  </section>
-
-  <section class="term" id="pflegetheorie" aria-labelledby="t2">
-    <div class="term-head"><span class="num">04</span><h2 id="t2">Was ist eine Pflegetheorie?</h2></div>
-    <p>Eine Pflegetheorie ist ein durchdachtes Gedankengebäude darüber, was Pflege ist, wozu sie da ist und worauf Pflegende achten sollen. Sie beschreibt keine einzelnen Handgriffe, sondern einen <em>Blickwinkel</em>.</p>
-    <p>Man kann sie sich wie eine Brille vorstellen. Dieselbe Situation sieht durch verschiedene Brillen unterschiedlich aus: Die eine lenkt den Blick auf Bedürfnisse, die andere auf die Beziehung zwischen zwei Menschen, eine dritte auf Selbstständigkeit.</p>
-    <p class="muted">Was man mit einer Pflegetheorie macht:</p>
-    <div class="brille">
-      <span><b>Wahrnehmen</b><small>Worauf schaue ich in dieser Situation?</small></span>
-      <span><b>Ordnen</b><small>Was ist wichtig, was fehlt?</small></span>
-      <span><b>Begründen</b><small>Warum handle ich so und nicht anders?</small></span>
-    </div>
-    <div class="inshort"><b>Kurz gesagt</b>Eine Theorie gibt keine Antwort vor. Sie hilft, die richtigen Fragen zu stellen.</div>
-  </section>
-
-  <section class="term" id="henderson" aria-labelledby="t3">
-    <div class="term-head"><span class="num">05</span><h2 id="t3">Virginia Henderson</h2></div>
-    <p>Virginia Henderson (1897–1996) war eine US-amerikanische Pflegelehrerin und Pflegewissenschaftlerin. Sie gehört zu den bekanntesten Stimmen der Pflege im 20. Jahrhundert. Ihre Beschreibung, was Pflege ausmacht, wurde in den 1960er-Jahren über den Weltbund der Pflegenden (ICN) in vielen Sprachen verbreitet.</p>
-    <p>Ihr Grundgedanke, sinngemäß: Pflege unterstützt Menschen – ob krank oder gesund – bei dem, was sie für ihre Gesundheit, ihre Genesung oder ein friedliches Sterben tun würden, <strong>wenn sie die nötige Kraft, den nötigen Willen oder das nötige Wissen hätten</strong>. Ziel ist, dass sie es möglichst bald wieder selbst können.</p>
-    <blockquote>„… if he had the necessary strength, will or knowledge.“<footer>Henderson, 1966, The Nature of Nursing</footer></blockquote>
-    <p class="muted">Henderson nennt vierzehn Grundbedürfnisse, bei denen Menschen Unterstützung brauchen können:</p>
-    <ul class="needs">
-      <li>Atmen</li><li>Essen und Trinken</li><li>Ausscheiden</li><li>Bewegen und Haltung</li><li>Schlafen und Ruhen</li><li>Sich kleiden</li><li>Körpertemperatur</li><li>Körperpflege</li><li>Gefahren vermeiden</li><li>Kommunizieren</li><li>Glauben leben</li><li>Arbeiten</li><li>Spielen und Freizeit</li><li>Lernen und Entdecken</li>
-    </ul>
-    <p class="small-note">Warum Henderson? Ihre Idee ist einfach, alltagsnah und auch ohne Fachwissen verständlich. Sie ist für mich ein Beispiel – meine Spiele lassen sich auch mit anderen Theorien spielen.</p>
-  </section>
-
-  <section class="term" id="kww" aria-labelledby="t4">
-    <div class="term-head"><span class="num">06</span><h2 id="t4">Kraft · Wille · Wissen</h2></div>
-    <p>Aus Hendersons Satz nehme ich die drei Begriffe heraus, die beschreiben, <em>was fehlen kann</em>, wenn jemand etwas nicht selbst schafft. Fehlt eines davon, braucht es Unterstützung – aber jeweils eine andere.</p>
-    <div class="kww">
-      <div class="switch" role="group" aria-label="Blickwinkel wählen">
-        <button type="button" data-who="patient" aria-pressed="true">Die gepflegte Person</button>
-        <button type="button" data-who="pflege" aria-pressed="false">Die Pflegekraft</button>
-      </div>
-      <p class="kww-who" id="kww-who" aria-live="polite">Beispiel: Ein Mann soll nach einer Operation wieder selbst aufstehen.</p>
-      <div class="kww-grid">
-        <div class="kww-card"><h3>Kraft</h3><p class="q">Kann ich es körperlich und praktisch?</p><p class="ex" data-k="kraft"></p></div>
-        <div class="kww-card"><h3>Wille</h3><p class="q">Will ich es – und traue ich es mir zu?</p><p class="ex" data-k="wille"></p></div>
-        <div class="kww-card"><h3>Wissen</h3><p class="q">Weiß ich, was zu tun ist und warum?</p><p class="ex" data-k="wissen"></p></div>
-      </div>
-    </div>
-    <div class="inshort"><b>Kurz gesagt</b>Gute Hilfe fragt zuerst: Fehlt Kraft, Wille oder Wissen? Und hilft dann genau dort.</div>
-  </section>
-
-  <section class="term" id="beziehung" aria-labelledby="t5">
-    <div class="term-head"><span class="num">07</span><h2 id="t5">Beide Seiten zählen</h2></div>
-    <p>Henderson schreibt über die Menschen, die gepflegt werden. Ich gehe einen Schritt weiter und wende Kraft, Wille und Wissen <strong>auch auf die Pflegekraft</strong> an.</p>
-    <p>Pflege ist eine Beziehung zwischen zwei Menschen. Und auch die Person, die hilft, ist nicht immer in Bestform: Sie ist vielleicht müde nach dem dritten Nachtdienst, unsicher in einer neuen Situation oder ihr fehlt eine Information. Niemand füllt seine Rolle immer perfekt aus – man ist auch nur ein Mensch.</p>
-    <div class="relation" aria-label="Zwei Personen, beide mit Kraft, Wille und Wissen">
-      <div class="person"><h3>Gepflegte Person</h3><div class="mini"><span>Kraft</span><span>Wille</span><span>Wissen</span></div><p class="small-note">Was fehlt mir gerade?</p></div>
-      <div class="bridge" aria-hidden="true">+</div>
-      <div class="person"><h3>Pflegekraft</h3><div class="mini"><span>Kraft</span><span>Wille</span><span>Wissen</span></div><p class="small-note">Was fehlt mir gerade?</p></div>
-    </div>
-    <p class="muted">Deshalb fragen meine Lernfälle nicht nur „Was braucht die Patientin?“, sondern auch „Was brauchst du, um gut handeln zu können?“ Das gilt für Lernende genauso: Auch beim Lernen kann Kraft, Wille oder Wissen fehlen.</p>
-  </section>
-
-  <section class="term" id="peplau" aria-labelledby="t6">
-    <div class="term-head"><span class="num">08</span><h2 id="t6">Hildegard Peplau</h2></div>
-    <p>Hildegard Peplau (1909–1999) war eine US-amerikanische Pflegewissenschaftlerin mit Schwerpunkt psychiatrische Pflege. Ihr Buch <em>Interpersonal Relations in Nursing</em> erschien 1952. Für sie steht die <strong>Beziehung</strong> zwischen Pflegekraft und gepflegter Person im Mittelpunkt: Pflege ist für sie ein gemeinsamer Prozess zweier Menschen, die zusammen an einem Gesundheitsproblem arbeiten.</p>
-    <p class="muted">Peplau beschreibt, wie sich eine solche Beziehung in vier Phasen entwickelt:</p>
-    <div class="phases">
-      <span><b>Orientierung</b><small>Man lernt sich kennen und klärt, worum es geht.</small></span>
-      <span><b>Identifikation</b><small>Die Person erkennt, wer ihr helfen kann.</small></span>
-      <span><b>Nutzung</b><small>Die Person nimmt die Hilfe aktiv in Anspruch.</small></span>
-      <span><b>Ablösung</b><small>Die Person braucht die Hilfe nicht mehr, die Beziehung endet.</small></span>
-    </div>
-    <p class="small-note">Identifikation und Nutzung fasst man oft als „Arbeit“ zusammen: die Phase, in der man gemeinsam am Problem arbeitet.</p>
-    <p class="small-note">Wo Henderson fragt „Was fehlt?“, fragt Peplau „Was passiert zwischen uns?“ Im <a href="fuersorge-kompass.html">Fürsorge-Kompass</a> ist Peplau deshalb eine der Brillen, durch die man dieselbe Lage anders sieht.</p>
-  </section>
-
-  <section class="term" id="optimum" aria-labelledby="t7">
-    <div class="term-head"><span class="num">09</span><h2 id="t7">Lernen am Optimum: das zweigeteilte Optimum</h2></div>
-    <p>„Lernen am Optimum“ ist ein eigener Ansatz, an dem ich arbeite: ein erster Bauplan für digitale Lernfälle. „Optimum“ heißt dabei nicht „perfekt“, sondern: <strong>das Beste, was unter den gegebenen Bedingungen möglich ist.</strong></p>
-    <p>Das Besondere: Das Optimum hat zwei Seiten. Es gibt eines für die <em>Situation</em> und eines für die <em>Person, die lernt</em>.</p>
-    <div class="principles">
-      <div class="principle"><h3>Handlungsoptimum</h3><p>Blick auf die Situation: Was ist hier die beste begründbare Handlung – mit der Zeit, dem Wissen und den Mitteln, die gerade da sind?</p><p class="small-note">Im Nachtdienst-Beispiel: Was hat jetzt Vorrang – und warum?</p></div>
-      <div class="principle"><h3>Lernoptimum</h3><p>Blick auf die lernende Person: Welche Hilfe bringt sie jetzt einen Schritt weiter – so, dass sie die Hilfe bald nicht mehr braucht?</p><p class="small-note">Im Nachtdienst-Beispiel: Reicht ein Hinweis im Raum, oder braucht es mehr?</p></div>
-    </div>
-    <p>Hier schließt sich der Kreis zu Henderson: Beim Lernen kann genauso Kraft, Wille oder Wissen fehlen wie in der Pflege. Das Lernoptimum fragt, was gerade fehlt – und gibt genau so viel Hilfe wie nötig.</p>
-    <p>Das Ziel ist erreicht, wenn jemand einen Fall <strong>ohne Hilfen</strong> lösen kann. Wer lernt, steuert dabei selbst: wo er einsteigt, wie schnell er geht, ob er Hilfe holt oder die KI dazuschaltet.</p>
-    <div class="inshort"><b>Kurz gesagt</b>Zwei Fragen gehören zusammen: Was ist hier gut zu tun? Und was brauche ich, um es selbst zu können?</div>
-  </section>
-
-  <section class="term" id="arbeiten" aria-labelledby="t9">
-    <div class="term-head"><span class="num">10</span><h2 id="t9">Die Arbeitsproben erklärt</h2></div>
-    <p>Vorn steht ein Einstieg für jeden Beruf. Danach gehören die Arbeiten zu zwei Bereichen: helfende Berufe (am Beispiel Pflege) und handwerkliche Berufe (am Beispiel Bau). Die Bauweise dahinter heißt Lernen am Optimum. Bei jeder steht der Blick, aus dem sie gebaut ist: Fachlernen, Didaktik, KI oder digitale Bildung.</p>
-
-    <h3 class="area-title">Hier anfangen: für jeden Beruf</h3>
-
-    <div class="work-explain">
-      <span class="eyebrow">A · Didaktik · Lernen am Optimum · Neu</span>
-      <h3>Deine Lernlinie: Was hat dich bis hierher gebracht?</h3>
-      <p>Man trägt die Stationen des eigenen Lernwegs ein, bewertet sie und sieht seine Lernlinie. An den Hoch- und Tiefpunkten sucht man, was geholfen hat, legt fest, was privat bleibt, und leitet ein nächstes Ziel ab. Lernen am Optimum beginnt hier: bei dem, was jemand jetzt kann und was ihn trägt.</p>
-      <p class="small-note">Biografiearbeit am eigenen Lernweg, berufsoffen. · Ohne KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du sammelst die Stationen deines Lernwegs bis heute. Du bewertest sie und siehst deine Lernlinie. Du findest heraus, was dir geholfen hat: deine Kraftquellen. Du entscheidest, was privat bleibt und was du teilst. Du leitest daraus dein nächstes Ziel ab.</p>
-      <a href="spiele/lernlinie/">Lernspiel starten →</a>
-    </div>
-
-    <h3 class="area-title">Helfende Berufe</h3>
-
-    <div class="work-explain">
-      <span class="eyebrow">B · Digitale Bildung · Lernen am Optimum: Pflegebildung · Neu</span>
-      <h3>Was kommt beim Pflegedienst an? Person X und der digitale Überleitungsbogen</h3>
-      <p>Eine Entlassung aus zwei Blickwinkeln: Auf der Station füllt man selbst den digitalen Überleitungsbogen aus, im ambulanten Pflegedienst sieht man, was davon ankommt. Man trennt, was im Bericht steht, von dem, was man nur weiß, widerspricht einer KI, die aus „Tagesstruktur“ einen festen Plan macht, und stellt eine begründete Rückfrage.</p>
-      <p class="small-note">Digitale Bildung am Pflegealltag: Feld, Auswahlliste, Schnittstelle, strukturierte Daten. · Mit fehlbarer KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du erkennst, welche Informationen beim ersten Besuch zu Hause helfen. Du siehst, wie ein digitales Formular eine Aussage verkürzt. Du trennst, was im Bericht steht, von dem, was du nur weißt oder vermutest, und widersprichst einer KI mit Begründung. Du formulierst eine gezielte Rückfrage und begründest sie. Du planst den ersten Besuch so, dass Person X selbst entscheiden kann.</p>
-      <a href="spiele/ueberleitung/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">C · Digitale Bildung · Lernen am Optimum: Lesehilfe 1</span>
-      <h3>Wem gehört die Software? Einen Bericht über Digitales verstehen</h3>
-      <p>Ein kurzer, ausgedachter Bericht über einen Klinikverbund, der neue Software sucht. Man markiert, welche Fachwörter man nicht sicher erklären kann, entschlüsselt sie, unterscheidet Open Source, Open Weight und proprietäre Software und prüft eine fehlerhafte KI-Zusammenfassung. Am Ende steht eine eigene Begriffsliste, geordnet nach Fragen: Wem gehört die Software? Wo liegen die Daten? Wie funktioniert die KI? Kann man später wechseln?</p>
-      <p class="small-note">Digitale Bildung als Lesehilfe: Berichte über KI und Digitales verstehen. · Mit fehlbarer KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du schätzt ehrlich ein, welche Wörter in einem Bericht du schon kennst. Du erklärst Begriffe wie Open Source, Cloud und Anbieterabhängigkeit in eigenen Worten. Du unterscheidest Open Source, Open Weight und proprietäre Software. Du prüfst eine KI-Zusammenfassung und findest, was nicht stimmt. Du begründest, worauf eine Klinik oder Schule bei neuer Software achten sollte.</p>
-      <a href="spiele/lesehilfe/">Lesehilfe starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">D · Digitale Bildung · Lernen am Optimum: Pflege</span>
-      <h3>Daten in der Ausbildung: Darf das in den Chat?</h3>
-      <p>Acht Situationen aus der Ausbildung, am Beispiel Pflege, in denen man KI nutzen möchte. Man entscheidet, was in die KI darf, und begründet es. Eine KI redet mit und irrt sich oft. Danach sieht man im Inneren, wohin die Eingabe wandert: welches Konto, welcher Server, wie lange gespeichert, ob damit trainiert wird.</p>
-      <p class="small-note">Digitale Bildung an einer Frage, die sich jeden Tag stellt: Welche Daten gebe ich ein? · Mit fehlbarer KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du machst einen echten Patientenfall unkenntlich oder erfindest ihn, bevor er in eine KI kommt. Du weißt, warum der Zugang der Schule etwas anderes ist als dein privates Konto. Du weißt, welche Texte du hochladen darfst und welche nicht. Du prüfst eine KI-Antwort mit dem Expertenstandard und findest ihren Fehler. Du schützt die Daten deiner Kolleginnen und Kollegen. Du erkennst eine KI-Funktion, die in der Schule verboten ist. Du prüfst einen KI-Text fachlich und kennzeichnest ihn. Du weißt, wo KI in der Prüfung verboten ist und wo sie beim Üben hilft.</p>
-      <a href="spiele/darf-das-in-den-chat/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">E · Digitale Bildung · Handreichung</span>
-      <h3>Deine berufsbildende Schule will KI nutzen. Was ist erlaubt?</h3>
-      <p>Die Handreichung zum Lernspiel, für alle berufsbildenden Schulen mit der Pflege als Beispiel: was an der Ausbildung besonders ist, was rechtlich gilt, drei Fragen vor jeder Eingabe und Checklisten für Lernende, Lehrende und Leitungen.</p>
-      <p class="small-note">Online und als PDF. · Ohne KI.</p>
-      <a href="artikel/ki-an-der-berufsbildenden-schule/">Handreichung lesen →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">F · Digitale Bildung · Lernen am Optimum: Pflege</span>
-      <h3>Wunden messen und dokumentieren: Was heißt „groß“ für den Computer?</h3>
-      <p>Wörter wie „groß“, „tief“ oder „viel“ heißen für jeden etwas anderes, für den Computer sind sie nur Buchstaben. Man misst eine Wunde nach Standard, sieht, welche Einträge Python versteht und welche nicht, ordnet Exsudat nach einer Regel ein und findet im Verlauf eine Woche mit Millimetern statt Zentimetern. Am Ende prüft man eine KI, die den Wundverlauf kommentiert.</p>
-      <p class="small-note">Digitale Bildung an einem Thema, das in der Pflege oft geprüft wird: Wunddokumentation. · Mit zuschaltbarer, fehlbarer KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du merkst, wann ein Wort wie „tief“ für jeden etwas anderes heißt. Du misst eine Wunde in Zentimetern, mit Kopf-Fuß-Richtung und Uhr. Du erkennst, welche Einträge der Computer versteht und welche nicht. Du ordnest „wenig“ und „viel“ Exsudat nach einer festen Regel ein. Du liest Python und findest eine falsche Einheit im Verlauf. Du prüfst eine KI mit dem Standard.</p>
-      <a href="spiele/wunde/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">G · Digitale Bildung · Lernen am Optimum: Pflege</span>
-      <h3>Blutzucker-Sensor auf der Haut: Wie kommen die Werte in deine App?</h3>
-      <p>Ein Zuckersensor schickt seine Werte ans Handy. Man spielt einen Tag, isst und bewegt sich und versucht, die App zum Alarm zu bringen: einmal ohne Diabetes, einmal mit Insulinresistenz. Dann plant man einen Keto-Tag und findet versteckte Kohlenhydrate. Danach liegen alle drei Verläufe übereinander. In Python liest man die Alarm-Funktion und vergleicht die Verläufe mit den eigenen Werten. Am Ende prüft man eine KI, die die Kurve erklärt.</p>
-      <p class="small-note">Digitale Bildung am Alltag mit Diabetes, privat und in der ambulanten Pflege. · Mit zuschaltbarer, fehlbarer KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du weißt, warum der Sensor am Arm dem Blut hinterherläuft. Du weißt, warum die App piept, und dass ein Alarm noch keine Diagnose ist. Du findest versteckte Kohlenhydrate und weißt, wann das Behandlungsteam bei Keto mitentscheiden muss. Du liest ein kurzes Python-Programm: Liste, Schleife, Wörterbuch. Du prüfst eine KI, die deine Kurve erklärt.</p>
-      <a href="spiele/zucker/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">H · Digitale Bildung · Lernen am Optimum: Pflege</span>
-      <h3>Messwerte in der Pflegedokumentation: Was geschieht im Inneren des Computers?</h3>
-      <p>Ein Messwert auf seinem Weg: Einheit, Eintrag, Verlauf, Frühwarnwert, Programm. Man rechnet den Frühwarnwert NEWS2 selbst aus, liest das kleine Python-Programm, das dasselbe rechnet, und findet seine Schwäche: Einen Tippfehler bewertet es als Alarm. Am Ende prüft man die Aussagen einer KI mit der eigenen Tafel.</p>
-      <p class="small-note">Digitale Bildung direkt am Pflegealltag, mit erstem eigenem Code. · Mit zuschaltbarer, fehlbarer KI.</p>
-      <p class="small-note"><strong>Das kannst du hier üben:</strong> Du gibst jedem Messwert seine Einheit. Du findest einen Tippfehler, den das Programm einfach gespeichert hat. Du liest aus einer Kurve, was ein einzelner Wert nicht zeigt. Du rechnest den Frühwarnwert selbst aus und weißt, was dann zu tun ist. Du liest Python und baust eine Prüfung gegen unmögliche Werte ein. Du prüfst eine KI mit deiner eigenen Probe.</p>
-      <a href="spiele/messwert/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">I · Fachlernen</span>
-      <h3>Acht Schritte für schwere Tage im Beruf</h3>
-      <p>Ein Text in acht Schritten: Wie bleibe ich in einem fordernden Beruf psychisch gesund, wo liegen meine Grenzen, wo finde ich Unterstützung? Das Beispiel ist die Pflege, die Fragen stellen sich in vielen Berufen.</p>
-      <p class="small-note">Hier fängt es an: Die Handreichung ist die inhaltliche Grundlage für den Kompass. · Ohne KI.</p>
-      <a href="artikel/psychische-gesundheit-im-pflegeberuf/">Handreichung lesen →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">J · Fachlernen</span>
-      <h3>Du kümmerst dich um andere. Wer kümmert sich um dich?</h3>
-      <p>Aus der Handreichung wird etwas, das man tun kann: Man schätzt die eigene Lage ein und sieht sie dann durch verschiedene Brillen – Henderson, Peplau, Arbeitsbedingungen und eine KI-Brille. Am Ende plant man einen kleinen nächsten Schritt.</p>
-      <p class="small-note">Hier wird „Beide Seiten zählen“ greifbar: Die helfende Person schaut auf sich selbst. · Mit KI-Brille.</p>
-      <a href="fuersorge-kompass.html">Kompass ausprobieren →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">K · Fachlernen</span>
-      <h3>Was siehst du wirklich, und was vermutest du nur?</h3>
-      <p>Ein Spiel, in dem man <strong>beruflich handeln</strong> muss. Man ist eine Pflegekraft im Nachtdienst, betritt ein Zimmer und muss entscheiden, was jetzt Vorrang hat. Danach kann man den Raum untersuchen und lernt zu trennen: Was sehe ich wirklich, was vermute ich nur, und was muss ich nachfragen?</p>
-      <p>Es gibt keine Punkte und keine richtige Reihenfolge. Man wählt sein Vorgehen selbst – und muss es begründen. Darum geht es.</p>
-      <p class="small-note">Das Beispiel ist eine psychiatrische Station. Dieselbe Bauweise passt auf jeden Beruf mit Entscheidungen unter Zeitdruck. · Noch ohne KI.</p>
-      <a href="lernfall/nachtdienst-zimmer-14/">Lernfall starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">L · Didaktik · Lernen am Optimum: Pflege</span>
-      <h3>Drei Entscheidungen, eine KI, die irren kann</h3>
-      <p>Ein Fall, drei Entscheidungen, Henderson als Brille. Hier ist alles zusammen: das zweigeteilte Optimum, gestufte Hilfen und eine simulierte KI, die überzeugend klingt, aber auch irrt.</p>
-      <p class="small-note">Mit KI.</p>
-      <a href="lernen-am-optimum.html">Lernspiel ansehen →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">M · Fachlernen</span>
-      <h3>Drei Begegnungen, die nicht laufen wie erhofft</h3>
-      <p>Drei Begegnungen im selben Zimmer, die nicht so laufen wie erhofft: Eine Person will ihre Ruhe, eine andere schweigt, eine dritte wird laut und beleidigend. Hier geht es nicht darum, jemanden umzustimmen, sondern um die <strong>innere Schau</strong> – wahrnehmen, was die Begegnung in mir auslöst, hinhören, was gemeint sein könnte, und dann bewusst entscheiden, wie ich handle. Es gibt keine Punkte und keinen richtigen Weg.</p>
-      <p class="small-note">Das Beispiel ist ein Patientenzimmer. Kontakt aufnehmen ist in vielen Berufen mit Menschen wichtig. · Ohne KI.</p>
-      <a href="spiele/kontakt-aufnehmen/">Lernspiel starten →</a>
-    </div>
-
-    <h3 class="area-title">Handwerkliche Berufe</h3>
-    <p>Ein Lernpfad in vier Teilen: <a href="lernen-am-optimum-digitale-bildung.html">Lernen am Optimum: Digitale Bildung</a>. Das Plus ist eine KI als Zweitstimme, die sich irren kann.</p>
-
-    <div class="work-explain">
-      <span class="eyebrow">N · KI · Teil 1 von 4</span>
-      <h3>Wie lernt eine Maschine?</h3>
-      <p>Ohne Vorwissen, in sechs Stufen: Eine kleine Maschine lernt aus Beispielen, Pflaster und Kompressen zu sortieren, und irrt sich bei einem weißen Pflaster. Dann baut man einen Entscheidungsbaum, sieht ihn als Code und vergleicht an einer Packung Kompressen: Rechnen nach einer Regel oder Lernen aus Beispielen? Danach geht es mit Teil 2 weiter.</p>
-      <p class="small-note">Mit 17 Fachwörtern, von Trainingsdaten bis Validierung. · Mit einer echten, sehr kleinen lernenden Maschine.</p>
-      <a href="spiele/maschine/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">O · Digitale Bildung · Teil 2 von 4</span>
-      <h3>Wie Lernplattform und Lerneinheit miteinander sprechen</h3>
-      <p>Hier geht es nicht um ein Berufsfeld, sondern um die Technik hinter digitalen Lernangeboten: Wie meldet eine Lerneinheit der Lernplattform, dass jemand bestanden hat? Man legt Karten, spielt sie ab und sieht im Klassenbuch, was ankommt und was nicht.</p>
-      <p class="small-note">Teil 2 des Lernpfads, in einfacher Sprache. · Ohne KI.</p>
-      <a href="spiele/klassenbuch/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">P · Digitale Bildung · Teil 3 von 4</span>
-      <h3>Wie baut man eine Lerneinheit?</h3>
-      <p>Die Fortsetzung: Wie entsteht eine Lerneinheit? Eine Webseite hat Schichten wie eine Wand. Man baut einen kleinen U-Wert-Rechner, setzt die Bausteine der Formel ein, macht die Probe und findet einen typischen Programmierfehler. Zum Schluss schaltet man die Verbindung zur Lernplattform an und aus: Was erfährt die Lehrkraft (Abnahmeprotokoll, SCORM), und was steht im Bautagebuch (xAPI)?</p>
-      <p class="small-note">Führt zu Teil 4, der Lerneinheit zur Wand. · Ohne KI.</p>
-      <a href="spiele/baukasten/">Lernspiel starten →</a>
-    </div>
-
-    <div class="work-explain">
-      <span class="eyebrow">Q · Fachlernen · Teil 4 von 4</span>
-      <h3>Deine Wand verliert Wärme. Wie viel?</h3>
-      <p>Dieselbe Bauweise, diesmal aus der Bauphysik: Man saniert eine Altbauwand rechnerisch, prüft das Ergebnis gegen einen Höchstwert und beurteilt die Vorschläge einer KI, die auch falsch liegen kann. Die Einheit läuft als SCORM-Paket auch in Lernplattformen. Und sie schreibt den Lernweg mit (xAPI): Am Ende sieht man, wo man sich geirrt und wo man sich selbst korrigiert hat.</p>
-      <p class="small-note">Ein Versuch, die Arbeitsweise auf einen anderen Beruf zu übertragen. · Mit zuschaltbarer, fehlbarer KI.</p>
-      <a href="bauphysik-u-wert/">Lerneinheit öffnen →</a>
-    </div>
-
-    <h3 class="area-title">Für alle Berufe: KI</h3>
-
-    <div class="work-explain">
-      <span class="eyebrow">R · KI</span>
-      <h3>Welche KI-Regeln braucht deine Schule?</h3>
-      <p>Eine interaktive Woche über KI im Schulalltag: Perspektiven von Lernenden, Kollegium und Ausbildungsbetrieb vergleichen, Risiken erkennen und eigene Regelbausteine zusammenstellen.</p>
-      <p class="small-note">Mit KI, Perspektivwechseln und persönlichem Regelentwurf. Stand November 2026: mit dem geänderten EU AI Act und dem KI-Angebot der Länder. Passt zur Handreichung „Deine berufsbildende Schule will KI nutzen. Was ist erlaubt?“.</p>
-      <a href="schulrechner.html">Schulrechner spielen →</a>
-    </div>
-
-    <div class="cta-row"><a class="cta alt" href="arbeitsproben.html">Alle Arbeitsproben →</a></div>
-  </section>
-
-  <section class="sources" id="quellen" aria-labelledby="t8">
-    <span class="eyebrow">Zum Weiterlesen</span>
-    <h2 id="t8">Quellen</h2>
-    <ol>
-      <li>Henderson, V. (1966). <em>The Nature of Nursing: A Definition and Its Implications for Practice, Research, and Education.</em> New York: Macmillan.</li>
-      <li>Henderson, V. (1960er-Jahre). <em>Basic Principles of Nursing Care.</em> Genf: International Council of Nurses (ICN).</li>
-      <li>Peplau, H. E. (1952). <em>Interpersonal Relations in Nursing: A Conceptual Frame of Reference for Psychodynamic Nursing.</em> New York: G. P. Putnam’s Sons.</li>
-      <li>Online, frei zugänglich: Nursology – <a href="https://nursology.net/nurse-theories/the-nature-of-nursing">The Nature of Nursing (Henderson)</a> und <a href="https://nursology.net/nurse-theories/peplaus-theory-of-interpersonal-relations/">Peplau’s Theory of Interpersonal Relations</a> (englisch).</li>
-    </ol>
-  </section>
-
-  <footer>
-    <div class="cta-row"><a class="cta alt" href="schulrechner.html">▶&nbsp; Schulrechner starten</a><a class="back" href="./">← Zur Startseite</a></div>
-    <span>Barbara Magdalena Mayer · Stand: Dezember 2026</span>
-  </footer>
+<p>In meine Lernorte kann man eine <strong>simulierte KI</strong> dazuschalten. Sie gibt Hinweise und eröffnet zusätzliche Perspektiven – aber sie liegt mal richtig, mal halb richtig und mal falsch. Das ist Absicht.</p>
+<p>Im Berufsalltag begegnen uns KI-Werkzeuge längst. Sie klingen oft überzeugend, auch wenn sie irren. In meinen Lernorten übt man genau das: einen Hinweis nicht einfach zu übernehmen, sondern zu prüfen, was daran stimmt – und am Ende selbst zu entscheiden.</p>
+<div class="brille">
+<span><b>Ohne KI</b><small>Was weiß ich selbst?</small></span>
+<span><b>Mit KI</b><small>Was ist an dem Hinweis belastbar?</small></span>
+<span><b>KI liegt falsch</b><small>Was entscheide ich trotzdem – und warum?</small></span>
 </div>
+<p class="small-note">Die KI ist simuliert: Ihre Antworten sind von mir vorher festgelegt – auch die falschen.</p>
+<div class="inshort"><b>Kurz gesagt</b>Die KI ist kein Lehrer, sondern eine zusätzliche Stimme, die man prüfen muss.</div>
+</details>
+<details aria-labelledby="t2" class="term klapp" id="pflegetheorie"><summary><div class="term-head"><span class="num">04</span><h2 id="t2">Was ist eine Pflegetheorie?</h2></div></summary>
 
+<p>Eine Pflegetheorie ist ein durchdachtes Gedankengebäude darüber, was Pflege ist, wozu sie da ist und worauf Pflegende achten sollen. Sie beschreibt keine einzelnen Handgriffe, sondern einen <em>Blickwinkel</em>.</p>
+<p>Man kann sie sich wie eine Brille vorstellen. Dieselbe Situation sieht durch verschiedene Brillen unterschiedlich aus: Die eine lenkt den Blick auf Bedürfnisse, die andere auf die Beziehung zwischen zwei Menschen, eine dritte auf Selbstständigkeit.</p>
+<p class="muted">Was man mit einer Pflegetheorie macht:</p>
+<div class="brille">
+<span><b>Wahrnehmen</b><small>Worauf schaue ich in dieser Situation?</small></span>
+<span><b>Ordnen</b><small>Was ist wichtig, was fehlt?</small></span>
+<span><b>Begründen</b><small>Warum handle ich so und nicht anders?</small></span>
+</div>
+<div class="inshort"><b>Kurz gesagt</b>Eine Theorie gibt keine Antwort vor. Sie hilft, die richtigen Fragen zu stellen.</div>
+</details>
+<details aria-labelledby="t3" class="term klapp" id="henderson"><summary><div class="term-head"><span class="num">05</span><h2 id="t3">Virginia Henderson</h2></div></summary>
+
+<p>Virginia Henderson (1897–1996) war eine US-amerikanische Pflegelehrerin und Pflegewissenschaftlerin. Sie gehört zu den bekanntesten Stimmen der Pflege im 20. Jahrhundert. Ihre Beschreibung, was Pflege ausmacht, wurde in den 1960er-Jahren über den Weltbund der Pflegenden (ICN) in vielen Sprachen verbreitet.</p>
+<p>Ihr Grundgedanke, sinngemäß: Pflege unterstützt Menschen – ob krank oder gesund – bei dem, was sie für ihre Gesundheit, ihre Genesung oder ein friedliches Sterben tun würden, <strong>wenn sie die nötige Kraft, den nötigen Willen oder das nötige Wissen hätten</strong>. Ziel ist, dass sie es möglichst bald wieder selbst können.</p>
+<blockquote>„… if he had the necessary strength, will or knowledge.“<footer>Henderson, 1966, The Nature of Nursing</footer></blockquote>
+<p class="muted">Henderson nennt vierzehn Grundbedürfnisse, bei denen Menschen Unterstützung brauchen können:</p>
+<ul class="needs">
+<li>Atmen</li><li>Essen und Trinken</li><li>Ausscheiden</li><li>Bewegen und Haltung</li><li>Schlafen und Ruhen</li><li>Sich kleiden</li><li>Körpertemperatur</li><li>Körperpflege</li><li>Gefahren vermeiden</li><li>Kommunizieren</li><li>Glauben leben</li><li>Arbeiten</li><li>Spielen und Freizeit</li><li>Lernen und Entdecken</li>
+</ul>
+<p class="small-note">Warum Henderson? Ihre Idee ist einfach, alltagsnah und auch ohne Fachwissen verständlich. Sie ist für mich ein Beispiel – meine Spiele lassen sich auch mit anderen Theorien spielen.</p>
+</details>
+<details aria-labelledby="t4" class="term klapp" id="kww"><summary><div class="term-head"><span class="num">06</span><h2 id="t4">Kraft · Wille · Wissen</h2></div></summary>
+
+<p>Aus Hendersons Satz nehme ich die drei Begriffe heraus, die beschreiben, <em>was fehlen kann</em>, wenn jemand etwas nicht selbst schafft. Fehlt eines davon, braucht es Unterstützung – aber jeweils eine andere.</p>
+<div class="kww">
+<div aria-label="Blickwinkel wählen" class="switch" role="group">
+<button aria-pressed="true" data-who="patient" type="button">Die gepflegte Person</button>
+<button aria-pressed="false" data-who="pflege" type="button">Die Pflegekraft</button>
+</div>
+<p aria-live="polite" class="kww-who" id="kww-who">Beispiel: Ein Mann soll nach einer Operation wieder selbst aufstehen.</p>
+<div class="kww-grid">
+<div class="kww-card"><h3>Kraft</h3><p class="q">Kann ich es körperlich und praktisch?</p><p class="ex" data-k="kraft"></p></div>
+<div class="kww-card"><h3>Wille</h3><p class="q">Will ich es – und traue ich es mir zu?</p><p class="ex" data-k="wille"></p></div>
+<div class="kww-card"><h3>Wissen</h3><p class="q">Weiß ich, was zu tun ist und warum?</p><p class="ex" data-k="wissen"></p></div>
+</div>
+</div>
+<div class="inshort"><b>Kurz gesagt</b>Gute Hilfe fragt zuerst: Fehlt Kraft, Wille oder Wissen? Und hilft dann genau dort.</div>
+</details>
+<details aria-labelledby="t5" class="term klapp" id="beziehung"><summary><div class="term-head"><span class="num">07</span><h2 id="t5">Beide Seiten zählen</h2></div></summary>
+
+<p>Henderson schreibt über die Menschen, die gepflegt werden. Ich gehe einen Schritt weiter und wende Kraft, Wille und Wissen <strong>auch auf die Pflegekraft</strong> an.</p>
+<p>Pflege ist eine Beziehung zwischen zwei Menschen. Und auch die Person, die hilft, ist nicht immer in Bestform: Sie ist vielleicht müde nach dem dritten Nachtdienst, unsicher in einer neuen Situation oder ihr fehlt eine Information. Niemand füllt seine Rolle immer perfekt aus – man ist auch nur ein Mensch.</p>
+<div aria-label="Zwei Personen, beide mit Kraft, Wille und Wissen" class="relation">
+<div class="person"><h3>Gepflegte Person</h3><div class="mini"><span>Kraft</span><span>Wille</span><span>Wissen</span></div><p class="small-note">Was fehlt mir gerade?</p></div>
+<div aria-hidden="true" class="bridge">+</div>
+<div class="person"><h3>Pflegekraft</h3><div class="mini"><span>Kraft</span><span>Wille</span><span>Wissen</span></div><p class="small-note">Was fehlt mir gerade?</p></div>
+</div>
+<p class="muted">Deshalb fragen meine Lernfälle nicht nur „Was braucht die Patientin?“, sondern auch „Was brauchst du, um gut handeln zu können?“ Das gilt für Lernende genauso: Auch beim Lernen kann Kraft, Wille oder Wissen fehlen.</p>
+</details>
+<details aria-labelledby="t6" class="term klapp" id="peplau"><summary><div class="term-head"><span class="num">08</span><h2 id="t6">Hildegard Peplau</h2></div></summary>
+
+<p>Hildegard Peplau (1909–1999) war eine US-amerikanische Pflegewissenschaftlerin mit Schwerpunkt psychiatrische Pflege. Ihr Buch <em>Interpersonal Relations in Nursing</em> erschien 1952. Für sie steht die <strong>Beziehung</strong> zwischen Pflegekraft und gepflegter Person im Mittelpunkt: Pflege ist für sie ein gemeinsamer Prozess zweier Menschen, die zusammen an einem Gesundheitsproblem arbeiten.</p>
+<p class="muted">Peplau beschreibt, wie sich eine solche Beziehung in vier Phasen entwickelt:</p>
+<div class="phases">
+<span><b>Orientierung</b><small>Man lernt sich kennen und klärt, worum es geht.</small></span>
+<span><b>Identifikation</b><small>Die Person erkennt, wer ihr helfen kann.</small></span>
+<span><b>Nutzung</b><small>Die Person nimmt die Hilfe aktiv in Anspruch.</small></span>
+<span><b>Ablösung</b><small>Die Person braucht die Hilfe nicht mehr, die Beziehung endet.</small></span>
+</div>
+<p class="small-note">Identifikation und Nutzung fasst man oft als „Arbeit“ zusammen: die Phase, in der man gemeinsam am Problem arbeitet.</p>
+<p class="small-note">Wo Henderson fragt „Was fehlt?“, fragt Peplau „Was passiert zwischen uns?“ Im <a href="fuersorge-kompass.html">Fürsorge-Kompass</a> ist Peplau deshalb eine der Brillen, durch die man dieselbe Lage anders sieht.</p>
+</details>
+<details aria-labelledby="t7" class="term klapp" id="optimum"><summary><div class="term-head"><span class="num">09</span><h2 id="t7">Lernen am Optimum: das zweigeteilte Optimum</h2></div></summary>
+
+<p>„Lernen am Optimum“ ist ein eigener Ansatz, an dem ich arbeite: ein erster Bauplan für digitale Lernfälle. „Optimum“ heißt dabei nicht „perfekt“, sondern: <strong>das Beste, was unter den gegebenen Bedingungen möglich ist.</strong></p>
+<p>Das Besondere: Das Optimum hat zwei Seiten. Es gibt eines für die <em>Situation</em> und eines für die <em>Person, die lernt</em>.</p>
+<div class="principles">
+<div class="principle"><h3>Handlungsoptimum</h3><p>Blick auf die Situation: Was ist hier die beste begründbare Handlung – mit der Zeit, dem Wissen und den Mitteln, die gerade da sind?</p><p class="small-note">Im Nachtdienst-Beispiel: Was hat jetzt Vorrang – und warum?</p></div>
+<div class="principle"><h3>Lernoptimum</h3><p>Blick auf die lernende Person: Welche Hilfe bringt sie jetzt einen Schritt weiter – so, dass sie die Hilfe bald nicht mehr braucht?</p><p class="small-note">Im Nachtdienst-Beispiel: Reicht ein Hinweis im Raum, oder braucht es mehr?</p></div>
+</div>
+<p>Hier schließt sich der Kreis zu Henderson: Beim Lernen kann genauso Kraft, Wille oder Wissen fehlen wie in der Pflege. Das Lernoptimum fragt, was gerade fehlt – und gibt genau so viel Hilfe wie nötig.</p>
+<p>Das Ziel ist erreicht, wenn jemand einen Fall <strong>ohne Hilfen</strong> lösen kann. Wer lernt, steuert dabei selbst: wo er einsteigt, wie schnell er geht, ob er Hilfe holt oder die KI dazuschaltet.</p>
+<div class="inshort"><b>Kurz gesagt</b>Zwei Fragen gehören zusammen: Was ist hier gut zu tun? Und was brauche ich, um es selbst zu können?</div>
+</details>
+<details aria-labelledby="t9" class="term klapp" id="arbeiten"><summary><div class="term-head"><span class="num">10</span><h2 id="t9">Die Arbeitsproben erklärt</h2></div></summary>
+
+<p>Vorn steht ein Einstieg für jeden Beruf. Danach gehören die Arbeiten zu zwei Bereichen: helfende Berufe (am Beispiel Pflege) und handwerkliche Berufe (am Beispiel Bau). Die Bauweise dahinter heißt Lernen am Optimum. Bei jeder steht der Blick, aus dem sie gebaut ist: Fachlernen, Didaktik, KI oder digitale Bildung.</p>
+<details class="klapp klapp-unter"><summary><h3 class="area-title">Hier anfangen: für jeden Beruf</h3></summary><details class="work-explain klapp klapp-unter"><summary><h3>Deine Lernlinie: Was hat dich bis hierher gebracht?</h3></summary>
+<span class="eyebrow">A · Didaktik · Lernen am Optimum · Neu</span>
+
+<p>Man trägt die Stationen des eigenen Lernwegs ein, bewertet sie und sieht seine Lernlinie. An den Hoch- und Tiefpunkten sucht man, was geholfen hat, legt fest, was privat bleibt, und leitet ein nächstes Ziel ab. Lernen am Optimum beginnt hier: bei dem, was jemand jetzt kann und was ihn trägt.</p>
+<p class="small-note">Biografiearbeit am eigenen Lernweg, berufsoffen. · Ohne KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du sammelst die Stationen deines Lernwegs bis heute. Du bewertest sie und siehst deine Lernlinie. Du findest heraus, was dir geholfen hat: deine Kraftquellen. Du entscheidest, was privat bleibt und was du teilst. Du leitest daraus dein nächstes Ziel ab.</p>
+<a href="spiele/lernlinie/">Lernspiel starten →</a>
+</details></details>
+
+<details class="klapp klapp-unter"><summary><h3 class="area-title">Helfende Berufe</h3></summary><details class="work-explain klapp klapp-unter"><summary><h3>Was kommt beim Pflegedienst an? Person X und der digitale Überleitungsbogen</h3></summary>
+<span class="eyebrow">B · Digitale Bildung · Lernen am Optimum: Pflegebildung · Neu</span>
+
+<p>Eine Entlassung aus zwei Blickwinkeln: Auf der Station füllt man selbst den digitalen Überleitungsbogen aus, im ambulanten Pflegedienst sieht man, was davon ankommt. Man trennt, was im Bericht steht, von dem, was man nur weiß, widerspricht einer KI, die aus „Tagesstruktur“ einen festen Plan macht, und stellt eine begründete Rückfrage.</p>
+<p class="small-note">Digitale Bildung am Pflegealltag: Feld, Auswahlliste, Schnittstelle, strukturierte Daten. · Mit fehlbarer KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du erkennst, welche Informationen beim ersten Besuch zu Hause helfen. Du siehst, wie ein digitales Formular eine Aussage verkürzt. Du trennst, was im Bericht steht, von dem, was du nur weißt oder vermutest, und widersprichst einer KI mit Begründung. Du formulierst eine gezielte Rückfrage und begründest sie. Du planst den ersten Besuch so, dass Person X selbst entscheiden kann.</p>
+<a href="spiele/ueberleitung/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Wem gehört die Software? Einen Bericht über Digitales verstehen</h3></summary>
+<span class="eyebrow">C · Digitale Bildung · Lernen am Optimum: Lesehilfe 1</span>
+
+<p>Ein kurzer, ausgedachter Bericht über einen Klinikverbund, der neue Software sucht. Man markiert, welche Fachwörter man nicht sicher erklären kann, entschlüsselt sie, unterscheidet Open Source, Open Weight und proprietäre Software und prüft eine fehlerhafte KI-Zusammenfassung. Am Ende steht eine eigene Begriffsliste, geordnet nach Fragen: Wem gehört die Software? Wo liegen die Daten? Wie funktioniert die KI? Kann man später wechseln?</p>
+<p class="small-note">Digitale Bildung als Lesehilfe: Berichte über KI und Digitales verstehen. · Mit fehlbarer KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du schätzt ehrlich ein, welche Wörter in einem Bericht du schon kennst. Du erklärst Begriffe wie Open Source, Cloud und Anbieterabhängigkeit in eigenen Worten. Du unterscheidest Open Source, Open Weight und proprietäre Software. Du prüfst eine KI-Zusammenfassung und findest, was nicht stimmt. Du begründest, worauf eine Klinik oder Schule bei neuer Software achten sollte.</p>
+<a href="spiele/lesehilfe/">Lesehilfe starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Daten in der Ausbildung: Darf das in den Chat?</h3></summary>
+<span class="eyebrow">D · Digitale Bildung · Lernen am Optimum: Pflege</span>
+
+<p>Acht Situationen aus der Ausbildung, am Beispiel Pflege, in denen man KI nutzen möchte. Man entscheidet, was in die KI darf, und begründet es. Eine KI redet mit und irrt sich oft. Danach sieht man im Inneren, wohin die Eingabe wandert: welches Konto, welcher Server, wie lange gespeichert, ob damit trainiert wird.</p>
+<p class="small-note">Digitale Bildung an einer Frage, die sich jeden Tag stellt: Welche Daten gebe ich ein? · Mit fehlbarer KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du machst einen echten Patientenfall unkenntlich oder erfindest ihn, bevor er in eine KI kommt. Du weißt, warum der Zugang der Schule etwas anderes ist als dein privates Konto. Du weißt, welche Texte du hochladen darfst und welche nicht. Du prüfst eine KI-Antwort mit dem Expertenstandard und findest ihren Fehler. Du schützt die Daten deiner Kolleginnen und Kollegen. Du erkennst eine KI-Funktion, die in der Schule verboten ist. Du prüfst einen KI-Text fachlich und kennzeichnest ihn. Du weißt, wo KI in der Prüfung verboten ist und wo sie beim Üben hilft.</p>
+<a href="spiele/darf-das-in-den-chat/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Deine berufsbildende Schule will KI nutzen. Was ist erlaubt?</h3></summary>
+<span class="eyebrow">E · Digitale Bildung · Handreichung</span>
+
+<p>Die Handreichung zum Lernspiel, für alle berufsbildenden Schulen mit der Pflege als Beispiel: was an der Ausbildung besonders ist, was rechtlich gilt, drei Fragen vor jeder Eingabe und Checklisten für Lernende, Lehrende und Leitungen.</p>
+<p class="small-note">Online und als PDF. · Ohne KI.</p>
+<a href="artikel/ki-an-der-berufsbildenden-schule/">Handreichung lesen →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Wunden messen und dokumentieren: Was heißt „groß“ für den Computer?</h3></summary>
+<span class="eyebrow">F · Digitale Bildung · Lernen am Optimum: Pflege</span>
+
+<p>Wörter wie „groß“, „tief“ oder „viel“ heißen für jeden etwas anderes, für den Computer sind sie nur Buchstaben. Man misst eine Wunde nach Standard, sieht, welche Einträge Python versteht und welche nicht, ordnet Exsudat nach einer Regel ein und findet im Verlauf eine Woche mit Millimetern statt Zentimetern. Am Ende prüft man eine KI, die den Wundverlauf kommentiert.</p>
+<p class="small-note">Digitale Bildung an einem Thema, das in der Pflege oft geprüft wird: Wunddokumentation. · Mit zuschaltbarer, fehlbarer KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du merkst, wann ein Wort wie „tief“ für jeden etwas anderes heißt. Du misst eine Wunde in Zentimetern, mit Kopf-Fuß-Richtung und Uhr. Du erkennst, welche Einträge der Computer versteht und welche nicht. Du ordnest „wenig“ und „viel“ Exsudat nach einer festen Regel ein. Du liest Python und findest eine falsche Einheit im Verlauf. Du prüfst eine KI mit dem Standard.</p>
+<a href="spiele/wunde/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Blutzucker-Sensor auf der Haut: Wie kommen die Werte in deine App?</h3></summary>
+<span class="eyebrow">G · Digitale Bildung · Lernen am Optimum: Pflege</span>
+
+<p>Ein Zuckersensor schickt seine Werte ans Handy. Man spielt einen Tag, isst und bewegt sich und versucht, die App zum Alarm zu bringen: einmal ohne Diabetes, einmal mit Insulinresistenz. Dann plant man einen Keto-Tag und findet versteckte Kohlenhydrate. Danach liegen alle drei Verläufe übereinander. In Python liest man die Alarm-Funktion und vergleicht die Verläufe mit den eigenen Werten. Am Ende prüft man eine KI, die die Kurve erklärt.</p>
+<p class="small-note">Digitale Bildung am Alltag mit Diabetes, privat und in der ambulanten Pflege. · Mit zuschaltbarer, fehlbarer KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du weißt, warum der Sensor am Arm dem Blut hinterherläuft. Du weißt, warum die App piept, und dass ein Alarm noch keine Diagnose ist. Du findest versteckte Kohlenhydrate und weißt, wann das Behandlungsteam bei Keto mitentscheiden muss. Du liest ein kurzes Python-Programm: Liste, Schleife, Wörterbuch. Du prüfst eine KI, die deine Kurve erklärt.</p>
+<a href="spiele/zucker/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Messwerte in der Pflegedokumentation: Was geschieht im Inneren des Computers?</h3></summary>
+<span class="eyebrow">H · Digitale Bildung · Lernen am Optimum: Pflege</span>
+
+<p>Ein Messwert auf seinem Weg: Einheit, Eintrag, Verlauf, Frühwarnwert, Programm. Man rechnet den Frühwarnwert NEWS2 selbst aus, liest das kleine Python-Programm, das dasselbe rechnet, und findet seine Schwäche: Einen Tippfehler bewertet es als Alarm. Am Ende prüft man die Aussagen einer KI mit der eigenen Tafel.</p>
+<p class="small-note">Digitale Bildung direkt am Pflegealltag, mit erstem eigenem Code. · Mit zuschaltbarer, fehlbarer KI.</p>
+<p class="small-note"><strong>Das kannst du hier üben:</strong> Du gibst jedem Messwert seine Einheit. Du findest einen Tippfehler, den das Programm einfach gespeichert hat. Du liest aus einer Kurve, was ein einzelner Wert nicht zeigt. Du rechnest den Frühwarnwert selbst aus und weißt, was dann zu tun ist. Du liest Python und baust eine Prüfung gegen unmögliche Werte ein. Du prüfst eine KI mit deiner eigenen Probe.</p>
+<a href="spiele/messwert/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Acht Schritte für schwere Tage im Beruf</h3></summary>
+<span class="eyebrow">I · Fachlernen</span>
+
+<p>Ein Text in acht Schritten: Wie bleibe ich in einem fordernden Beruf psychisch gesund, wo liegen meine Grenzen, wo finde ich Unterstützung? Das Beispiel ist die Pflege, die Fragen stellen sich in vielen Berufen.</p>
+<p class="small-note">Hier fängt es an: Die Handreichung ist die inhaltliche Grundlage für den Kompass. · Ohne KI.</p>
+<a href="artikel/psychische-gesundheit-im-pflegeberuf/">Handreichung lesen →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Du kümmerst dich um andere. Wer kümmert sich um dich?</h3></summary>
+<span class="eyebrow">J · Fachlernen</span>
+
+<p>Aus der Handreichung wird etwas, das man tun kann: Man schätzt die eigene Lage ein und sieht sie dann durch verschiedene Brillen – Henderson, Peplau, Arbeitsbedingungen und eine KI-Brille. Am Ende plant man einen kleinen nächsten Schritt.</p>
+<p class="small-note">Hier wird „Beide Seiten zählen“ greifbar: Die helfende Person schaut auf sich selbst. · Mit KI-Brille.</p>
+<a href="fuersorge-kompass.html">Kompass ausprobieren →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Was siehst du wirklich, und was vermutest du nur?</h3></summary>
+<span class="eyebrow">K · Fachlernen</span>
+
+<p>Ein Spiel, in dem man <strong>beruflich handeln</strong> muss. Man ist eine Pflegekraft im Nachtdienst, betritt ein Zimmer und muss entscheiden, was jetzt Vorrang hat. Danach kann man den Raum untersuchen und lernt zu trennen: Was sehe ich wirklich, was vermute ich nur, und was muss ich nachfragen?</p>
+<p>Es gibt keine Punkte und keine richtige Reihenfolge. Man wählt sein Vorgehen selbst – und muss es begründen. Darum geht es.</p>
+<p class="small-note">Das Beispiel ist eine psychiatrische Station. Dieselbe Bauweise passt auf jeden Beruf mit Entscheidungen unter Zeitdruck. · Noch ohne KI.</p>
+<a href="lernfall/nachtdienst-zimmer-14/">Lernfall starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Drei Entscheidungen, eine KI, die irren kann</h3></summary>
+<span class="eyebrow">L · Didaktik · Lernen am Optimum: Pflege</span>
+
+<p>Ein Fall, drei Entscheidungen, Henderson als Brille. Hier ist alles zusammen: das zweigeteilte Optimum, gestufte Hilfen und eine simulierte KI, die überzeugend klingt, aber auch irrt.</p>
+<p class="small-note">Mit KI.</p>
+<a href="lernen-am-optimum.html">Lernspiel ansehen →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Drei Begegnungen, die nicht laufen wie erhofft</h3></summary>
+<span class="eyebrow">M · Fachlernen</span>
+
+<p>Drei Begegnungen im selben Zimmer, die nicht so laufen wie erhofft: Eine Person will ihre Ruhe, eine andere schweigt, eine dritte wird laut und beleidigend. Hier geht es nicht darum, jemanden umzustimmen, sondern um die <strong>innere Schau</strong> – wahrnehmen, was die Begegnung in mir auslöst, hinhören, was gemeint sein könnte, und dann bewusst entscheiden, wie ich handle. Es gibt keine Punkte und keinen richtigen Weg.</p>
+<p class="small-note">Das Beispiel ist ein Patientenzimmer. Kontakt aufnehmen ist in vielen Berufen mit Menschen wichtig. · Ohne KI.</p>
+<a href="spiele/kontakt-aufnehmen/">Lernspiel starten →</a>
+</details></details>
+
+
+
+
+
+
+
+
+
+
+
+
+<details class="klapp klapp-unter"><summary><h3 class="area-title">Handwerkliche Berufe</h3></summary><p>Ein Lernpfad in vier Teilen: <a href="lernen-am-optimum-digitale-bildung.html">Lernen am Optimum: Digitale Bildung</a>. Das Plus ist eine KI als Zweitstimme, die sich irren kann.</p><details class="work-explain klapp klapp-unter"><summary><h3>Wie lernt eine Maschine?</h3></summary>
+<span class="eyebrow">N · KI · Teil 1 von 4</span>
+
+<p>Ohne Vorwissen, in sechs Stufen: Eine kleine Maschine lernt aus Beispielen, Pflaster und Kompressen zu sortieren, und irrt sich bei einem weißen Pflaster. Dann baut man einen Entscheidungsbaum, sieht ihn als Code und vergleicht an einer Packung Kompressen: Rechnen nach einer Regel oder Lernen aus Beispielen? Danach geht es mit Teil 2 weiter.</p>
+<p class="small-note">Mit 17 Fachwörtern, von Trainingsdaten bis Validierung. · Mit einer echten, sehr kleinen lernenden Maschine.</p>
+<a href="spiele/maschine/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Wie Lernplattform und Lerneinheit miteinander sprechen</h3></summary>
+<span class="eyebrow">O · Digitale Bildung · Teil 2 von 4</span>
+
+<p>Hier geht es nicht um ein Berufsfeld, sondern um die Technik hinter digitalen Lernangeboten: Wie meldet eine Lerneinheit der Lernplattform, dass jemand bestanden hat? Man legt Karten, spielt sie ab und sieht im Klassenbuch, was ankommt und was nicht.</p>
+<p class="small-note">Teil 2 des Lernpfads, in einfacher Sprache. · Ohne KI.</p>
+<a href="spiele/klassenbuch/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Wie baut man eine Lerneinheit?</h3></summary>
+<span class="eyebrow">P · Digitale Bildung · Teil 3 von 4</span>
+
+<p>Die Fortsetzung: Wie entsteht eine Lerneinheit? Eine Webseite hat Schichten wie eine Wand. Man baut einen kleinen U-Wert-Rechner, setzt die Bausteine der Formel ein, macht die Probe und findet einen typischen Programmierfehler. Zum Schluss schaltet man die Verbindung zur Lernplattform an und aus: Was erfährt die Lehrkraft (Abnahmeprotokoll, SCORM), und was steht im Bautagebuch (xAPI)?</p>
+<p class="small-note">Führt zu Teil 4, der Lerneinheit zur Wand. · Ohne KI.</p>
+<a href="spiele/baukasten/">Lernspiel starten →</a>
+</details><details class="work-explain klapp klapp-unter"><summary><h3>Deine Wand verliert Wärme. Wie viel?</h3></summary>
+<span class="eyebrow">Q · Fachlernen · Teil 4 von 4</span>
+
+<p>Dieselbe Bauweise, diesmal aus der Bauphysik: Man saniert eine Altbauwand rechnerisch, prüft das Ergebnis gegen einen Höchstwert und beurteilt die Vorschläge einer KI, die auch falsch liegen kann. Die Einheit läuft als SCORM-Paket auch in Lernplattformen. Und sie schreibt den Lernweg mit (xAPI): Am Ende sieht man, wo man sich geirrt und wo man sich selbst korrigiert hat.</p>
+<p class="small-note">Ein Versuch, die Arbeitsweise auf einen anderen Beruf zu übertragen. · Mit zuschaltbarer, fehlbarer KI.</p>
+<a href="bauphysik-u-wert/">Lerneinheit öffnen →</a>
+</details></details>
+
+
+
+
+
+<details class="klapp klapp-unter"><summary><h3 class="area-title">Für alle Berufe: KI</h3></summary><details class="work-explain klapp klapp-unter"><summary><h3>Welche KI-Regeln braucht deine Schule?</h3></summary>
+<span class="eyebrow">R · KI</span>
+
+<p>Eine interaktive Woche über KI im Schulalltag: Perspektiven von Lernenden, Kollegium und Ausbildungsbetrieb vergleichen, Risiken erkennen und eigene Regelbausteine zusammenstellen.</p>
+<p class="small-note">Mit KI, Perspektivwechseln und persönlichem Regelentwurf. Stand November 2026: mit dem geänderten EU AI Act und dem KI-Angebot der Länder. Passt zur Handreichung „Deine berufsbildende Schule will KI nutzen. Was ist erlaubt?“.</p>
+<a href="schulrechner.html">Schulrechner spielen →</a>
+</details><div class="cta-row"><a class="cta alt" href="arbeitsproben.html">Alle Arbeitsproben →</a></div></details>
+
+
+</details>
+<details aria-labelledby="t8" class="sources klapp" id="quellen"><summary><h2 id="t8">Quellen</h2></summary>
+<span class="eyebrow">Zum Weiterlesen</span>
+
+<ol>
+<li>Henderson, V. (1966). <em>The Nature of Nursing: A Definition and Its Implications for Practice, Research, and Education.</em> New York: Macmillan.</li>
+<li>Henderson, V. (1960er-Jahre). <em>Basic Principles of Nursing Care.</em> Genf: International Council of Nurses (ICN).</li>
+<li>Peplau, H. E. (1952). <em>Interpersonal Relations in Nursing: A Conceptual Frame of Reference for Psychodynamic Nursing.</em> New York: G. P. Putnam’s Sons.</li>
+<li>Online, frei zugänglich: Nursology – <a href="https://nursology.net/nurse-theories/the-nature-of-nursing">The Nature of Nursing (Henderson)</a> und <a href="https://nursology.net/nurse-theories/peplaus-theory-of-interpersonal-relations/">Peplau’s Theory of Interpersonal Relations</a> (englisch).</li>
+</ol>
+</details>
+<footer>
+<div class="cta-row"><a class="cta alt" href="schulrechner.html">▶  Schulrechner starten</a><a class="back" href="./">← Zur Startseite</a></div>
+<span>Barbara Magdalena Mayer · Stand: Dezember 2026</span>
+</footer>
+</div>
 <script>
 (function(){
  var data={
@@ -438,8 +422,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #d4a373;outline-offset:2p
  set('patient');
 })();
 </script>
-<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="./" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
-<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
-<script src="https://barbara-magdalena-mayer.github.io/korb.js" defer></script>
-</body>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a aria-label="Barbara – zur Startseite" class="bmm-figur" href="./"><span class="bmm-box"><img alt="" src="bilder/barbara-figur.webp"/><img alt="" class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg"/></span></a>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/antippen.js"></script>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/korb.js"></script>
+<script>
+(function(){
+  function zielOeffnen(){
+    if(!location.hash) return;
+    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!z) return;
+    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
+    if(z.tagName==='DETAILS') z.open=true;
+  }
+  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
+  var vorher=[];
+  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
+  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
+})();
+</script></body>
 </html>
