@@ -140,6 +140,11 @@ footer{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 1
 .drei b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:2px}
 p.note{margin-top:14px;font-size:1rem;opacity:.8}
 @media(min-width:760px){.drei{grid-template-columns:repeat(3,1fr)}}
+.spiel-start{background:var(--night);color:#fff;border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.spiel-start .eyebrow{color:var(--teal)}
+.spiel-start h2{color:#fff;font-size:1.9rem}
+.spiel-start p{color:#cfe7e2;font-size:1.08rem;line-height:1.55}
+.spiel-start .btn{background:var(--pink);box-shadow:0 3px 0 var(--pink-dark);font-size:1.15rem;padding:16px 26px}
 </style>
 <link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
 </head>
@@ -163,12 +168,18 @@ p.note{margin-top:14px;font-size:1rem;opacity:.8}
     </div>
   </header>
 
+  <section class="spiel-start" aria-labelledby="h-spiel">
+    <span class="eyebrow">Hier beginnen · Spiel</span>
+    <h2 id="h-spiel">Insel-Hüpfen</h2>
+    <p>Hüpf über die Inseln meines Ideengartens und sammle Schätze in deinem Fischernetz: Ausmalbilder, Gesprochene Happen und Handreichungen. Am Ende kannst du dir ansehen, was du gefunden hast – und dich dann auf der Karte weiter zu den Inseln begeben.</p>
+    <a class="btn" href="spiele/insel-huepfen/">Insel-Hüpfen spielen →</a>
+  </section>
+
   <section aria-labelledby="h-karte">
     <span class="eyebrow">Neu · erste Fassung</span>
     <h2 id="h-karte">Meine Ideenlandkarte: erste Inseln</h2>
     <p class="willkommen">Willkommen in meinem Ideengarten – wo meine Ideen wachsen. Hier sammle ich Themen aus Pflege und Bildung, mit denen ich mich gerade beschäftige, und mache daraus Inseln zum Erkunden. Beginnen kannst du an jeder Insel, die dich anspricht; eine Reihenfolge gibt es nicht. Manche Inseln haben einen Schatz, zum Anhören oder Ausmalen. Tipp eine Insel an und schau, wohin sie dich führt.</p>
     <a class="karte" href="https://barbara-magdalena-mayer.github.io/landkarte/"><span class="karte-text">Auf manchen Inseln liegt ein Schatz.</span><span class="go">Zur Karte →</span></a>
-    <p class="willkommen">Oder spiel dich über die Inseln: <a href="spiele/insel-huepfen/">Insel-Hüpfen</a></p>
   </section>
 
   <section class="beginnen" aria-labelledby="h-beginnen">
