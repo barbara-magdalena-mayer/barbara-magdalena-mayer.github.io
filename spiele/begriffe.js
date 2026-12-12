@@ -9,7 +9,8 @@ const FRAGEN = {
   ki:      "Wie funktioniert die KI?",
   wechsel: "Kann man später wechseln?",
   weg:     "Wie kommt die Information an?",
-  koennen: "Was muss ich können?"
+  koennen: "Was muss ich können?",
+  sicherung: "Wie ist abgesichert, was alle treffen kann?"
 };
 const B = {
   proprietaer: {wort:"proprietäre Software", f:"gehoert",
@@ -119,6 +120,35 @@ Object.assign(SPIELE, {
   klassenbuch:{t:"Wie Lernplattform und Lerneinheit miteinander sprechen", u:"../klassenbuch/"},
   baukasten:{t:"Wie baut man eine Lerneinheit?", u:"../baukasten/"},
   uwert:{t:"Deine Wand verliert Wärme. Wie viel?", u:"../../bauphysik-u-wert/"}
+});
+
+/* Schwierige Wörter zur sozialen Sicherung (Dezember 2026), in eigenen Worten */
+const SOZ = {datum:"Dezember 2026", herkunft:"Prinzipien sozialer Sicherung"};
+Object.assign(B, {
+  solidarprinzip: Object.assign({wort:"Solidarprinzip", f:"sicherung",
+    kurz:"Alle zahlen nach ihrem Einkommen in eine gemeinsame Kasse ein. Wer krank wird oder Pflege braucht, bekommt, was nötig ist, unabhängig davon, wie viel eingezahlt wurde. Gesunde tragen Kranke mit, Jüngere Ältere. Das lässt sich lesen als: Das Risiko trägt die Gemeinschaft, nicht die einzelne Person.",
+    bsp:"Eine Person mit kleinem Einkommen zahlt einen kleinen Beitrag. Wird sie schwer krank, übernimmt die Krankenkasse die nötige Behandlung trotzdem."}, SOZ),
+  aequivalenzprinzip: Object.assign({wort:"Äquivalenzprinzip", f:"sicherung",
+    kurz:"Das Gegenmodell zum Solidarprinzip: Der Beitrag richtet sich nach dem persönlichen Risiko und dem gewählten Schutz, nicht nach dem Einkommen. Wer älter ist oder Vorerkrankungen hat, zahlt in der privaten Krankenversicherung in der Regel mehr.",
+    bsp:"Zwei Personen mit gleichem Einkommen zahlen unterschiedlich viel, weil eine Person älter ist und mehr Leistungen gewählt hat."}, SOZ),
+  subsidiaritaet: Object.assign({wort:"Subsidiaritätsprinzip (Subsidiarität)", f:"sicherung",
+    kurz:"Hilfe kommt von der kleinsten Stelle, die sie leisten kann: erst die Person selbst, dann Familie oder nahe Gruppen. Der Staat greift erst ein, wenn das nicht reicht. Hilfe zur Selbsthilfe hat Vorrang.",
+    bsp:"Eine Person braucht Unterstützung im Alltag. Zuerst wird geschaut, was sie selbst und ihre Familie leisten können. Erst wenn das nicht reicht, kommen staatliche Leistungen dazu."}, SOZ),
+  sachleistung: Object.assign({wort:"Sachleistungsprinzip (Sachleistung)", f:"sicherung",
+    kurz:"Die Person bekommt die Leistung selbst, nicht Geld dafür. Sie zeigt die Versichertenkarte und muss nicht in Vorleistung gehen. Abgerechnet wird zwischen Krankenkasse und der Stelle, die behandelt oder pflegt.",
+    bsp:"In der Praxis reicht die Versichertenkarte. Die Rechnung geht an die Krankenkasse, nicht an die Person."}, SOZ),
+  bedarfsdeckung: Object.assign({wort:"Bedarfsdeckungsprinzip", f:"sicherung",
+    kurz:"Anspruch besteht auf Leistungen, die ausreichend, zweckmäßig und wirtschaftlich sind und das Maß des Notwendigen nicht überschreiten. Mehr als das medizinisch Notwendige muss die Gemeinschaft nicht zahlen.",
+    bsp:"Ein Hilfsmittel wird übernommen, wenn es nötig ist und seinen Zweck erfüllt. Eine teurere Ausführung ohne zusätzlichen Nutzen muss die Person selbst zahlen."}, SOZ),
+  selbstverwaltung: Object.assign({wort:"Selbstverwaltung", f:"sicherung",
+    kurz:"Krankenkassen verwalten sich selbst, statt dass ein Ministerium alles entscheidet. Versicherte und die Arbeitgeberseite wählen ihre Vertretungen in den Sozialwahlen und entscheiden in Gremien mit, wie Regeln konkret aussehen.",
+    bsp:"Bei der Sozialwahl stimmt eine Person darüber ab, wer in ihrer Krankenkasse mitentscheidet."}, SOZ),
+  umlageverfahren: Object.assign({wort:"Umlageverfahren", f:"sicherung",
+    kurz:"Die Beiträge von heute zahlen die Leistungen von heute. Es wird kein Geld für später angespart. Das funktioniert, solange genug Personen einzahlen; wird die Bevölkerung älter, gerät das Verfahren unter Druck.",
+    bsp:"Die Beiträge der arbeitenden Personen in diesem Monat zahlen die Renten und Behandlungen in diesem Monat."}, SOZ),
+  sozialstaatsprinzip: Object.assign({wort:"Sozialstaatsprinzip", f:"sicherung",
+    kurz:"Der Staat soll soziale Sicherheit und Gerechtigkeit mitgestalten, damit ein menschenwürdiges Leben möglich ist. Das steht im Grundgesetz und lässt sich lesen als Auftrag: Niemand soll bei Krankheit, Alter oder Pflegebedürftigkeit allein gelassen werden.",
+    bsp:"Wird eine Person pflegebedürftig und reicht das eigene Geld nicht, gibt es Leistungen der Pflegeversicherung und notfalls weitere Hilfe."}, SOZ)
 });
 
 /* Fachliche oder rechtliche Definitionen mit Quelle (sinngemäß, nicht wörtlich) */
