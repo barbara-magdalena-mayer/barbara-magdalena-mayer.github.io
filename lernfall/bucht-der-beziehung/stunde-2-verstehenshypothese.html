@@ -1,14 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
 <title>Was will mir dieses Verhalten sagen? · Ein Einstieg · Bucht der Beziehung</title>
-<meta name="description" content="Ein Einstieg zur Bucht der Beziehung: eine Verstehenshypothese bilden, mit dem NDB-Modell, als Vermutung und nicht als Diagnose. Arbeitsprobe von Barbara Magdalena Mayer.">
-<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-</head>
+<meta content="Ein Einstieg zur Bucht der Beziehung: eine Verstehenshypothese bilden, mit dem NDB-Modell, als Vermutung und nicht als Diagnose. Arbeitsprobe von Barbara Magdalena Mayer." name="description"/>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* Einklappbare Karten (Vorschau) */
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
+details.klapp[open]>summary::after{content:"\2013"}
+details.klapp>summary h2,details.klapp>summary h3{margin:0}
+details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
+details.klapp-unter>summary{padding:8px 2px}
+.klapp-hinweis{opacity:.85}
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
+  table.klapp-tabelle tr.klapp-kopf{display:none}
+  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
+  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
+  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
+}
+@media print{details.klapp>summary::after{display:none}}
+</style></head>
 <body>
 <style>
 @font-face{font-family:"Literata";font-weight:500;font-display:swap;src:url("../../fonts/literata-latin-600-normal.woff2") format("woff2")}
@@ -59,74 +81,78 @@ summary{font-weight:600;cursor:pointer}
   .arbeitsblatt{page-break-before:always}
 }
 </style>
-
 <div class="band">
-  <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/landkarte/#verstehenshypothese">← Zurück zur Landkarte (Insel: Was will mir dieses Verhalten sagen?)</a></nav>
-  <span class="entwurf">Arbeitsprobe · erste Fassung · Bucht der Beziehung · Ein Einstieg</span>
-  <h1>Was will mir dieses Verhalten sagen?</h1>
-  <p class="intro">Ein Einstieg in die Verstehenshypothese: an einer einzigen Abendszene. Und eine Frage, die offen bleiben darf: Woran merke ich, dass meine Vermutung falsch war?</p>
-  <p class="meta">Ein erfundener Lernfall. Bezug zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“: Ebene 1 (Einschätzung) und Ebene 2 (Planung). Die Verstehenshypothese entsteht, bevor Maßnahmen geplant werden.</p>
+<nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/landkarte/#verstehenshypothese">← Zurück zur Landkarte (Insel: Was will mir dieses Verhalten sagen?)</a></nav>
+<span class="entwurf">Arbeitsprobe · erste Fassung · Bucht der Beziehung · Ein Einstieg</span>
+<h1>Was will mir dieses Verhalten sagen?</h1>
+<p class="intro">Ein Einstieg in die Verstehenshypothese: an einer einzigen Abendszene. Und eine Frage, die offen bleiben darf: Woran merke ich, dass meine Vermutung falsch war?</p>
+<p class="meta">Ein erfundener Lernfall. Bezug zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“: Ebene 1 (Einschätzung) und Ebene 2 (Planung). Die Verstehenshypothese entsteht, bevor Maßnahmen geplant werden.</p><p class="klapp-hinweis">Tippe auf eine Überschrift, um den Abschnitt zu öffnen. So kannst du direkt zu dem Punkt gehen, der dich interessiert.</p>
+<details class="kasten klapp" open=""><summary><h2>Die Abendszene</h2></summary>
 
-  <section class="kasten">
-    <h2>Die Abendszene</h2>
-    <div class="fall"><p><b>Die Person</b> ist 82 Jahre alt und lebt seit einem Jahr im Pflegeheim. Sie hat eine Demenz in mittlerer Phase. Früher hat sie lange in einer Großküche gearbeitet: Sie war immer früh auf und hat für viele gekocht. Seit fünf Jahren ist sie verwitwet. Ihre Tochter kommt sonntags. Sie mag Schlager aus ihrer Jugend und vertraute Handarbeit wie Kartoffelschälen und Tischdecken.</p>
-      <p>Jeden Tag gegen 17 Uhr wird sie unruhig. Dann wechselt die Schicht, auf dem Flur ist es laut, das Abendessen kommt erst später. Sie zieht ihre Jacke an, steht an der Tür und sagt: <b>„Ich muss nach Hause, meine Mutter wartet.“</b> Sie folgt den Pflegenden und räumt Servietten um.</p>
-    </div>
-  </section>
-
-  <section class="kasten">
-    <h2>Erst du</h2>
-    <p>Warum könnte sie das tun? Schreib drei mögliche Gründe auf. Mehr als einer darf stimmen.</p>
-    <textarea aria-label="Meine drei Gründe"></textarea>
-  </section>
-
-  <section class="kasten">
-    <h2>Kurz erklärt: das NDB-Modell</h2>
-    <p>Eine Verstehenshypothese ist eine Vermutung in einem Satz: Was könnte die Person mit ihrem Verhalten ausdrücken? Als Denkhilfe nutzt man in der Pflege oft das NDB-Modell. NDB heißt auf Deutsch ungefähr: Verhalten, das aus einem Bedürfnis kommt. So wie ich es verstehe, schaut es auf zwei Seiten:</p>
-    <table>
-      <tr><th>Seite</th><th>Frage an die Szene</th></tr>
-      <tr><td><b>Hintergrund</b> (ändert sich kaum)</td><td>Was bringt sie mit? Gesundheit und Demenz, Persönlichkeit, Lebensgeschichte. Zum Beispiel: ein Leben lang früh auf und für andere da.</td></tr>
-      <tr><td><b>Auslöser in der Situation</b> (ändert sich)</td><td>Was ist gerade los? Hunger, Durst, Schmerz, Müdigkeit. Lärm, Licht, Unruhe. Wer ist da, wer nicht, wie eilig ist es?</td></tr>
-    </table>
-    <p>Im Standard gibt es außerdem sechs Bereiche, zum Beispiel Aufmerksamkeit, Gedächtnis und Sprache. Sie helfen zu erkennen, ob jemand Anzeichen einer Demenz hat. Für die Frage „Warum tut sie das?“ sind sie nicht gemacht.</p>
-  </section>
-
-  <section class="kasten">
-    <h2>Drei Vermutungen im Vergleich</h2>
-    <div class="wahl"><b>„Sie will nach Hause, weil sie dement ist.“</b><br>Das erklärt nichts. Es nennt nur die Krankheit. Daraus folgt keine Idee, was helfen könnte.</div>
-    <div class="wahl"><b>„Sie will nur Aufmerksamkeit.“</b><br>Das ist eine Unterstellung. Es klingt nach Vorwurf und schaut nicht aus ihrer Sicht.</div>
-    <div class="wahl"><b>„Vielleicht wird ihr der Lärm beim Schichtwechsel zu viel, und früher war um diese Zeit Feierabend.“</b><br>Das ist eine Vermutung aus ihrer Sicht. Sie verbindet Hintergrund und Auslöser. Und man kann sie prüfen: Was passiert, wenn es um 17 Uhr ruhiger ist?</div>
-    <p>Vergleich jetzt deine drei Gründe: Welche lassen sich prüfen?</p>
-  </section>
-
-  <section class="kasten sand">
-    <h2>Die offene Frage</h2>
-    <p>Eine Verstehenshypothese ist eine Vermutung, keine Diagnose. Aber:</p>
-    <ul>
-      <li>Woran merkst du, dass deine Vermutung falsch war?</li>
-      <li>Wer darf mitreden, welche Vermutung stimmt? Das Team, die Tochter, die Person selbst?</li>
-      <li>Was machst du, wenn zwei Vermutungen gleich gut passen?</li>
-    </ul>
-    <textarea aria-label="Meine Gedanken zur offenen Frage"></textarea>
-  </section>
-
-  <section class="kasten">
-    <h2>Zum Weiterdenken im Team</h2>
-    <p>Bringt eure Vermutungen in eine Fallbesprechung. Jede Person nennt eine Vermutung und einen Grund dafür. Danach überlegt ihr gemeinsam, was ihr eine Woche lang beobachten oder ausprobieren wollt.</p>
-  </section>
-
-  <section>
-    <p class="meta"><b>Quellen:</b> DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz. Osnabrück: DNQP. Hier nur die öffentlich bekannte Struktur, kein Volltext. Angelehnt an die Fassung von 2019. 2026 wurde der Standard zum ersten Mal aktualisiert. Wer heute damit arbeitet, liest bitte in der aktualisierten Fassung nach. · Bartholomeyczik, S., Halek, M., Riesner, C. u. a. (2007): Rahmenempfehlungen zum Umgang mit herausforderndem Verhalten bei Menschen mit Demenz in der stationären Altenhilfe. Berlin: Bundesministerium für Gesundheit. · Algase, D. L., Beck, C., Kolanowski, A. u. a. (1996): Need-driven dementia-compromised behavior: An alternative view of disruptive behavior. American Journal of Alzheimer’s Disease 11 (6), 10–19.<br>Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet. Erste Fassung. <b>Aufgenommen:</b> Dezember 2026.</p>
-    <div class="links">
-      <a href="https://barbara-magdalena-mayer.github.io/landkarte/#verstehenshypothese">Zur Insel „Was will mir dieses Verhalten sagen?“ auf der Landkarte</a>
-      <a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Alle Arbeitsproben</a>
-    </div>
-    <nav class="nav"><a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-1-hafen.html">← Was stärkt die Person, was schwächt sie?</a><a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-3-kleine-momente.html">Kleine Momente, große Beziehung →</a></nav>
-  </section>
+<div class="fall"><p><b>Die Person</b> ist 82 Jahre alt und lebt seit einem Jahr im Pflegeheim. Sie hat eine Demenz in mittlerer Phase. Früher hat sie lange in einer Großküche gearbeitet: Sie war immer früh auf und hat für viele gekocht. Seit fünf Jahren ist sie verwitwet. Ihre Tochter kommt sonntags. Sie mag Schlager aus ihrer Jugend und vertraute Handarbeit wie Kartoffelschälen und Tischdecken.</p>
+<p>Jeden Tag gegen 17 Uhr wird sie unruhig. Dann wechselt die Schicht, auf dem Flur ist es laut, das Abendessen kommt erst später. Sie zieht ihre Jacke an, steht an der Tür und sagt: <b>„Ich muss nach Hause, meine Mutter wartet.“</b> Sie folgt den Pflegenden und räumt Servietten um.</p>
 </div>
+</details>
+<details class="kasten klapp"><summary><h2>Erst du</h2></summary>
 
+<p>Warum könnte sie das tun? Schreib drei mögliche Gründe auf. Mehr als einer darf stimmen.</p>
+<textarea aria-label="Meine drei Gründe"></textarea>
+</details>
+<details class="kasten klapp"><summary><h2>Kurz erklärt: das NDB-Modell</h2></summary>
+
+<p>Eine Verstehenshypothese ist eine Vermutung in einem Satz: Was könnte die Person mit ihrem Verhalten ausdrücken? Als Denkhilfe nutzt man in der Pflege oft das NDB-Modell. NDB heißt auf Deutsch ungefähr: Verhalten, das aus einem Bedürfnis kommt. So wie ich es verstehe, schaut es auf zwei Seiten:</p>
+<table class="klapp-tabelle">
+<tr class="klapp-kopf"><th>Seite</th><th>Frage an die Szene</th></tr>
+<tr><td data-label="Seite"><b>Hintergrund</b> (ändert sich kaum)</td><td data-label="Frage an die Szene">Was bringt sie mit? Gesundheit und Demenz, Persönlichkeit, Lebensgeschichte. Zum Beispiel: ein Leben lang früh auf und für andere da.</td></tr>
+<tr><td data-label="Seite"><b>Auslöser in der Situation</b> (ändert sich)</td><td data-label="Frage an die Szene">Was ist gerade los? Hunger, Durst, Schmerz, Müdigkeit. Lärm, Licht, Unruhe. Wer ist da, wer nicht, wie eilig ist es?</td></tr>
+</table>
+<p>Im Standard gibt es außerdem sechs Bereiche, zum Beispiel Aufmerksamkeit, Gedächtnis und Sprache. Sie helfen zu erkennen, ob jemand Anzeichen einer Demenz hat. Für die Frage „Warum tut sie das?“ sind sie nicht gemacht.</p>
+</details>
+<details class="kasten klapp"><summary><h2>Drei Vermutungen im Vergleich</h2></summary>
+
+<div class="wahl"><b>„Sie will nach Hause, weil sie dement ist.“</b><br/>Das erklärt nichts. Es nennt nur die Krankheit. Daraus folgt keine Idee, was helfen könnte.</div>
+<div class="wahl"><b>„Sie will nur Aufmerksamkeit.“</b><br/>Das ist eine Unterstellung. Es klingt nach Vorwurf und schaut nicht aus ihrer Sicht.</div>
+<div class="wahl"><b>„Vielleicht wird ihr der Lärm beim Schichtwechsel zu viel, und früher war um diese Zeit Feierabend.“</b><br/>Das ist eine Vermutung aus ihrer Sicht. Sie verbindet Hintergrund und Auslöser. Und man kann sie prüfen: Was passiert, wenn es um 17 Uhr ruhiger ist?</div>
+<p>Vergleich jetzt deine drei Gründe: Welche lassen sich prüfen?</p>
+</details>
+<details class="kasten sand klapp"><summary><h2>Die offene Frage</h2></summary>
+
+<p>Eine Verstehenshypothese ist eine Vermutung, keine Diagnose. Aber:</p>
+<ul>
+<li>Woran merkst du, dass deine Vermutung falsch war?</li>
+<li>Wer darf mitreden, welche Vermutung stimmt? Das Team, die Tochter, die Person selbst?</li>
+<li>Was machst du, wenn zwei Vermutungen gleich gut passen?</li>
+</ul>
+<textarea aria-label="Meine Gedanken zur offenen Frage"></textarea>
+</details>
+<details class="kasten klapp"><summary><h2>Zum Weiterdenken im Team</h2></summary>
+
+<p>Bringt eure Vermutungen in eine Fallbesprechung. Jede Person nennt eine Vermutung und einen Grund dafür. Danach überlegt ihr gemeinsam, was ihr eine Woche lang beobachten oder ausprobieren wollt.</p>
+</details>
+<section>
+<p class="meta"><b>Quellen:</b> DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz. Osnabrück: DNQP. Hier nur die öffentlich bekannte Struktur, kein Volltext. Angelehnt an die Fassung von 2019. 2026 wurde der Standard zum ersten Mal aktualisiert. Wer heute damit arbeitet, liest bitte in der aktualisierten Fassung nach. · Bartholomeyczik, S., Halek, M., Riesner, C. u. a. (2007): Rahmenempfehlungen zum Umgang mit herausforderndem Verhalten bei Menschen mit Demenz in der stationären Altenhilfe. Berlin: Bundesministerium für Gesundheit. · Algase, D. L., Beck, C., Kolanowski, A. u. a. (1996): Need-driven dementia-compromised behavior: An alternative view of disruptive behavior. American Journal of Alzheimer’s Disease 11 (6), 10–19.<br/>Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet. Erste Fassung. <b>Aufgenommen:</b> Dezember 2026.</p>
+<div class="links">
+<a href="https://barbara-magdalena-mayer.github.io/landkarte/#verstehenshypothese">Zur Insel „Was will mir dieses Verhalten sagen?“ auf der Landkarte</a>
+<a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Alle Arbeitsproben</a>
+</div>
+<nav class="nav"><a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-1-hafen.html">← Was stärkt die Person, was schwächt sie?</a><a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-3-kleine-momente.html">Kleine Momente, große Beziehung →</a></nav>
+</section>
+</div>
 <div class="band"><footer>Arbeitsprobe von Barbara Magdalena Mayer · Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet · Stand: Dezember 2026 · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#impressum">Impressum</a> · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#datenschutz">Datenschutz</a></footer></div>
-
-<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
-</body>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/antippen.js"></script>
+<script>
+(function(){
+  function zielOeffnen(){
+    if(!location.hash) return;
+    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!z) return;
+    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
+    if(z.tagName==='DETAILS') z.open=true;
+  }
+  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
+  var vorher=[];
+  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
+  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
+})();
+</script></body>
 </html>

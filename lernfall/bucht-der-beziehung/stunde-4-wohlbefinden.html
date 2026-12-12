@@ -1,14 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
 <title>Woran sehe ich, dass es ihr gutgeht? · Ein Einstieg · Bucht der Beziehung</title>
-<meta name="description" content="Ein Einstieg zur Bucht der Beziehung: Wohlbefinden beobachten und beschreiben, ohne zu fragen. Arbeitsprobe von Barbara Magdalena Mayer.">
-<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-</head>
+<meta content="Ein Einstieg zur Bucht der Beziehung: Wohlbefinden beobachten und beschreiben, ohne zu fragen. Arbeitsprobe von Barbara Magdalena Mayer." name="description"/>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* Einklappbare Karten (Vorschau) */
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
+details.klapp[open]>summary::after{content:"\2013"}
+details.klapp>summary h2,details.klapp>summary h3{margin:0}
+details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
+details.klapp-unter>summary{padding:8px 2px}
+.klapp-hinweis{opacity:.85}
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
+  table.klapp-tabelle tr.klapp-kopf{display:none}
+  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
+  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
+  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
+}
+@media print{details.klapp>summary::after{display:none}}
+</style></head>
 <body>
 <style>
 @font-face{font-family:"Literata";font-weight:500;font-display:swap;src:url("../../fonts/literata-latin-600-normal.woff2") format("woff2")}
@@ -59,74 +81,78 @@ summary{font-weight:600;cursor:pointer}
   .arbeitsblatt{page-break-before:always}
 }
 </style>
-
 <div class="band">
-  <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/landkarte/#wohlbefinden-ablesen">← Zurück zur Landkarte (Insel: Wohlbefinden ablesen)</a></nav>
-  <span class="entwurf">Arbeitsprobe · erste Fassung · Bucht der Beziehung · Ein Einstieg</span>
-  <h1>Woran sehe ich, dass es ihr gutgeht?</h1>
-  <p class="intro">Ein Einstieg in die Evaluation: Wohlbefinden beobachten, ohne die Person zu fragen. Und eine Frage, die offen bleiben darf: Ist ruhig dasselbe wie zufrieden?</p>
-  <p class="meta">Ein erfundener Lernfall. Bezug zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“: Ebene 5 (Evaluation).</p>
+<nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/landkarte/#wohlbefinden-ablesen">← Zurück zur Landkarte (Insel: Wohlbefinden ablesen)</a></nav>
+<span class="entwurf">Arbeitsprobe · erste Fassung · Bucht der Beziehung · Ein Einstieg</span>
+<h1>Woran sehe ich, dass es ihr gutgeht?</h1>
+<p class="intro">Ein Einstieg in die Evaluation: Wohlbefinden beobachten, ohne die Person zu fragen. Und eine Frage, die offen bleiben darf: Ist ruhig dasselbe wie zufrieden?</p>
+<p class="meta">Ein erfundener Lernfall. Bezug zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“: Ebene 5 (Evaluation).</p><p class="klapp-hinweis">Tippe auf eine Überschrift, um den Abschnitt zu öffnen. So kannst du direkt zu dem Punkt gehen, der dich interessiert.</p>
+<details class="kasten klapp" open=""><summary><h2>Eine Woche später</h2></summary>
 
-  <section class="kasten">
-    <h2>Eine Woche später</h2>
-    <div class="fall"><p><b>Die Person</b> ist 82 Jahre alt und lebt seit einem Jahr im Pflegeheim. Sie hat eine Demenz in mittlerer Phase. Früher hat sie lange in einer Großküche gearbeitet: Sie war immer früh auf und hat für viele gekocht. Seit fünf Jahren ist sie verwitwet. Ihre Tochter kommt sonntags. Sie mag Schlager aus ihrer Jugend und vertraute Handarbeit wie Kartoffelschälen und Tischdecken.</p>
-      <p>Abends stand sie oft mit Jacke an der Tür. Seit einer Woche läuft gegen 17 Uhr ein Schlager, und sie deckt mit einer Pflegeperson den Tisch. Heute summt sie beim Tischdecken mit und faltet die Servietten ordentlich. Nach dem Essen steht sie wieder an der Tür, aber nur kurz. Dann setzt sie sich ans Fenster und sagt nichts mehr.</p>
-    </div>
-  </section>
-
-  <section class="kasten">
-    <h2>Erst du</h2>
-    <p>Hat sich etwas verändert? Schreib drei Dinge auf, die du sehen kannst, ohne sie zu fragen. Nur was du beobachtest, noch keine Bewertung.</p>
-    <textarea aria-label="Meine drei Beobachtungen"></textarea>
-  </section>
-
-  <section class="kasten">
-    <h2>Kurz erklärt</h2>
-    <p>Am Ende fragt der Expertenstandard: Gibt es Anzeichen dafür, dass sich die Person gehört, verstanden, angenommen und mit anderen verbunden fühlt? Das ist dasselbe Gefühl, das schon im Ziel des Standards steht. Weil Menschen mit Demenz es oft nicht sagen können, schaut man auf das, was man sehen und hören kann.</p>
-    <table>
-      <tr><th>Gefühl</th><th>Woran man es vielleicht sehen kann</th></tr>
-      <tr><td>gehört</td><td>Sie erzählt weiter, wenn jemand zuhört.</td></tr>
-      <tr><td>verstanden</td><td>Sie wird ruhiger, wenn jemand ihr Gefühl ausspricht.</td></tr>
-      <tr><td>angenommen</td><td>Entspannte Haltung, Lächeln, sie lässt Nähe zu.</td></tr>
-      <tr><td>verbunden</td><td>Sie sucht Blickkontakt, summt oder singt mit, bleibt bei anderen.</td></tr>
-    </table>
-    <p>Die Beispiele in der rechten Spalte sind meine eigenen. Sie stehen so nicht im Standard.</p>
-  </section>
-
-  <section class="kasten">
-    <h2>Zwei Einträge im Vergleich</h2>
-    <div class="wahl"><b>„Bewohnerin war ruhig.“</b><br>Kurz, aber man weiß nicht, woran das jemand gesehen hat. Ruhig kann vieles heißen.</div>
-    <div class="wahl"><b>„Summte beim Tischdecken mit, blieb bis zum Essen am Tisch, suchte Blickkontakt. Danach kurz an der Tür, dann still am Fenster.“</b><br>Hier steht, was beobachtet wurde. Andere können es nachvollziehen und weiter beobachten.</div>
-  </section>
-
-  <section class="kasten sand">
-    <h2>Die offene Frage</h2>
-    <p>Nach dem Essen sitzt sie still am Fenster. Ist das gut?</p>
-    <ul>
-      <li>Ist ruhig dasselbe wie zufrieden? Oder kann jemand auch ruhig sein, weil er aufgegeben hat?</li>
-      <li>Woran würdest du den Unterschied sehen?</li>
-      <li>Wer beurteilt, ob es ihr gutgeht: du, das Team, die Tochter?</li>
-    </ul>
-    <textarea aria-label="Meine Gedanken zur offenen Frage"></textarea>
-  </section>
-
-  <section class="kasten">
-    <h2>Zum Weiterdenken im Team</h2>
-    <p>Vergleicht eure Beobachtungen in einer Fallbesprechung. Habt ihr dasselbe gesehen? Wenn nicht: Was heißt das für eure Vermutung, warum sie abends unruhig war?</p>
-  </section>
-
-  <section>
-    <p class="meta"><b>Quellen:</b> DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz. Osnabrück: DNQP. Hier nur die öffentlich bekannte Struktur, kein Volltext. Angelehnt an die Fassung von 2019. 2026 wurde der Standard zum ersten Mal aktualisiert. Wer heute damit arbeitet, liest bitte in der aktualisierten Fassung nach. · DNQP: Audit-Instrument zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“, Fragebogen 1. Osnabrück: DNQP (online).<br>Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet. Erste Fassung. <b>Aufgenommen:</b> Dezember 2026.</p>
-    <div class="links">
-      <a href="https://barbara-magdalena-mayer.github.io/landkarte/#wohlbefinden-ablesen">Zur Insel „Wohlbefinden ablesen“ auf der Landkarte</a>
-      <a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Alle Arbeitsproben</a>
-    </div>
-    <nav class="nav"><a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-3-kleine-momente.html">← Kleine Momente, große Beziehung</a></nav>
-  </section>
+<div class="fall"><p><b>Die Person</b> ist 82 Jahre alt und lebt seit einem Jahr im Pflegeheim. Sie hat eine Demenz in mittlerer Phase. Früher hat sie lange in einer Großküche gearbeitet: Sie war immer früh auf und hat für viele gekocht. Seit fünf Jahren ist sie verwitwet. Ihre Tochter kommt sonntags. Sie mag Schlager aus ihrer Jugend und vertraute Handarbeit wie Kartoffelschälen und Tischdecken.</p>
+<p>Abends stand sie oft mit Jacke an der Tür. Seit einer Woche läuft gegen 17 Uhr ein Schlager, und sie deckt mit einer Pflegeperson den Tisch. Heute summt sie beim Tischdecken mit und faltet die Servietten ordentlich. Nach dem Essen steht sie wieder an der Tür, aber nur kurz. Dann setzt sie sich ans Fenster und sagt nichts mehr.</p>
 </div>
+</details>
+<details class="kasten klapp"><summary><h2>Erst du</h2></summary>
 
+<p>Hat sich etwas verändert? Schreib drei Dinge auf, die du sehen kannst, ohne sie zu fragen. Nur was du beobachtest, noch keine Bewertung.</p>
+<textarea aria-label="Meine drei Beobachtungen"></textarea>
+</details>
+<details class="kasten klapp"><summary><h2>Kurz erklärt</h2></summary>
+
+<p>Am Ende fragt der Expertenstandard: Gibt es Anzeichen dafür, dass sich die Person gehört, verstanden, angenommen und mit anderen verbunden fühlt? Das ist dasselbe Gefühl, das schon im Ziel des Standards steht. Weil Menschen mit Demenz es oft nicht sagen können, schaut man auf das, was man sehen und hören kann.</p>
+<table class="klapp-tabelle">
+<tr class="klapp-kopf"><th>Gefühl</th><th>Woran man es vielleicht sehen kann</th></tr>
+<tr><td data-label="Gefühl">gehört</td><td data-label="Woran man es vielleicht sehen kann">Sie erzählt weiter, wenn jemand zuhört.</td></tr>
+<tr><td data-label="Gefühl">verstanden</td><td data-label="Woran man es vielleicht sehen kann">Sie wird ruhiger, wenn jemand ihr Gefühl ausspricht.</td></tr>
+<tr><td data-label="Gefühl">angenommen</td><td data-label="Woran man es vielleicht sehen kann">Entspannte Haltung, Lächeln, sie lässt Nähe zu.</td></tr>
+<tr><td data-label="Gefühl">verbunden</td><td data-label="Woran man es vielleicht sehen kann">Sie sucht Blickkontakt, summt oder singt mit, bleibt bei anderen.</td></tr>
+</table>
+<p>Die Beispiele in der rechten Spalte sind meine eigenen. Sie stehen so nicht im Standard.</p>
+</details>
+<details class="kasten klapp"><summary><h2>Zwei Einträge im Vergleich</h2></summary>
+
+<div class="wahl"><b>„Bewohnerin war ruhig.“</b><br/>Kurz, aber man weiß nicht, woran das jemand gesehen hat. Ruhig kann vieles heißen.</div>
+<div class="wahl"><b>„Summte beim Tischdecken mit, blieb bis zum Essen am Tisch, suchte Blickkontakt. Danach kurz an der Tür, dann still am Fenster.“</b><br/>Hier steht, was beobachtet wurde. Andere können es nachvollziehen und weiter beobachten.</div>
+</details>
+<details class="kasten sand klapp"><summary><h2>Die offene Frage</h2></summary>
+
+<p>Nach dem Essen sitzt sie still am Fenster. Ist das gut?</p>
+<ul>
+<li>Ist ruhig dasselbe wie zufrieden? Oder kann jemand auch ruhig sein, weil er aufgegeben hat?</li>
+<li>Woran würdest du den Unterschied sehen?</li>
+<li>Wer beurteilt, ob es ihr gutgeht: du, das Team, die Tochter?</li>
+</ul>
+<textarea aria-label="Meine Gedanken zur offenen Frage"></textarea>
+</details>
+<details class="kasten klapp"><summary><h2>Zum Weiterdenken im Team</h2></summary>
+
+<p>Vergleicht eure Beobachtungen in einer Fallbesprechung. Habt ihr dasselbe gesehen? Wenn nicht: Was heißt das für eure Vermutung, warum sie abends unruhig war?</p>
+</details>
+<section>
+<p class="meta"><b>Quellen:</b> DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz. Osnabrück: DNQP. Hier nur die öffentlich bekannte Struktur, kein Volltext. Angelehnt an die Fassung von 2019. 2026 wurde der Standard zum ersten Mal aktualisiert. Wer heute damit arbeitet, liest bitte in der aktualisierten Fassung nach. · DNQP: Audit-Instrument zum Expertenstandard „Beziehungsgestaltung in der Pflege von Menschen mit Demenz“, Fragebogen 1. Osnabrück: DNQP (online).<br/>Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet. Erste Fassung. <b>Aufgenommen:</b> Dezember 2026.</p>
+<div class="links">
+<a href="https://barbara-magdalena-mayer.github.io/landkarte/#wohlbefinden-ablesen">Zur Insel „Wohlbefinden ablesen“ auf der Landkarte</a>
+<a href="https://barbara-magdalena-mayer.github.io/arbeitsproben.html">Alle Arbeitsproben</a>
+</div>
+<nav class="nav"><a href="https://barbara-magdalena-mayer.github.io/lernfall/bucht-der-beziehung/stunde-3-kleine-momente.html">← Kleine Momente, große Beziehung</a></nav>
+</section>
+</div>
 <div class="band"><footer>Arbeitsprobe von Barbara Magdalena Mayer · Mit KI-Unterstützung entworfen, von mir geprüft und überarbeitet · Stand: Dezember 2026 · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#impressum">Impressum</a> · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#datenschutz">Datenschutz</a></footer></div>
-
-<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
-</body>
+<script defer="" src="https://barbara-magdalena-mayer.github.io/antippen.js"></script>
+<script>
+(function(){
+  function zielOeffnen(){
+    if(!location.hash) return;
+    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!z) return;
+    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
+    if(z.tagName==='DETAILS') z.open=true;
+  }
+  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
+  var vorher=[];
+  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
+  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
+})();
+</script></body>
 </html>
