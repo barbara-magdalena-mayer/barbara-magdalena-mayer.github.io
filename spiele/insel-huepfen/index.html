@@ -226,6 +226,12 @@
       }
       .map-link:active { background: #efe4c8; }
       .net-empty[hidden] { display: none; }
+      .net-link.fake .net-item-name {
+        color: #7a7264; text-decoration: line-through;
+        text-decoration-color: #b06a5a; text-decoration-thickness: 2px;
+      }
+      .net-link.fake .net-icon { background: #8d8578; }
+      .net-link.fake .net-open { color: #8a5a4a; text-decoration: none; }
 
       @media (max-width: 520px) {
         header { padding-left: 14px; padding-right: 14px; }
@@ -257,7 +263,7 @@
         <div class="hud">
           <div class="stat"><span class="lab">Punkte</span><span class="val serif" id="scoreVal">0</span></div>
           <div class="stat"><span class="lab">Schätze</span><span class="val serif gold" id="treasureVal">0</span></div>
-          <div class="stat"><span class="lab">Insel</span><span class="val serif small" id="islandVal">0/18</span></div>
+          <div class="stat"><span class="lab">Insel</span><span class="val serif small" id="islandVal">0/22</span></div>
           <div class="hbtns">
             <button class="round-btn" id="muteBtn" aria-label="Ton aus"></button>
             <button class="round-btn" id="pauseBtn" aria-label="Pause" hidden>
@@ -283,11 +289,11 @@
         <img class="face" src="data:image/jpeg;base64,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" alt="Barb" />
         <h1 class="serif">Insel-Hüpfen</h1>
         <div class="rule"></div>
-        <p>18 Landungen über das Meer der Ideen: ruhige Bucht, offenes Meer, Felsen, Regen, goldenes Abendlicht. Du kommst immer an.</p>
+        <p>22 Landungen über das Meer der Ideen: ruhige Bucht, offenes Meer, Felsen, Regen, eine Nebellandschaft, goldenes Abendlicht. Du kommst immer an.</p>
         <div class="howto">
           <div><span class="num">1</span><span>Tippe, um weiterzukommen: springen, schwimmen, Welle oder Strömung.</span></div>
           <div><span class="num">2</span><span>An Abzweigen tippst du auf eine von zwei Inseln – die andere bleibt zurück. Alle 8 Schätze gehen in einem Lauf nicht.</span></div>
-          <div><span class="num">3</span><span>Eine Insel kann im Nebel liegen: klar ist ruhiger, durch den Nebel geht es auch. Ein Hai springt einmal nah vorbei – erschrecken ja, verlieren nein. Schätze landen im Netz und öffnen sich am Schluss direkt.</span></div>
+          <div><span class="num">3</span><span>Im Nebel tippst du dich weiter, Inseln werden erst nah klar. Darin glänzt eine Truhe besonders schön – leer, nur glatte Worte. Und ein Wegweiser führt mit falscher KI-Übersetzung kurz auf eine falsche Insel. Nichts geht verloren; Schätze landen im Netz und öffnen sich am Schluss direkt.</span></div>
         </div>
         <button class="big-btn" id="playBtn">Springen</button>
       </div>
@@ -368,7 +374,7 @@
       var $ = function (id) { return document.getElementById(id); };
       var canvas = $("game"), ctx = canvas.getContext("2d");
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var TOTAL = 18;                 // so viele Landungen hat die Strecke
+      var TOTAL = 22;                 // so viele Landungen hat die Strecke
       var TOTAL_TREASURES = 8;        // so viele echte Schaetze liegen unterwegs
 
       /* ---------- Maße ---------- */
@@ -399,6 +405,7 @@
       var islands = [], current = null, next = null, nextChoices = [];
       var plan = [], generatedSteps = 0, lastStepX = 0, lastYFrac = 0.64;
       var missedItems = [], zoneIdx = 0;
+      var fogAmount = 0, langPhase = 0, fakeFound = false, wrongIsland = null;
       var startle = null, startleStep = 10, startleDone = false;
       var camX = 0, time = 0, lastTs = 0;
       var hop = null, endAnim = null, staggerT = 0, hopMissedName = null;
@@ -411,10 +418,10 @@
       var hopModes = [];
       function buildModes() {
         var bag = [], i;
-        for (i = 0; i < 7; i++) bag.push("hop");
-        for (i = 0; i < 3; i++) bag.push("swim");
-        for (i = 0; i < 3; i++) bag.push("wave");
-        for (i = 0; i < 3; i++) bag.push("current");
+        for (i = 0; i < 8; i++) bag.push("hop");
+        for (i = 0; i < 4; i++) bag.push("swim");
+        for (i = 0; i < 4; i++) bag.push("wave");
+        for (i = 0; i < 4; i++) bag.push("current");
         for (var tries = 0; tries < 60; tries++) {
           bag = shuffled(bag);
           var ok = true;
@@ -435,6 +442,16 @@
         return clamp(dist / 540, 0.48, 0.78);
       }
       function nextHint() {
+        if (langPhase === 1) return "Ein Wegweiser: \u201ePORT \u2192\u201c. Tippe: KI um Hilfe fragen.";
+        if (langPhase === 2) return "Die KI sagt: \u201ePort heißt Tür.\u201c Tippe: Ihr folgen.";
+        if (langPhase === 3) return "Falsche Insel. Tippe: Zurück auf den Weg.";
+        if (nextChoices.length === 1 && nextChoices[0].fogLandscape &&
+            !(current && current.fogLandscape)) {
+          return "Vor dir liegt Nebel. Tippe dich hindurch – du kommst immer weiter.";
+        }
+        if (current && current.fogLandscape && nextChoices.length === 1) {
+          return "Im Nebel: Tippe dich weiter. Nah wird die nächste Insel klarer.";
+        }
         if (nextChoices.length > 1) {
           return "Abzweig: Tippe auf eine der beiden Inseln. Die andere bleibt zurück.";
         }
@@ -468,6 +485,7 @@
         { label: "Eine Brise kommt auf",  dark: 0.07, rain: 0, wind: 1,    cloud: 0.55, sun: 0.72, warm: 0 },
         { label: "Leichter Regen",        dark: 0.26, rain: 1, wind: 0.45, cloud: 1,    sun: 0.2,  warm: 0 },
         { label: "Es klart wieder auf",   dark: 0.03, rain: 0, wind: 0.3,  cloud: 0.4,  sun: 0.95, warm: 0.25 },
+        { label: "Nebellandschaft",       dark: 0.2,  rain: 0, wind: 0.08, cloud: 1,    sun: 0.22, warm: 0 },
         { label: "Goldenes Abendlicht",   dark: 0.06, rain: 0, wind: 0.2,  cloud: 0.32, sun: 1,    warm: 1 }
       ];
       var weatherIdx = 0;
@@ -479,7 +497,8 @@
         { name: "Offenes Meer", until: 8, weather: 1, tint: "20,80,110", tintA: 0.12 },
         { name: "Felsen im Wasser", until: 12, weather: 1, tint: "90,100,104", tintA: 0.14 },
         { name: "Leichter Regen", until: 15, weather: 2, tint: "40,60,74", tintA: 0.16 },
-        { name: "Goldenes Abendlicht", until: 18, weather: 4, tint: "240,178,92", tintA: 0.10 }
+        { name: "Nebellandschaft", until: 19, weather: 4, tint: "196,212,214", tintA: 0.12 },
+        { name: "Goldenes Abendlicht", until: 22, weather: 5, tint: "240,178,92", tintA: 0.10 }
       ];
       function zoneForStep(step) {
         for (var i = 0; i < ZONES.length; i++) {
@@ -607,7 +626,7 @@
           benefit: t.who + " – ein Thema auf der Ideenlandkarte." };
       }
       /* ---------- Streckenplan ----------
-         18 Landungen, 8 echte Schätze. An vier Abzweigen liegen zwei
+         22 Landungen, 8 echte Schätze. An vier Abzweigen liegen zwei
          Inseln nebeneinander: Zweimal trägt jede Seite einen Schatz,
          einmal liegt der Schatz im Nebel und die klare Seite gibt
          Punkte, einmal steht ein Schatz gegen einen ruhigen Weg mit
@@ -626,8 +645,12 @@
             }
           }
         });
-        function single(treasure) {
-          return { branch: false, slots: [{ treasure: treasure || null, fog: false, bonus: 0 }] };
+        function single(treasure, opts) {
+          opts = opts || {};
+          return { branch: false, slots: [{
+            treasure: treasure || null, fog: !!opts.fog,
+            fogLandscape: !!opts.fogLandscape, fake: !!opts.fake, bonus: 0
+          }] };
         }
         function both(a, b) {
           var slots = [
@@ -656,7 +679,14 @@
           else if (step === 4) plan.push(both(tr[1], tr[2]));
           else if (step === 8) plan.push(fogVsClear(tr[3]));
           else if (step === 12) plan.push(both(tr[4], tr[5]));
-          else if (step === 16) plan.push(treasureVsCalm(tr[6]));
+          // Nebellandschaft: vier Landungen im Nebel, darin die
+          // glaenzende, leere KI-Slop-Truhe. Sie zaehlt nicht als
+          // Schatz und kostet nichts – der Weg geht immer weiter.
+          else if (step === 16) plan.push(single(null, { fogLandscape: true }));
+          else if (step === 17) plan.push(single(null, { fogLandscape: true, fake: true }));
+          else if (step === 18) plan.push(single(null, { fogLandscape: true }));
+          else if (step === 19) plan.push(single(null, { fogLandscape: true }));
+          else if (step === 20) plan.push(treasureVsCalm(tr[6]));
           else if (step === TOTAL) plan.push(single(tr[7]));
           else plan.push(single(null));
         }
@@ -701,6 +731,10 @@
         var topic;
         if (isStart) {
           topic = { name: "Meer der Ideen", kind: null, treasure: null, benefit: "" };
+        } else if (slot && slot.fake) {
+          topic = { name: "Eine glänzende Insel", kind: "Leer",
+            treasure: "Leer – nur glatte Worte",
+            benefit: "Eine Truhe glänzt besonders schön im Nebel." };
         } else if (slot && slot.treasure) {
           topic = { name: slot.treasure.island, kind: slot.treasure.kind,
             treasure: slot.treasure.treasure, benefit: slot.treasure.benefit };
@@ -720,9 +754,16 @@
           swayAmp: isStart ? 0 : (reduced ? 4 : rand(7, 15)),
           driftSpeed: rand(1.1, 1.6),
           treasureItem: slot && slot.treasure ? slot.treasure : null,
+          fake: !!(slot && slot.fake), fakeOpened: false,
+          fakeItem: slot && slot.fake ? {
+            name: "KI-Slop – leere Truhe", kind: "Leer", fake: true, href: null,
+            treasure: "Leer – nur glatte Worte. Nebel – hier ist nichts echt."
+          } : null,
+          fogLandscape: !!(slot && slot.fogLandscape),
+          signpost: step === 6, isWrong: false,
           bonus: slot && slot.bonus ? slot.bonus : 0,
           bonusLabel: slot && slot.bonusLabel ? slot.bonusLabel : null,
-          fog: !!(slot && slot.fog),
+          fog: !!(slot && (slot.fog || slot.fogLandscape)),
           fogPhase: rand(0, Math.PI * 2),
           seed: Math.random() * 1000,
           shape: makeShape(zone),
@@ -779,6 +820,7 @@
         islands = [];
         generatedSteps = 0; lastStepX = 0; lastYFrac = 0.64;
         missedItems = []; zoneIdx = 0;
+        fogAmount = 0; langPhase = 0; fakeFound = false; wrongIsland = null;
         startle = null; startleDone = false;
         startleStep = 9 + Math.floor(Math.random() * 4); // bei den Felsen
         buildModes();
@@ -863,6 +905,12 @@
         wave: function () { tone(262, 0.7, "sine", 0.16, 0, 523); noiseBurst(0.5, 0.04, 600); },
         current: function () { noiseBurst(0.8, 0.06, 500); tone(392, 0.6, "sine", 0.12, 0, 587); },
         net: function () { tone(523, 0.28, "sine", 0.16, 0, 392); noiseBurst(0.16, 0.035, 900); },
+        ask: function () { tone(660, 0.22, "sine", 0.16, 0, 880); tone(880, 0.3, "sine", 0.12, 0.16, 660); },
+        empty: function () {
+          tone(1046, 0.3, "sine", 0.18, 0, 784);
+          tone(587, 0.55, "sine", 0.16, 0.24, 392);
+          noiseBurst(0.7, 0.035, 420);
+        },
         shark: function () { noiseBurst(1.1, 0.035, 380); },
         startle: function () {
           noiseBurst(0.5, 0.16, 900);
@@ -916,17 +964,18 @@
         setHint(nextHint());
         state = "playing";
       }
-      function startHop(target) {
+      function startHop(target, opts) {
+        opts = opts || {};
         if (state !== "playing" || staggerT > 0) return;
         if (!target) {
           if (nextChoices.length !== 1) return; // Abzweig: erst waehlen
           target = nextChoices[0];
         }
-        if (nextChoices.indexOf(target) < 0) return;
+        if (!opts.detour && nextChoices.indexOf(target) < 0) return;
         // Die andere Insel am Abzweig bleibt zurueck – offen, nicht
         // als Strafe: Ihr Schatz wartet auf der Ideenlandkarte.
         var missedName = null;
-        nextChoices.forEach(function (other) {
+        if (!opts.detour) nextChoices.forEach(function (other) {
           if (other === target) return;
           other.missed = true;
           if (other.treasureItem) {
@@ -939,9 +988,9 @@
         var to = islandPos(target);
         var ax = from.x, ay = from.y - current.r * 0.3;
         var dist = Math.hypot(to.x - ax, to.y - target.r * 0.3 - ay);
-        var mode = modeForNext();
+        var mode = opts.detour ? "hop" : modeForNext();
         hop = {
-          t: 0, dur: hopDuration(dist, mode), mode: mode,
+          t: 0, dur: hopDuration(dist, mode), mode: mode, detour: opts.detour || null,
           ax: ax, ay: ay,
           height: 74 + dist * 0.24,
           target: target, rippleT: 0, sprayT: 0,
@@ -953,7 +1002,7 @@
         spawnRipple(ax, from.y + 6, 1);
         // Der eine Erschreckensmoment: Ein Hai springt ganz nah
         // vorbei. Er kostet nichts und haelt nichts auf.
-        if (!startleDone && target.step === startleStep) {
+        if (!opts.detour && !startleDone && target.step === startleStep) {
           startleDone = true;
           startle = {
             t: -0.32, dur: 0.95, reacted: false,
@@ -978,6 +1027,42 @@
           snd.hop();
         }
       }
+      /* Wegweiser-Moment: Schild in einer anderen Sprache, KI um
+         Hilfe fragen, falsche Uebersetzung, kurz auf der falschen
+         Insel landen, zurueckfinden. Kein Verlust, kein Neustart. */
+      function handleTap() {
+        if (state !== "playing" || staggerT > 0) return;
+        if (langPhase === 1) {
+          langPhase = 2;
+          snd.ask();
+          setHint(nextHint());
+          return;
+        }
+        if (langPhase === 2) {
+          if (!wrongIsland) {
+            wrongIsland = makeIsland(current.x + 128,
+              clamp(current.yFrac - 0.3, 0.34, 0.46), null, 6);
+            wrongIsland.topic = { name: "Falsche Insel", kind: null,
+              treasure: null, benefit: "" };
+            wrongIsland.step = 6.5;
+            wrongIsland.r = 54;
+            wrongIsland.signpost = false;
+            wrongIsland.isWrong = true;
+            wrongIsland.treasureItem = null;
+            wrongIsland.bonus = 0;
+            wrongIsland.fog = false;
+            wrongIsland.fogLandscape = false;
+            islands.push(wrongIsland);
+          }
+          startHop(wrongIsland, { detour: "wrong" });
+          return;
+        }
+        if (langPhase === 3) {
+          startHop(nextChoices[0], { detour: "return" });
+          return;
+        }
+        startHop();
+      }
       function spawnCompanionFish() {
         fishes.push({
           x: barb.x + rand(10, 60), y: barb.y + rand(26, 44),
@@ -991,6 +1076,7 @@
         // folgt ihr. Niemand landet ungewollt im Wasser.
         var isl = hop.target;
         hopMissedName = hop.missedName;
+        var detour = hop.detour;
         hop = null;
         barb.swimming = false;
         current = isl;
@@ -1002,7 +1088,24 @@
         spawnRipple(p.x, p.y + 8, 1.4);
         snd.land();
 
-        var fogHit = !!isl.fog;
+        if (detour === "wrong") {
+          // Falsche Insel: nichts verloren, keine Landung gezaehlt.
+          islandsReached--;
+          langPhase = 3;
+          showBenefit("Falsche Insel",
+            "Hier ist keine Tür, nur ein Stein. Port heißt Hafen – die KI hat sich vertan. Nichts verloren.",
+            "0 Punkte");
+          generateAhead();
+          state = "playing";
+          setHint(nextHint());
+          updateHud();
+          return;
+        }
+        if (detour === "return") langPhase = 4;
+
+        // In der Nebellandschaft kostet der Nebel nichts; nur die
+        // einzelne Nebelinsel am Abzweig laesst kurz taumeln.
+        var fogHit = !!isl.fog && !isl.fogLandscape;
 
         var before = score;
         score += 1;
@@ -1021,6 +1124,24 @@
           sparkle(p.x + isl.r * 0.42, p.y - isl.r * 0.45);
           snd.treasure();
         }
+        var foundFake = false;
+        if (isl.fake && isl.fakeItem) {
+          // KI-Slop: Die Truhe glaenzt, ist aber leer. Der leere
+          // Fund landet sichtbar im Netz, zaehlt aber nicht als
+          // Schatz und kostet nichts.
+          foundFake = true;
+          fakeFound = true;
+          flyItems.push({
+            t: 0, dur: 0.78,
+            x: p.x + isl.r * 0.44, y: p.y - isl.r * 0.42,
+            item: isl.fakeItem
+          });
+          isl.fakeItem = null;
+          isl.fakeOpened = true;
+          floats.push({ x: p.x + isl.r * 0.42, y: p.y - isl.r * 0.72, t: 0, text: "leer" });
+          fogPuff(p.x + isl.r * 0.42, p.y - isl.r * 0.4);
+          snd.empty();
+        }
         if (fogHit) {
           // Nebel: kurz taumeln, zwei Punkte weniger – weiter geht es.
           score = Math.max(0, score - 2);
@@ -1032,7 +1153,9 @@
         if (isl.bonus) score += isl.bonus;
         var delta = score - before;
         var line;
-        if (foundTreasure && fogHit) {
+        if (foundFake) {
+          line = "Nebel – hier ist nichts echt. Die Truhe ist leer, nur glatte Worte: \u201eAlles wird wunderbar und ganz leicht.\u201c Nichts verloren – weiter geht es.";
+        } else if (foundTreasure && fogHit) {
           line = "Durch den Nebel geschafft: " + isl.topic.treasure + " – der Schatz landet in deinem Netz, du hast nur kurz getaumelt.";
         } else if (foundTreasure) {
           line = "Schatz gefunden: " + isl.topic.treasure + " – er landet in deinem Netz.";
@@ -1041,8 +1164,18 @@
             " Punkte. " + isl.topic.benefit;
         } else if (fogHit) {
           line = "Im Nebel gelandet – kurz getaumelt, aber du bist da.";
+        } else if (isl.fogLandscape) {
+          line = isl.topic.benefit + " Im Nebel war die Insel erst nah zu sehen.";
         } else {
           line = isl.topic.benefit;
+        }
+        if (detour === "return") line = "Wieder auf dem Weg. " + line;
+        if (islandsReached === 6) {
+          langPhase = 1;
+          line += " Am Rand steht ein Wegweiser: \u201ePORT \u2192\u201c.";
+        }
+        if (islandsReached === 15) {
+          line += " Vor dir liegt eine Nebellandschaft.";
         }
         var missedName = hopMissedName;
         hopMissedName = null;
@@ -1050,7 +1183,7 @@
           line += " Zurückgeblieben ist: " + missedName + ".";
         }
         showBenefit(
-          isl.topic.name,
+          foundFake ? "KI-Slop" : isl.topic.name,
           line,
           (delta >= 0 ? "+" : "−") + Math.abs(delta) +
             (Math.abs(delta) === 1 ? " Punkt" : " Punkte") +
@@ -1067,9 +1200,9 @@
           sparkle(p.x, p.y - isl.r * 0.6);
           return;
         }
-        if (islandsReached === 6) { showMilestone("Ein Drittel", "geschafft"); snd.milestone(); }
-        if (islandsReached === 9) { showMilestone("Halbzeit", "9 von 18 Landungen"); snd.milestone(); }
-        if (islandsReached === 12) { showMilestone("Zwei Drittel", "geschafft"); snd.milestone(); }
+        if (islandsReached === 7) { showMilestone("Ein Drittel", "geschafft"); snd.milestone(); }
+        if (islandsReached === 11) { showMilestone("Halbzeit", "11 von 22 Landungen"); snd.milestone(); }
+        if (islandsReached === 15) { showMilestone("Zwei Drittel", "geschafft"); snd.milestone(); }
         // Neue Umgebung voraus: Wetter und Licht wechseln mit.
         var upcomingZone = zoneForStep(islandsReached + 1);
         if (upcomingZone !== zoneIdx) {
@@ -1094,7 +1227,10 @@
           TOTAL_TREASURES + " Schätzen</strong> gefunden." +
           (missedItems.length
             ? " Die anderen warten auf der Karte."
-            : " Alle Schätze sind im Netz.");
+            : " Alle Schätze sind im Netz.") +
+          (fakeFound
+            ? " Die leere KI-Slop-Truhe zählt nicht als Schatz."
+            : "");
         var missedList = $("missedList");
         missedList.innerHTML = "";
         missedItems.forEach(function (item) {
@@ -1293,6 +1429,12 @@
       function update(dt) {
         time += dt;
         updateWeather(dt);
+        var fogTarget = 0;
+        if (islandsReached === 15) fogTarget = 0.55;
+        else if (islandsReached >= 16 && islandsReached <= 19) fogTarget = 1;
+        else if (islandsReached === 20) fogTarget = 0.25;
+        if (state === "hopping" && hop && hop.target.fogLandscape) fogTarget = 1;
+        fogAmount = lerp(fogAmount, fogTarget, 1 - Math.pow(0.25, dt));
         updateNet(dt);
         updateFishes(dt);
         updateBirds(dt);
@@ -1631,12 +1773,14 @@
           }
         });
       }
-      function drawChest(x, y, s) {
-        var glow = ctx.createRadialGradient(x, y - 10 * s, 0, x, y - 10 * s, 42 * s);
-        glow.addColorStop(0, "rgba(201,164,92,0.4)");
+      function drawChest(x, y, s, opts) {
+        opts = opts || {};
+        var glowR = opts.glitter ? 62 : 42;
+        var glow = ctx.createRadialGradient(x, y - 10 * s, 0, x, y - 10 * s, glowR * s);
+        glow.addColorStop(0, opts.glitter ? "rgba(233,201,121,0.65)" : "rgba(201,164,92,0.4)");
         glow.addColorStop(1, "rgba(201,164,92,0)");
         ctx.fillStyle = glow;
-        ctx.fillRect(x - 44 * s, y - 54 * s, 88 * s, 88 * s);
+        ctx.fillRect(x - glowR * s, y - (glowR + 12) * s, glowR * 2 * s, glowR * 2 * s);
         ctx.fillStyle = "#a97f3d";
         ctx.beginPath();
         ctx.roundRect(x - 17 * s, y - 15 * s, 34 * s, 15 * s, 3 * s);
@@ -1653,6 +1797,85 @@
         ctx.fill();
         ctx.fillStyle = "#7d5c28";
         ctx.beginPath(); ctx.arc(x, y - 14.5 * s, 1.9 * s, 0, Math.PI * 2); ctx.fill();
+        if (opts.open) {
+          // Geoeffnet und leer: dunkles Inneres, Deckel zur Seite.
+          ctx.fillStyle = "#4a4238";
+          ctx.beginPath();
+          ctx.roundRect(x - 15 * s, y - 17 * s, 30 * s, 6 * s, 3 * s);
+          ctx.fill();
+          ctx.save();
+          ctx.translate(x - 16 * s, y - 15 * s);
+          ctx.rotate(-0.95);
+          ctx.fillStyle = "#b3924f";
+          ctx.beginPath();
+          ctx.arc(16 * s, 0, 17 * s, Math.PI, 0);
+          ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        if (opts.glitter) {
+          // Sie glaenzt besonders schoen – das ist die Falle.
+          ctx.save();
+          ctx.fillStyle = "rgba(255,236,170,0.95)";
+          for (var gi = 0; gi < 8; gi++) {
+            var ga = gi / 8 * Math.PI * 2 + time * 0.7;
+            var gd = (30 + (gi % 3) * 9) * s;
+            var gx = x + Math.cos(ga) * gd;
+            var gy = y - 16 * s + Math.sin(ga) * gd * 0.62;
+            var gs = (3.4 + Math.sin(time * 4 + gi * 1.7) * 1.5) * s;
+            ctx.beginPath();
+            ctx.moveTo(gx, gy - gs * 2.1);
+            ctx.quadraticCurveTo(gx, gy, gx + gs * 2.1, gy);
+            ctx.quadraticCurveTo(gx, gy, gx, gy + gs * 2.1);
+            ctx.quadraticCurveTo(gx, gy, gx - gs * 2.1, gy);
+            ctx.quadraticCurveTo(gx, gy, gx, gy - gs * 2.1);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      function drawSignpost(x, y, r) {
+        // Wegweiser mit fremdem Wort: PORT
+        var bx = clamp(x + r * 0.88, 52, W - 52);
+        var baseY = y - r * 0.02;
+        ctx.save();
+        ctx.fillStyle = "rgba(5,28,34,0.3)";
+        ellipse(bx, baseY + 4, 20, 5); ctx.fill();
+        ctx.fillStyle = "#6f5636";
+        ctx.fillRect(bx - 3, baseY - 56, 6, 56);
+        ctx.fillStyle = "#8a6b42";
+        ctx.strokeStyle = "#5f4830"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(bx - 40, baseY - 84, 80, 30, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#f6f1e4";
+        ctx.font = "700 16px 'Source Sans 3', sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("PORT \u2192", bx, baseY - 68);
+        ctx.restore();
+      }
+      function drawDoorStone(x, y, r) {
+        // Nur ein Stein, der von weitem wie eine Tuer aussieht.
+        var dx = x + r * 0.34, baseY = y + r * 0.08;
+        ctx.save();
+        ctx.fillStyle = "rgba(5,28,34,0.3)";
+        ellipse(dx, baseY + 4, 24, 6); ctx.fill();
+        var g = ctx.createLinearGradient(0, baseY - 52, 0, baseY);
+        g.addColorStop(0, "#9a9182"); g.addColorStop(1, "#6f6a5e");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(dx - 17, baseY);
+        ctx.lineTo(dx - 17, baseY - 34);
+        ctx.quadraticCurveTo(dx - 17, baseY - 52, dx, baseY - 52);
+        ctx.quadraticCurveTo(dx + 17, baseY - 52, dx + 17, baseY - 34);
+        ctx.lineTo(dx + 17, baseY);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(23,58,62,0.45)"; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(dx - 10, baseY);
+        ctx.lineTo(dx - 10, baseY - 32);
+        ctx.quadraticCurveTo(dx - 10, baseY - 44, dx, baseY - 44);
+        ctx.quadraticCurveTo(dx + 10, baseY - 44, dx + 10, baseY - 32);
+        ctx.lineTo(dx + 10, baseY);
+        ctx.stroke();
+        ctx.restore();
       }
       // Unregelmäßige Inselform als weiche Kurve durch die Randpunkte
       function blobPath(x, y, r, pts, scale, yOff) {
@@ -1680,7 +1903,13 @@
         var x = p.x - camX, y = p.y, r = isl.r;
         if (x < -r - 140 || x > W + r + 140) return;
         var shape = isl.shape;
-        if (isl.missed) ctx.globalAlpha = 0.5;
+        var islAlpha = 1;
+        if (isl.fogLandscape && isl !== current && !isl.landed) {
+          var distBarb = Math.hypot(p.x - barb.x, p.y - barb.y);
+          islAlpha = clamp(1.15 - distBarb / 340, 0.32, 1);
+        }
+        if (isl.missed) islAlpha *= 0.5;
+        ctx.globalAlpha = islAlpha;
 
         // weicher Schatten im Wasser
         ctx.save();
@@ -1793,11 +2022,18 @@
           ctx.restore();
         });
 
+        if (isl.signpost && langPhase < 3) drawSignpost(x, y, r);
+        if (isl.isWrong) drawDoorStone(x, y, r);
         if (isl.treasureItem) {
           drawChest(x + r * 0.44, y - r * 0.1, clamp(r / 74, 0.72, 1.05));
+        } else if (isl.fakeItem) {
+          drawChest(x + r * 0.44, y - r * 0.1, clamp(r / 68, 0.8, 1.15), { glitter: true });
+        } else if (isl.fakeOpened) {
+          drawChest(x + r * 0.44, y - r * 0.1, clamp(r / 74, 0.72, 1.05), { open: true });
         }
         if (isl.fog && !isl.landed) drawFog(isl);
         var isChoice = nextChoices.indexOf(isl) >= 0;
+        ctx.globalAlpha = Math.max(islAlpha, isChoice ? 0.88 : islAlpha);
         var nameY = isChoice && isl.yFrac > 0.6
           ? y - r * 0.48 - 62
           : y + r * 0.42 + 22;
@@ -1864,11 +2100,61 @@
           ctx.fillStyle = g;
           ctx.beginPath(); ctx.arc(x + ox, y + oy, rr, 0, Math.PI * 2); ctx.fill();
         }
-        if (isl.treasureItem) {
+        if (isl.treasureItem || isl.fakeItem) {
           var p = islandPos(isl);
           drawChest(p.x - camX + isl.r * 0.44, p.y - isl.r * 0.1,
-            clamp(isl.r / 74, 0.72, 1.05));
+            clamp(isl.r / 74, 0.72, 1.05),
+            isl.fakeItem ? { glitter: true } : null);
         }
+      }
+      function drawFogBanks() {
+        if (fogAmount < 0.02) return;
+        ctx.save();
+        ctx.fillStyle = "rgba(220,230,228," + (0.13 * fogAmount) + ")";
+        ctx.fillRect(0, 0, W, H);
+        for (var i = 0; i < 15; i++) {
+          var drift = reduced ? 0 : time * (6 + (i % 3) * 4);
+          var bx = ((i * 197 + drift) % (W + 420)) - 210;
+          var by = H * (0.26 + ((i * 29) % 62) / 100);
+          var br = 110 + (i % 4) * 48;
+          var alpha = (0.13 + (i % 3) * 0.05) * fogAmount;
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.scale(1, 0.42);
+          var g = ctx.createRadialGradient(0, 0, 0, 0, 0, br);
+          g.addColorStop(0, "rgba(232,238,236," + alpha + ")");
+          g.addColorStop(1, "rgba(232,238,236,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      function drawKiBubble() {
+        if (langPhase !== 2 || state !== "playing") return;
+        var bx = clamp(barb.x - camX, 124, W - 124);
+        var by = Math.max(104, barb.y - 168);
+        var bw = 232, bh = 78;
+        ctx.save();
+        ctx.shadowColor = "rgba(5,28,34,0.4)"; ctx.shadowBlur = 12;
+        ctx.fillStyle = "#f6f1e4";
+        ctx.strokeStyle = "#c9a45c"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(bx - bw / 2, by, bw, bh, 16); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.moveTo(bx - 10, by + bh - 2);
+        ctx.lineTo(barb.x - camX, Math.min(barb.y - 44, by + bh + 26));
+        ctx.lineTo(bx + 14, by + bh - 2);
+        ctx.closePath(); ctx.fill();
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillStyle = "#9a7a3c";
+        ctx.font = "700 12px 'Source Sans 3', sans-serif";
+        ctx.fillText("KI SAGT", bx, by + 10);
+        ctx.fillStyle = "#173a3e";
+        ctx.font = "600 16.5px 'Source Sans 3', sans-serif";
+        ctx.fillText("\u201ePort heißt Tür.", bx, by + 28);
+        ctx.fillText("Nimm die Insel oben.\u201c", bx, by + 50);
+        ctx.restore();
       }
       function drawFish(f) {
         var pos = fishPos(f);
@@ -2093,6 +2379,16 @@
           ctx.beginPath();
           ctx.moveTo(-3, -4.6); ctx.lineTo(5, 0); ctx.lineTo(-3, 4.6);
           ctx.closePath(); ctx.fill();
+        } else if (kind === "Leer") {
+          ctx.fillStyle = "#a39a88";
+          ctx.strokeStyle = "#6f6a5e"; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.roundRect(-9, -3, 18, 10, 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -3, 9, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = "#b06a5a"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-7, -10); ctx.lineTo(7, 6);
+          ctx.moveTo(7, -10); ctx.lineTo(-7, 6);
+          ctx.stroke();
         } else if (kind === "Handreichung") {
           ctx.fillStyle = "#1d6572";
           ctx.strokeStyle = "#c9a45c"; ctx.lineWidth = 1.3;
@@ -2368,12 +2664,14 @@
         drawRipples();
         drawShark();
         islands.forEach(drawIsland);
+        drawFogBanks();
         drawRoute();
         fishes.forEach(drawFish);
         drawStartleShark();
         drawNet();
         drawMovementFx();
         drawBarb();
+        drawKiBubble();
         birds.forEach(drawBird);
         drawRain();
         drawParticles();
@@ -2413,6 +2711,12 @@
             '<circle cx="18" cy="10.5" r="1.4" fill="#c9a45c"/><circle cx="18" cy="25.5" r="1.4" fill="#c9a45c"/>' +
             '<circle cx="12.5" cy="18" r="1.4" fill="#c9a45c"/><circle cx="23.5" cy="18" r="1.4" fill="#c9a45c"/></svg>';
         }
+        if (kind === "Leer") {
+          return '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+            '<path d="M9 19 a9 9 0 0 1 18 0 Z" fill="#a39a88" stroke="#6f6a5e"/>' +
+            '<rect x="9" y="19" width="18" height="9" rx="2" fill="#a39a88" stroke="#6f6a5e"/>' +
+            '<path d="M11 9 L25 29 M25 9 L11 29" stroke="#b06a5a" stroke-width="2.6" stroke-linecap="round"/></svg>';
+        }
         if (kind === "Gesprochener Happen") {
           return '<svg viewBox="0 0 36 36" aria-hidden="true">' +
             '<circle cx="18" cy="18" r="11" fill="none" stroke="#c9a45c" stroke-width="2"/>' +
@@ -2432,15 +2736,18 @@
       function buildNetContents() {
         var list = $("netList");
         list.innerHTML = "";
-        $("netCount").textContent = netItems.length +
-          (netItems.length === 1 ? " Schatz" : " Schätze") + " im Netz";
+        var realCount = netItems.filter(function (i) { return !i.fake; }).length;
+        var fakeCount = netItems.length - realCount;
+        $("netCount").textContent = realCount +
+          (realCount === 1 ? " Schatz" : " Schätze") + " im Netz" +
+          (fakeCount ? " · " + fakeCount + " leerer Fund" : "");
         $("netEmpty").hidden = netItems.length > 0;
         netItems.forEach(function (item) {
           var li = document.createElement("li");
           // Der ganze Eintrag ist ein echter Link mit grosser
           // Trefferflaeche – antippen oeffnet den Schatz.
           var row = document.createElement(item.href ? "a" : "div");
-          row.className = "net-link";
+          row.className = "net-link" + (item.fake ? " fake" : "");
           if (item.href) {
             row.href = item.href;
             row.target = "_blank";
@@ -2466,6 +2773,11 @@
             open.className = "net-open";
             open.textContent = (item.linkLabel || "Öffnen") + "\u00a0→";
             body.appendChild(open);
+          } else if (item.fake) {
+            var note = document.createElement("span");
+            note.className = "net-open";
+            note.textContent = "Leer – zählt nicht als Schatz";
+            body.appendChild(note);
           }
           row.appendChild(icon);
           row.appendChild(body);
@@ -2546,7 +2858,7 @@
           }
           return;
         }
-        startHop();
+        handleTap();
       });
       document.addEventListener("keydown", function (e) {
         if (state === "playing" && nextChoices.length > 1 &&
@@ -2565,7 +2877,7 @@
               var clear = nextChoices.filter(function (i) { return !i.fog; })[0];
               startHop(clear || nextChoices[0]);
             } else {
-              startHop();
+              handleTap();
             }
           }
         }
