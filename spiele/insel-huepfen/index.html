@@ -209,6 +209,22 @@
       .net-item-name { display: block; font-size: 20px; font-weight: 600; line-height: 1.15; color: var(--ink); }
       .net-item-kind { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.4; color: #5d6d63; }
       .net-empty { font-size: 15.5px; line-height: 1.5; color: #6d5c39; padding: 10px 2px 2px; }
+      .found-line { margin-top: 14px; font-size: 17.5px; line-height: 1.5; color: #33565b; }
+      .found-line strong { color: var(--ink); }
+      .missed { margin-top: 18px; text-align: left; border-top: 1px solid rgba(201,164,92,.6); padding-top: 14px; }
+      .missed[hidden] { display: none; }
+      .missed h3 { margin: 0 0 6px; font-size: 21px; font-weight: 600; color: var(--ink); }
+      .missed p { font-size: 15px; }
+      .missed ul { margin: 8px 0 0; padding: 0; list-style: none; }
+      .missed li { padding: 7px 2px; border-bottom: 1px solid rgba(201,164,92,.35); font-size: 15.5px; color: #5d6d63; }
+      .missed li:last-child { border-bottom: 0; }
+      .missed li strong { color: var(--ink); font-weight: 600; }
+      .map-link {
+        display: block; margin-top: 14px; padding: 14px 18px; border-radius: 999px;
+        border: 1px solid rgba(20,80,90,.45); color: var(--teal-2);
+        font-size: 16px; font-weight: 700; text-decoration: none; text-align: center;
+      }
+      .map-link:active { background: #efe4c8; }
       .net-empty[hidden] { display: none; }
 
       @media (max-width: 520px) {
@@ -241,7 +257,7 @@
         <div class="hud">
           <div class="stat"><span class="lab">Punkte</span><span class="val serif" id="scoreVal">0</span></div>
           <div class="stat"><span class="lab">Schätze</span><span class="val serif gold" id="treasureVal">0</span></div>
-          <div class="stat"><span class="lab">Insel</span><span class="val serif small" id="islandVal">0/30</span></div>
+          <div class="stat"><span class="lab">Insel</span><span class="val serif small" id="islandVal">0/18</span></div>
           <div class="hbtns">
             <button class="round-btn" id="muteBtn" aria-label="Ton aus"></button>
             <button class="round-btn" id="pauseBtn" aria-label="Pause" hidden>
@@ -267,11 +283,11 @@
         <img class="face" src="data:image/jpeg;base64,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" alt="Barb" />
         <h1 class="serif">Insel-Hüpfen</h1>
         <div class="rule"></div>
-        <p>30 Themeninseln weit über das Meer der Ideen – springend, schwimmend, von Wellen und Strömung getragen. Du kommst immer an.</p>
+        <p>18 Landungen über das Meer der Ideen: ruhige Bucht, offenes Meer, Felsen, Regen, goldenes Abendlicht. Du kommst immer an.</p>
         <div class="howto">
-          <div><span class="num">1</span><span>Tippe, um weiterzukommen. Die goldene Linie zeigt, wie: springen, schwimmen, Welle oder Strömung.</span></div>
-          <div><span class="num">2</span><span>Nebel ist keine Hürde, du taumelst nur kurz. Schätze – Ausmalbilder, Gesprochene Happen, Handreichungen – landen im Fischernetz hinter dir. Am Schluss tippst du auf einen Schatz, dann öffnet er sich.</span></div>
-          <div><span class="num">3</span><span>Fische, Vögel, Wetterwechsel bis zum goldenen Abendlicht und manchmal ein Hai: alles nur zum Schauen.</span></div>
+          <div><span class="num">1</span><span>Tippe, um weiterzukommen: springen, schwimmen, Welle oder Strömung.</span></div>
+          <div><span class="num">2</span><span>An Abzweigen tippst du auf eine von zwei Inseln – die andere bleibt zurück. Alle 8 Schätze gehen in einem Lauf nicht.</span></div>
+          <div><span class="num">3</span><span>Eine Insel kann im Nebel liegen: klar ist ruhiger, durch den Nebel geht es auch. Ein Hai springt einmal nah vorbei – erschrecken ja, verlieren nein. Schätze landen im Netz und öffnen sich am Schluss direkt.</span></div>
         </div>
         <button class="big-btn" id="playBtn">Springen</button>
       </div>
@@ -298,6 +314,7 @@
         <div class="final-score serif" id="finalScore">0</div>
         <div class="final-lab">Punkte</div>
         <p class="best-line" id="endBest"></p>
+        <p class="found-line" id="foundLine"></p>
         <button class="net-btn" id="netBtn" aria-expanded="false" aria-controls="netContents">
           <svg viewBox="0 0 120 92" aria-hidden="true">
             <defs>
@@ -330,6 +347,12 @@
           <ul class="net-list" id="netList"></ul>
           <p class="net-empty" id="netEmpty" hidden>Das Netz ist leer geblieben. Beim nächsten Springen fängt es sich bestimmt.</p>
         </div>
+        <div class="missed" id="missedBox" hidden>
+          <h3 class="serif">Nicht mitgenommen</h3>
+          <p>Diese Schätze sind an den Abzweigen zurückgeblieben. Sie warten auf der Ideenlandkarte.</p>
+          <ul id="missedList"></ul>
+          <a class="map-link" href="https://barbara-magdalena-mayer.github.io/landkarte/" target="_blank" rel="noopener noreferrer">Zur Ideenlandkarte&nbsp;→</a>
+        </div>
         <div class="stats">
           <div class="cell"><span class="lab">Inseln</span><span class="val serif" id="statIslands">0</span></div>
           <div class="cell"><span class="lab">Schätze</span><span class="val serif" id="statTreasures">0</span></div>
@@ -345,7 +368,8 @@
       var $ = function (id) { return document.getElementById(id); };
       var canvas = $("game"), ctx = canvas.getContext("2d");
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var TOTAL = 30;                 // so viele Inseln hat die Strecke
+      var TOTAL = 18;                 // so viele Landungen hat die Strecke
+      var TOTAL_TREASURES = 8;        // so viele echte Schaetze liegen unterwegs
 
       /* ---------- Maße ---------- */
       var W = 0, H = 0, DPR = 1;
@@ -370,11 +394,14 @@
       var netItems = [];              // gesammelte Schätze im Netz
       var flyItems = [];              // Schätze auf dem Weg ins Netz
       var netOpen = false;
-      var topicDeck = [], topicPos = 0, islandsMade = 0, lastTopic = null;
+      var topicDeck = [], topicPos = 0;
       var benefitTimer = null, weatherTagTimer = null;
-      var islands = [], current = null, next = null, lastIslandFog = false;
+      var islands = [], current = null, next = null, nextChoices = [];
+      var plan = [], generatedSteps = 0, lastStepX = 0, lastYFrac = 0.64;
+      var missedItems = [], zoneIdx = 0;
+      var startle = null, startleStep = 10, startleDone = false;
       var camX = 0, time = 0, lastTs = 0;
-      var hop = null, endAnim = null, staggerT = 0;
+      var hop = null, endAnim = null, staggerT = 0, hopMissedName = null;
       var ripples = [], particles = [], floats = [];
       var rippleTimer = 0, muted = false;
       var barb = { x: 0, y: 0, squash: 0, tilt: 0, alpha: 1, swimming: false };
@@ -384,10 +411,10 @@
       var hopModes = [];
       function buildModes() {
         var bag = [], i;
-        for (i = 0; i < 13; i++) bag.push("hop");
-        for (i = 0; i < 6; i++) bag.push("swim");
-        for (i = 0; i < 5; i++) bag.push("wave");
-        for (i = 0; i < 4; i++) bag.push("current");
+        for (i = 0; i < 7; i++) bag.push("hop");
+        for (i = 0; i < 3; i++) bag.push("swim");
+        for (i = 0; i < 3; i++) bag.push("wave");
+        for (i = 0; i < 3; i++) bag.push("current");
         for (var tries = 0; tries < 60; tries++) {
           bag = shuffled(bag);
           var ok = true;
@@ -408,6 +435,9 @@
         return clamp(dist / 540, 0.48, 0.78);
       }
       function nextHint() {
+        if (nextChoices.length > 1) {
+          return "Abzweig: Tippe auf eine der beiden Inseln. Die andere bleibt zurück.";
+        }
         var mode = modeForNext();
         if (mode === "swim") return "Tippe: Diesmal schwimmst du ein Stück zur nächsten Insel.";
         if (mode === "wave") return "Tippe: Eine Welle hebt dich zur nächsten Insel.";
@@ -440,11 +470,25 @@
         { label: "Es klart wieder auf",   dark: 0.03, rain: 0, wind: 0.3,  cloud: 0.4,  sun: 0.95, warm: 0.25 },
         { label: "Goldenes Abendlicht",   dark: 0.06, rain: 0, wind: 0.2,  cloud: 0.32, sun: 1,    warm: 1 }
       ];
-      var weatherIdx = 0, weatherT = rand(18, 26);
+      var weatherIdx = 0;
       var weather = { dark: 0, rain: 0, wind: 0.15, cloud: 0.25, sun: 1, warm: 0 };
-      function advanceWeather(announce) {
-        weatherIdx = (weatherIdx + 1) % WEATHERS.length;
-        weatherT = rand(18, 28);
+      /* Umgebungen entlang der Strecke: ruhige Bucht, offenes Meer,
+         Felsen, Regen, Abendlicht. Das Wetter gehoert zur Umgebung. */
+      var ZONES = [
+        { name: "Ruhige Bucht", until: 4, weather: 0, tint: "64,138,120", tintA: 0.10 },
+        { name: "Offenes Meer", until: 8, weather: 1, tint: "20,80,110", tintA: 0.12 },
+        { name: "Felsen im Wasser", until: 12, weather: 1, tint: "90,100,104", tintA: 0.14 },
+        { name: "Leichter Regen", until: 15, weather: 2, tint: "40,60,74", tintA: 0.16 },
+        { name: "Goldenes Abendlicht", until: 18, weather: 4, tint: "240,178,92", tintA: 0.10 }
+      ];
+      function zoneForStep(step) {
+        for (var i = 0; i < ZONES.length; i++) {
+          if (step <= ZONES[i].until) return i;
+        }
+        return ZONES.length - 1;
+      }
+      function setWeather(idx, announce) {
+        weatherIdx = idx;
         if (announce && (state === "playing" || state === "hopping")) {
           showWeatherTag(WEATHERS[weatherIdx].label);
         }
@@ -457,8 +501,6 @@
         weatherTagTimer = setTimeout(function () { el.classList.remove("show"); }, 3600);
       }
       function updateWeather(dt) {
-        weatherT -= dt;
-        if (weatherT <= 0) advanceWeather(true);
         var target = WEATHERS[weatherIdx], k = 1 - Math.pow(0.55, dt);
         ["dark", "rain", "wind", "cloud", "sun", "warm"].forEach(function (key) {
           weather[key] = lerp(weather[key], target[key], k);
@@ -480,60 +522,71 @@
         });
       }
 
-      /* ---------- Themeninseln ----------
-         Namen und Schätze von der Ideenlandkarte: Ausmalbilder,
-         Gesprochene Happen zum Anhören, Handreichungen, Lernbeispiele. */
-      var TOPICS = [
-        { name: "Fürsorge-Kompass", kind: "Handreichung",
-          treasure: "Handreichung und Spiel",
-          benefit: "Hier gibt es eine Handreichung und ein Spiel.",
-          href: "https://barbara-magdalena-mayer.github.io/fuersorge-kompass.html",
-          linkLabel: "Spiel öffnen" },
-        { name: "Psychische Gesundheit", kind: "Handreichung",
-          treasure: "Handreichung",
-          benefit: "Hier gibt es eine kurze Einordnung und eine Handreichung.",
-          href: "https://barbara-magdalena-mayer.github.io/artikel/psychische-gesundheit-im-pflegeberuf/",
+      /* ---------- Schätze und Themeninseln ----------
+         Nur echte Schätze von der Ideenlandkarte, jeder mit direktem
+         Link auf den Schatz selbst: Happen direkt zur Audiodatei,
+         Ausmalbild direkt zum Bild, Handreichung direkt zur Seite.
+         Kein Link führt auf eine Übersicht. */
+      var SITE = "https://barbara-magdalena-mayer.github.io/";
+      var TREASURES = [
+        { name: "Mandala – Sechs Fragen nach einem Dienst", island: "Reflexionszyklus",
+          kind: "Ausmalbild", treasure: "Ausmalbild zum Ausmalen und Nachdenken",
+          benefit: "Hier gibt es ein Ausmalbild: sechs Fragen nach einem Dienst.",
+          href: SITE + "landkarte/mandala-sechs-fragen.jpg",
+          linkLabel: "Mandala ansehen" },
+        { name: "Mandala – Vierzehn Fragen an eine Person", island: "Grundbedürfnisse",
+          kind: "Ausmalbild", treasure: "Ausmalbild zum Ausmalen und Nachdenken",
+          benefit: "Hier gibt es ein Ausmalbild: vierzehn Fragen an eine Person.",
+          href: SITE + "landkarte/mandala-vierzehn-fragen.jpg",
+          linkLabel: "Mandala ansehen" },
+        { name: "Mandala – Was braucht diese Person?", island: "Person-zentrierte Pflege",
+          kind: "Ausmalbild", treasure: "Ausmalbild zum Ausmalen und Nachdenken",
+          benefit: "Hier gibt es ein Ausmalbild: Was braucht diese Person?",
+          href: SITE + "landkarte/mandala-was-braucht-diese-person.jpg",
+          linkLabel: "Mandala ansehen" },
+        { name: "Gesprochener Happen – Bindung und Sicherheit", island: "Bindung und Sicherheit",
+          kind: "Gesprochener Happen", treasure: "Gesprochener Happen zum Anhören, ca. 7 Minuten",
+          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
+          href: SITE + "landkarte/podcast/gesprochener-happen-bindung-und-sicherheit.mp3",
+          linkLabel: "Happen anhören" },
+        { name: "Gesprochener Happen – Vier Bausteine", island: "Vier Bausteine – die Person im Mittelpunkt",
+          kind: "Gesprochener Happen", treasure: "Gesprochener Happen zum Anhören, ca. 4 Minuten",
+          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
+          href: SITE + "landkarte/podcast/gesprochener-happen-kitwood.mp3",
+          linkLabel: "Happen anhören" },
+        { name: "Handreichung – Psychische Gesundheit im Pflegeberuf", island: "Psychische Gesundheit",
+          kind: "Handreichung", treasure: "Handreichung zum Lesen und Mitnehmen",
+          benefit: "Hier gibt es eine Handreichung zur psychischen Gesundheit im Pflegeberuf.",
+          href: SITE + "artikel/psychische-gesundheit-im-pflegeberuf/",
           linkLabel: "Handreichung öffnen" },
-        { name: "Die Pflegerolle verstehen", kind: "Lernbeispiel",
-          treasure: "Lernbeispiel zum Lesen",
+        { name: "Fürsorge-Kompass – Handreichung und Spiel", island: "Fürsorge-Kompass",
+          kind: "Handreichung", treasure: "Spiel zum Selbst-Einstellen",
+          benefit: "Hier gibt es den Fürsorge-Kompass als Spiel.",
+          href: SITE + "fuersorge-kompass.html",
+          linkLabel: "Spiel öffnen" },
+        { name: "Lernbeispiel – Die Pflegerolle verstehen", island: "Die Pflegerolle verstehen",
+          kind: "Lernbeispiel", treasure: "Lernbeispiel zum Lesen",
           benefit: "Hier gibt es ein Lernbeispiel zum Lesen.",
-          href: "https://barbara-magdalena-mayer.github.io/lernfall/pflegerolle-verstehen.html",
-          linkLabel: "Lernbeispiel öffnen" },
-        { name: "Bindung und Sicherheit", kind: "Gesprochener Happen",
-          treasure: "Gesprochener Happen zum Anhören",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/podcast/gesprochener-happen-bindung-und-sicherheit.mp3",
-          linkLabel: "Happen anhören" },
-        { name: "Vier Bausteine – die Person im Mittelpunkt", kind: "Gesprochener Happen",
-          treasure: "Gesprochener Happen zum Anhören",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/podcast/gesprochener-happen-kitwood.mp3",
-          linkLabel: "Happen anhören" },
-        { name: "Kleine Momente, große Beziehung", kind: "Gesprochener Happen",
-          treasure: "Gesprochener Happen zum Anhören",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/",
-          linkLabel: "Auf der Ideenlandkarte ansehen" },
-        { name: "Drei Seiten des Selbst", kind: "Gesprochener Happen",
-          treasure: "Gesprochener Happen zum Anhören",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/",
-          linkLabel: "Auf der Ideenlandkarte ansehen" },
-        { name: "Erfahrung wächst in Stufen", kind: "Ausmalbild",
-          treasure: "Ausmalbild",
-          benefit: "Hier gibt es ein Ausmalbild.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/",
-          linkLabel: "Auf der Ideenlandkarte ansehen" },
-        { name: "Wohlbefinden ablesen", kind: "Ausmalbild",
-          treasure: "Ausmalbild",
-          benefit: "Hier gibt es ein Ausmalbild.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/",
-          linkLabel: "Auf der Ideenlandkarte ansehen" },
-        { name: "Der Körper erinnert sich", kind: "Ausmalbild",
-          treasure: "Ausmalbild",
-          benefit: "Hier gibt es ein Ausmalbild.",
-          href: "https://barbara-magdalena-mayer.github.io/landkarte/",
-          linkLabel: "Auf der Ideenlandkarte ansehen" }
+          href: SITE + "lernfall/pflegerolle-verstehen.html",
+          linkLabel: "Lernbeispiel öffnen" }
+      ];
+      /* Themeninseln ohne Schatz, Namen und Zeilen von der Karte. */
+      var TOPIC_ISLANDS = [
+        { name: "Reflektierendes Denken", who: "Nachdenken, wenn etwas hakt" },
+        { name: "Lernzyklus", who: "Erleben, nachdenken, tun" },
+        { name: "Lernziele in Stufen", who: "Vom Erinnern bis zum Erschaffen" },
+        { name: "KI-Kompetenz", who: "KI einschätzen und gut nutzen" },
+        { name: "Beziehung in der Pflege", who: "Zwei Menschen, ein Weg" },
+        { name: "Erfahrung wächst in Stufen", who: "Vom ersten Schritt bis zum Gespür" },
+        { name: "Validation oder Orientierung", who: "Gefühl ernst nehmen oder Orientierung geben" },
+        { name: "Der Körper erinnert sich", who: "Was die Hände noch wissen" },
+        { name: "Drei Seiten des Selbst", who: "Ich, meine Geschichte, meine Rollen" },
+        { name: "Kohärenzgefühl", who: "Was gesund hält" },
+        { name: "Was will mir dieses Verhalten sagen?", who: "Verhalten verstehen" },
+        { name: "Kleine Momente, große Beziehung", who: "Beziehung im Alltag" },
+        { name: "Wohlbefinden ablesen", who: "Wohlbefinden erkennen" },
+        { name: "Lernen am Optimum", who: "Eigene Idee" },
+        { name: "Der Hafen – Expertenstandard", who: "DNQP · Expertenstandard" }
       ];
       function shuffled(arr) {
         var a = arr.slice();
@@ -544,46 +597,69 @@
         return a;
       }
       function buildDeck() {
-        // Die ersten Inseln zeigen gleich alle drei Schatzarten.
-        var kinds = ["Ausmalbild", "Gesprochener Happen", "Handreichung"];
-        var first = [], rest = TOPICS.slice();
-        kinds.forEach(function (k) {
-          var pool = rest.filter(function (t) { return t.kind === k; });
-          var pick = pool[Math.floor(Math.random() * pool.length)];
-          first.push(pick);
-          rest.splice(rest.indexOf(pick), 1);
-        });
-        topicDeck = shuffled(first).concat(shuffled(rest));
-        if (lastTopic && topicDeck[0] === lastTopic && topicDeck.length > 1) {
-          var t = topicDeck[0]; topicDeck[0] = topicDeck[1]; topicDeck[1] = t;
-        }
+        topicDeck = shuffled(TOPIC_ISLANDS);
         topicPos = 0;
       }
-      var topicSeen = {};
-      var ALT_TREASURE = {
-        "Ausmalbild": { treasure: "Ausmalbild zum Ausmalen",
-          benefit: "Hier gibt es noch ein Ausmalbild." },
-        "Gesprochener Happen": { treasure: "Gesprochener Happen zum Zuhören",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Zuhören." },
-        "Handreichung": { treasure: "Handreichung zum Mitnehmen",
-          benefit: "Hier gibt es die Handreichung zum Mitnehmen." },
-        "Lernbeispiel": { treasure: "Lernbeispiel zum Lesen und Nachdenken",
-          benefit: "Hier gibt es ein Lernbeispiel zum Lesen und Nachdenken." }
-      };
       function nextTopic() {
         if (topicPos >= topicDeck.length) buildDeck();
-        var base = topicDeck[topicPos++];
-        lastTopic = base;
-        var seen = topicSeen[base.name] || 0;
-        topicSeen[base.name] = seen + 1;
-        if (!seen) return base;
-        // Zweite und dritte Runde: gleiche Insel, leicht anderer Schatz.
-        var alt = ALT_TREASURE[base.kind] || {};
-        var copy = {};
-        for (var k in base) copy[k] = base[k];
-        if (alt.treasure) copy.treasure = alt.treasure;
-        if (alt.benefit) copy.benefit = alt.benefit;
-        return copy;
+        var t = topicDeck[topicPos++];
+        return { name: t.name, kind: null, treasure: null,
+          benefit: t.who + " – ein Thema auf der Ideenlandkarte." };
+      }
+      /* ---------- Streckenplan ----------
+         18 Landungen, 8 echte Schätze. An vier Abzweigen liegen zwei
+         Inseln nebeneinander: Zweimal trägt jede Seite einen Schatz,
+         einmal liegt der Schatz im Nebel und die klare Seite gibt
+         Punkte, einmal steht ein Schatz gegen einen ruhigen Weg mit
+         Punkten. Wer sich entscheidet, lässt etwas zurück – das ist
+         Absicht und wird am Schluss offen gesagt. */
+      function buildPlan() {
+        var tr = shuffled(TREASURES);
+        // An den Doppel-Abzweigen sollen zwei verschiedene Arten liegen.
+        [[1, 2], [4, 5]].forEach(function (pair) {
+          if (tr[pair[0]].kind === tr[pair[1]].kind) {
+            for (var i = 0; i < tr.length; i++) {
+              if (pair.indexOf(i) < 0 && tr[i].kind !== tr[pair[0]].kind) {
+                var t = tr[pair[1]]; tr[pair[1]] = tr[i]; tr[i] = t;
+                break;
+              }
+            }
+          }
+        });
+        function single(treasure) {
+          return { branch: false, slots: [{ treasure: treasure || null, fog: false, bonus: 0 }] };
+        }
+        function both(a, b) {
+          var slots = [
+            { treasure: a, fog: false, bonus: 0 },
+            { treasure: b, fog: false, bonus: 0 }
+          ];
+          return { branch: true, slots: Math.random() < 0.5 ? slots : slots.reverse() };
+        }
+        function fogVsClear(treasure) {
+          var slots = [
+            { treasure: treasure, fog: true, bonus: 0 },
+            { treasure: null, fog: false, bonus: 4, bonusLabel: "Klarer Weg" }
+          ];
+          return { branch: true, slots: Math.random() < 0.5 ? slots : slots.reverse() };
+        }
+        function treasureVsCalm(treasure) {
+          var slots = [
+            { treasure: treasure, fog: false, bonus: 0 },
+            { treasure: null, fog: false, bonus: 4, bonusLabel: "Ruhiger Weg" }
+          ];
+          return { branch: true, slots: Math.random() < 0.5 ? slots : slots.reverse() };
+        }
+        plan = [];
+        for (var step = 1; step <= TOTAL; step++) {
+          if (step === 2) plan.push(single(tr[0]));
+          else if (step === 4) plan.push(both(tr[1], tr[2]));
+          else if (step === 8) plan.push(fogVsClear(tr[3]));
+          else if (step === 12) plan.push(both(tr[4], tr[5]));
+          else if (step === 16) plan.push(treasureVsCalm(tr[6]));
+          else if (step === TOTAL) plan.push(single(tr[7]));
+          else plan.push(single(null));
+        }
       }
 
       /* ---------- Inseln ----------
@@ -591,7 +667,7 @@
          kleine Steine an der Wasserlinie, nasser Sand, Schaumrand.
          Kein Gras, kein Grün, keine Bäume. */
       var STONE_COLORS = ["#8d8578", "#7a7264", "#9a9182", "#6f6a5e", "#a39a88", "#857c6c"];
-      function makeShape() {
+      function makeShape(zone) {
         var n = 24, pts = [], i;
         for (i = 0; i < n; i++) pts.push(rand(0.88, 1.07));
         // glätten, damit die Form organisch wirkt, aber unregelmäßig bleibt
@@ -603,12 +679,12 @@
         }
         // kleine Ribbelung: abwechselnd etwas raus und rein
         for (i = 0; i < n; i++) pts[i] += (i % 2 ? -0.028 : 0.028);
-        var stones = [], stoneCount = Math.floor(rand(16, 25));
+        var stones = [], stoneCount = Math.floor(zone === 2 ? rand(26, 38) : rand(14, 24));
         for (i = 0; i < stoneCount; i++) {
           stones.push({
             ang: rand(0, Math.PI * 2),
             dist: rand(0.9, 1.14),
-            size: Math.random() < 0.18 ? rand(8, 12.5) : rand(2.6, 7.5),
+            size: Math.random() < (zone === 2 ? 0.34 : 0.18) ? rand(8, 13.5) : rand(2.6, 7.5),
             rot: rand(0, Math.PI),
             squash: rand(0.52, 0.8),
             color: STONE_COLORS[Math.floor(Math.random() * STONE_COLORS.length)]
@@ -620,31 +696,37 @@
         }
         return { pts: pts, stones: stones, speckles: speckles, rippleSeed: rand(0, 10) };
       }
-      function makeIsland(x, yFrac, isStart) {
-        var topic = isStart
-          ? { name: "Meer der Ideen", kind: null, treasure: null, benefit: "" }
-          : nextTopic();
-        if (!isStart) islandsMade++;
-        // Nebel nie zweimal hintereinander. Er ist keine Hürde mehr:
-        // Wer darin landet, taumelt kurz und geht weiter.
-        var fog = !isStart && islandsMade > 3 && !lastIslandFog && Math.random() < 0.34;
-        if (!isStart) lastIslandFog = fog;
+      function makeIsland(x, yFrac, slot, step) {
+        var isStart = step === 0;
+        var topic;
+        if (isStart) {
+          topic = { name: "Meer der Ideen", kind: null, treasure: null, benefit: "" };
+        } else if (slot && slot.treasure) {
+          topic = { name: slot.treasure.island, kind: slot.treasure.kind,
+            treasure: slot.treasure.treasure, benefit: slot.treasure.benefit };
+        } else {
+          topic = nextTopic();
+        }
+        var zone = zoneForStep(Math.max(1, step));
         return {
           topic: topic,
+          step: step, zone: zone,
           x: x, yFrac: yFrac,
-          r: isStart ? 98 : rand(60, 90),
+          // Inseln sind verschieden gross; an den Felsen eher klein
+          // und steinig, in der Bucht eher breit und ruhig.
+          r: isStart ? 98 : (zone === 2 ? rand(52, 72) : rand(58, 94)),
           phase: rand(0, Math.PI * 2),
           bobAmp: reduced ? 2 : rand(3.5, 6.5),
-          swayAmp: isStart ? 0 : (reduced ? 5 : rand(10, 20)),
+          swayAmp: isStart ? 0 : (reduced ? 4 : rand(7, 15)),
           driftSpeed: rand(1.1, 1.6),
-          treasure: !isStart && !!topic.treasure &&
-            (islandsMade <= 3 || Math.random() < 0.5),
-          fog: fog,
+          treasureItem: slot && slot.treasure ? slot.treasure : null,
+          bonus: slot && slot.bonus ? slot.bonus : 0,
+          bonusLabel: slot && slot.bonusLabel ? slot.bonusLabel : null,
+          fog: !!(slot && slot.fog),
           fogPhase: rand(0, Math.PI * 2),
-          fogSpeed: rand(0.55, 0.8),
           seed: Math.random() * 1000,
-          shape: makeShape(),
-          landed: false
+          shape: makeShape(zone),
+          landed: false, missed: false
         };
       }
       function islandPos(isl, atTime) {
@@ -653,50 +735,58 @@
         var bob = Math.sin(t * isl.driftSpeed * 0.82 + isl.phase * 1.7) * isl.bobAmp;
         return { x: isl.x + sway, y: isl.yFrac * H + bob };
       }
-      function fogPos(isl, atTime) {
-        var t = atTime === undefined ? time : atTime;
-        var p = islandPos(isl, t);
-        var off = Math.sin(t * isl.fogSpeed + isl.fogPhase) * isl.r * 0.95;
-        return { x: p.x + off, y: p.y - isl.r * 0.3, r: isl.r * 0.34 };
+      function fogPos(isl) {
+        var p = islandPos(isl);
+        return { x: p.x, y: p.y - isl.r * 0.22, r: isl.r * 0.95 };
       }
-      // Läge der Nebel zum Landezeitpunkt über der Landestelle?
-      // Die goldene Linie zeigt das an: hell heißt ohne Taumeln.
-      function fogClearForHop() {
-        if (!current || !next || !next.fog) return true;
-        var from = islandPos(current), to = islandPos(next);
-        var dist = Math.hypot(to.x - from.x, to.y - from.y);
-        var dur = hopDuration(dist, modeForNext());
-        var f = fogPos(next, time + dur);
-        return Math.hypot(to.x - f.x, (to.y - next.r * 0.3 - f.y) * 1.4) >= f.r;
+      function refreshChoices() {
+        nextChoices = islands.filter(function (i) {
+          return i.step === islandsReached + 1 && !i.landed && !i.missed;
+        });
+        next = nextChoices[0] || null;
       }
       function generateAhead() {
-        var last = islands[islands.length - 1];
-        while (islandsMade < TOTAL && last.x < camX + W + 520) {
-          var maxGap = clamp(W * 0.58, 228, 385);
-          var gap = rand(198, maxGap);
-          // Inseln verteilen sich über den Raum: mal deutlich höher,
-          // mal deutlich tiefer, nie in einer geraden Linie.
-          var delta = rand(0.09, 0.26) * (Math.random() < 0.5 ? -1 : 1);
-          var yFrac = last.yFrac + delta;
-          if (yFrac < 0.4 || yFrac > 0.79) yFrac = last.yFrac - delta;
-          yFrac = clamp(yFrac, 0.4, 0.79);
-          var isl = makeIsland(last.x + gap, yFrac, false);
-          islands.push(isl);
-          last = isl;
+        while (generatedSteps < TOTAL && lastStepX < camX + W + 560) {
+          var step = generatedSteps + 1;
+          var entry = plan[step - 1];
+          var gap = entry.branch
+            ? clamp(W * 0.5, 195, 340)
+            : rand(195, clamp(W * 0.58, 228, 385));
+          var x = lastStepX + gap;
+          if (entry.branch) {
+            // Zwei Inseln nebeneinander: eine oben, eine unten.
+            var upper = rand(0.38, 0.44), lower = rand(0.69, 0.74);
+            islands.push(makeIsland(x - rand(0, 26), upper, entry.slots[0], step));
+            islands.push(makeIsland(x + rand(0, 26), lower, entry.slots[1], step));
+            lastYFrac = 0.6;
+          } else {
+            var delta = rand(0.09, 0.26) * (Math.random() < 0.5 ? -1 : 1);
+            var yFrac = lastYFrac + delta;
+            if (yFrac < 0.4 || yFrac > 0.79) yFrac = lastYFrac - delta;
+            yFrac = clamp(yFrac, 0.4, 0.79);
+            islands.push(makeIsland(x, yFrac, entry.slots[0], step));
+            lastYFrac = yFrac;
+          }
+          lastStepX = x;
+          generatedSteps = step;
         }
-        islands = islands.filter(function (i) { return i.x > camX - 460 || i === current; });
-        var idx = islands.indexOf(current);
-        next = islands[idx + 1] || null;
+        islands = islands.filter(function (i) {
+          return i.x > camX - 520 || i === current || i.step > islandsReached;
+        });
+        refreshChoices();
       }
       function resetWorld() {
         islands = [];
-        islandsMade = 0;
-        lastIslandFog = false;
-        lastTopic = null;
-        topicSeen = {};
+        generatedSteps = 0; lastStepX = 0; lastYFrac = 0.64;
+        missedItems = []; zoneIdx = 0;
+        startle = null; startleDone = false;
+        startleStep = 9 + Math.floor(Math.random() * 4); // bei den Felsen
         buildModes();
         buildDeck();
-        var start = makeIsland(0, 0.64, true);
+        buildPlan();
+        setWeather(ZONES[0].weather, false);
+        weather = { dark: 0, rain: 0, wind: 0.15, cloud: 0.25, sun: 1, warm: 0 };
+        var start = makeIsland(0, 0.64, null, 0);
         start.landed = true;
         islands.push(start);
         current = start;
@@ -774,6 +864,11 @@
         current: function () { noiseBurst(0.8, 0.06, 500); tone(392, 0.6, "sine", 0.12, 0, 587); },
         net: function () { tone(523, 0.28, "sine", 0.16, 0, 392); noiseBurst(0.16, 0.035, 900); },
         shark: function () { noiseBurst(1.1, 0.035, 380); },
+        startle: function () {
+          noiseBurst(0.5, 0.16, 900);
+          tone(740, 0.18, "sine", 0.2, 0, 1180);
+          tone(523, 0.4, "sine", 0.16, 0.22, 392);
+        },
         finish: function () {
           tone(523, 0.45, "sine", 0.24);
           tone(659, 0.45, "sine", 0.24, 0.16);
@@ -785,7 +880,7 @@
       /* ---------- Anzeige ---------- */
       function updateHud() {
         $("scoreVal").textContent = score;
-        $("treasureVal").textContent = treasures;
+        $("treasureVal").textContent = treasures + "/" + TOTAL_TREASURES;
         $("islandVal").textContent = islandsReached + "/" + TOTAL;
       }
       function setHint(t) { $("hint").textContent = t; }
@@ -821,23 +916,53 @@
         setHint(nextHint());
         state = "playing";
       }
-      function startHop() {
-        if (state !== "playing" || !next || staggerT > 0) return;
+      function startHop(target) {
+        if (state !== "playing" || staggerT > 0) return;
+        if (!target) {
+          if (nextChoices.length !== 1) return; // Abzweig: erst waehlen
+          target = nextChoices[0];
+        }
+        if (nextChoices.indexOf(target) < 0) return;
+        // Die andere Insel am Abzweig bleibt zurueck – offen, nicht
+        // als Strafe: Ihr Schatz wartet auf der Ideenlandkarte.
+        var missedName = null;
+        nextChoices.forEach(function (other) {
+          if (other === target) return;
+          other.missed = true;
+          if (other.treasureItem) {
+            missedItems.push(other.treasureItem);
+            missedName = other.treasureItem.name;
+          }
+        });
+        next = target;
         var from = islandPos(current);
-        var to = islandPos(next);
+        var to = islandPos(target);
         var ax = from.x, ay = from.y - current.r * 0.3;
-        var dist = Math.hypot(to.x - ax, to.y - next.r * 0.3 - ay);
+        var dist = Math.hypot(to.x - ax, to.y - target.r * 0.3 - ay);
         var mode = modeForNext();
         hop = {
           t: 0, dur: hopDuration(dist, mode), mode: mode,
           ax: ax, ay: ay,
           height: 74 + dist * 0.24,
-          target: next, rippleT: 0, sprayT: 0
+          target: target, rippleT: 0, sprayT: 0,
+          missedName: missedName
         };
         state = "hopping";
         barb.squash = -0.22;
         barb.swimming = mode === "swim";
         spawnRipple(ax, from.y + 6, 1);
+        // Der eine Erschreckensmoment: Ein Hai springt ganz nah
+        // vorbei. Er kostet nichts und haelt nichts auf.
+        if (!startleDone && target.step === startleStep) {
+          startleDone = true;
+          startle = {
+            t: -0.32, dur: 0.95, reacted: false,
+            x: (ax + to.x) / 2 + rand(-24, 24),
+            y: Math.max(ay, to.y) + rand(56, 84),
+            dir: 1, height: reduced ? 90 : 150, len: 170
+          };
+          spawnRipple(startle.x, startle.y, 1.3);
+        }
         if (mode === "swim") {
           showWeatherTag("Du schwimmst ein Stück.");
           snd.swim();
@@ -865,6 +990,7 @@
         // Der Sprung trifft immer die Insel – sie treibt, die Figur
         // folgt ihr. Niemand landet ungewollt im Wasser.
         var isl = hop.target;
+        hopMissedName = hop.missedName;
         hop = null;
         barb.swimming = false;
         current = isl;
@@ -876,27 +1002,20 @@
         spawnRipple(p.x, p.y + 8, 1.4);
         snd.land();
 
-        var fogHit = false;
-        if (isl.fog) {
-          var f = fogPos(isl);
-          fogHit = Math.hypot(barb.x - f.x, (barb.y - f.y) * 1.4) < f.r;
-        }
+        var fogHit = !!isl.fog;
 
         var before = score;
         score += 1;
         var foundTreasure = false;
-        if (isl.treasure) {
-          isl.treasure = false;
+        if (isl.treasureItem) {
+          var item = isl.treasureItem;
+          isl.treasureItem = null;
           foundTreasure = true;
           treasures++; score += 5;
           flyItems.push({
             t: 0, dur: 0.78,
             x: p.x + isl.r * 0.44, y: p.y - isl.r * 0.42,
-            item: {
-              name: isl.topic.name, kind: isl.topic.kind,
-              treasure: isl.topic.treasure,
-              href: isl.topic.href, linkLabel: isl.topic.linkLabel
-            }
+            item: item
           });
           floats.push({ x: p.x + isl.r * 0.42, y: p.y - isl.r * 0.72, t: 0, text: "+5" });
           sparkle(p.x + isl.r * 0.42, p.y - isl.r * 0.45);
@@ -910,16 +1029,25 @@
           fogPuff(p.x, p.y - isl.r * 0.3);
           snd.wobble();
         }
+        if (isl.bonus) score += isl.bonus;
         var delta = score - before;
         var line;
         if (foundTreasure && fogHit) {
-          line = "Schatz gefunden: " + isl.topic.treasure + " – er landet in deinem Netz. Im Nebel kurz getaumelt.";
+          line = "Durch den Nebel geschafft: " + isl.topic.treasure + " – der Schatz landet in deinem Netz, du hast nur kurz getaumelt.";
         } else if (foundTreasure) {
           line = "Schatz gefunden: " + isl.topic.treasure + " – er landet in deinem Netz.";
+        } else if (isl.bonus) {
+          line = (isl.bonusLabel || "Ruhiger Weg") + ": +" + isl.bonus +
+            " Punkte. " + isl.topic.benefit;
         } else if (fogHit) {
           line = "Im Nebel gelandet – kurz getaumelt, aber du bist da.";
         } else {
           line = isl.topic.benefit;
+        }
+        var missedName = hopMissedName;
+        hopMissedName = null;
+        if (missedName) {
+          line += " Zurückgeblieben ist: " + missedName + ".";
         }
         showBenefit(
           isl.topic.name,
@@ -939,12 +1067,16 @@
           sparkle(p.x, p.y - isl.r * 0.6);
           return;
         }
-        if (islandsReached === 10) { showMilestone("Ein Drittel", "geschafft"); snd.milestone(); }
-        if (islandsReached === 15) { showMilestone("Halbzeit", "15 von 30 Inseln"); snd.milestone(); }
-        if (islandsReached === 20) { showMilestone("Zwei Drittel", "geschafft"); snd.milestone(); }
-        // Das Wetter wechselt auch unterwegs von Insel zu Insel,
-        // damit man es auf der langen Strecke sicher erlebt.
-        if (islandsReached % 6 === 0) advanceWeather(true);
+        if (islandsReached === 6) { showMilestone("Ein Drittel", "geschafft"); snd.milestone(); }
+        if (islandsReached === 9) { showMilestone("Halbzeit", "9 von 18 Landungen"); snd.milestone(); }
+        if (islandsReached === 12) { showMilestone("Zwei Drittel", "geschafft"); snd.milestone(); }
+        // Neue Umgebung voraus: Wetter und Licht wechseln mit.
+        var upcomingZone = zoneForStep(islandsReached + 1);
+        if (upcomingZone !== zoneIdx) {
+          zoneIdx = upcomingZone;
+          setWeather(ZONES[zoneIdx].weather, false);
+          showWeatherTag(ZONES[zoneIdx].name);
+        }
         state = "playing";
         setHint(fogHit ? "Kurz getaumelt – weiter geht es." : nextHint());
       }
@@ -957,11 +1089,28 @@
         $("endBest").textContent = isBest && score > 0
           ? "Das ist dein neuer Bestwert."
           : "Dein Bestwert: " + best + " Punkte.";
+        // Offen sagen, was gefunden wurde und was zurueckblieb.
+        $("foundLine").innerHTML = "Du hast <strong>" + treasures + " von " +
+          TOTAL_TREASURES + " Schätzen</strong> gefunden." +
+          (missedItems.length
+            ? " Die anderen warten auf der Karte."
+            : " Alle Schätze sind im Netz.");
+        var missedList = $("missedList");
+        missedList.innerHTML = "";
+        missedItems.forEach(function (item) {
+          var li = document.createElement("li");
+          var strong = document.createElement("strong");
+          strong.textContent = item.name;
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(" · " + item.kind));
+          missedList.appendChild(li);
+        });
+        $("missedBox").hidden = missedItems.length === 0;
         buildNetContents();
-        setNetOpen(true);
+        setNetOpen(true, false);
         hideBenefit();
         $("statIslands").textContent = islandsReached + "/" + TOTAL;
-        $("statTreasures").textContent = treasures;
+        $("statTreasures").textContent = treasures + "/" + TOTAL_TREASURES;
         $("statStagger").textContent = staggers;
         $("statBest").textContent = best;
         $("pauseBtn").hidden = true;
@@ -1148,8 +1297,29 @@
         updateFishes(dt);
         updateBirds(dt);
         updateShark(dt);
+        if (startle) {
+          startle.t += dt / startle.dur;
+          if (!startle.reacted && startle.t > 0.32) {
+            startle.reacted = true;
+            barb.squash = -0.3;
+            floats.push({ x: barb.x + 26, y: barb.y - 74, t: 0, text: "!" });
+            showWeatherTag("Ein Hai springt vorbei! Er tut nichts.");
+            snd.startle();
+            for (var si = 0; si < 18; si++) {
+              particles.push({ x: startle.x + rand(-30, 30), y: startle.y,
+                vx: rand(-60, 60), vy: rand(-130, -40), t: 0,
+                dur: rand(0.4, 0.8), r: rand(1.6, 3.2),
+                color: "214,238,240", grav: 260 });
+            }
+          }
+          if (startle.t >= 1) {
+            spawnRipple(startle.x + startle.len / 2, startle.y, 1.5);
+            startle = null;
+          }
+        }
 
         var focusX = current ? current.x : 0;
+        if (state === "playing" && nextChoices.length > 1) focusX += 18;
         if (state === "hopping" && hop) focusX = barb.x + 60;
         var camTarget = focusX - W * (W < 560 ? 0.27 : 0.34);
         camX = lerp(camX, camTarget, 1 - Math.pow(0.0018, dt));
@@ -1183,10 +1353,11 @@
           } else {
             barb.tilt = lerp(barb.tilt, 0, dt * 6);
           }
-          if (state === "playing" && next && next.fog && staggerT <= 0) {
-            setHint(fogClearForHop()
-              ? "Die goldene Linie ist hell: Jetzt landest du ohne Taumeln."
-              : "Nebel auf der nächsten Insel. Du kommst durch, taumelst aber kurz – oder warte, bis die Linie hell wird.");
+          if (state === "playing" && staggerT <= 0 && nextChoices.length > 1) {
+            var fogChoice = nextChoices.some(function (i) { return i.fog; });
+            setHint(fogChoice
+              ? "Abzweig: Tippe auf eine Insel. Klar ist ruhiger, Nebel geht auch."
+              : "Abzweig: Tippe auf eine der beiden Inseln. Die andere bleibt zurück.");
           }
         } else if (state === "hopping" && hop) {
           hop.t += dt / hop.dur;
@@ -1314,6 +1485,48 @@
           ellipse(sx - sr * 0.2, sy - sr * 0.1, sr * 0.55, sr * 0.16); ctx.fill();
         }
       }
+      function drawZoneTintAndRocks() {
+        var zone = ZONES[zoneIdx];
+        ctx.fillStyle = "rgba(" + zone.tint + "," + zone.tintA + ")";
+        ctx.fillRect(0, 0, W, H);
+        // Felsen im Wasser: an der Felsenstrecke viele und gross,
+        // sonst nur vereinzelt. Sie sind Umgebung, keine Huerde.
+        var density = zoneIdx === 2 ? 1 : 0.32;
+        var seg = 240;
+        var firstSeg = Math.floor(camX / seg) - 1;
+        for (var i = firstSeg; i < firstSeg + Math.ceil(W / seg) + 3; i++) {
+          var h1 = Math.abs(Math.sin(i * 173.3) * 31337.7) % 1;
+          var h2 = Math.abs(Math.sin(i * 269.5) * 27183.1) % 1;
+          if (h1 > density) continue;
+          var rx = i * seg + h2 * 150 - camX;
+          var ry = H * (h2 < 0.5 ? 0.34 + h1 * 0.08 : 0.88 + h1 * 0.07);
+          var rs = (zoneIdx === 2 ? 26 : 16) + h1 * 22;
+          ctx.fillStyle = "rgba(5,28,34,0.3)";
+          ellipse(rx, ry + rs * 0.32, rs * 1.15, rs * 0.3); ctx.fill();
+          ctx.strokeStyle = "rgba(233,240,238,0.4)";
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([7, 9]);
+          ctx.lineDashOffset = -time * 9 + i * 13;
+          ellipse(rx, ry + rs * 0.3, rs * 1.22, rs * 0.36); ctx.stroke();
+          ctx.setLineDash([]);
+          var rg2 = ctx.createLinearGradient(0, ry - rs, 0, ry + rs * 0.4);
+          rg2.addColorStop(0, "#8d8578");
+          rg2.addColorStop(1, "#5f594e");
+          ctx.fillStyle = rg2;
+          ctx.beginPath();
+          ctx.moveTo(rx - rs, ry + rs * 0.34);
+          ctx.quadraticCurveTo(rx - rs * 0.7, ry - rs * 0.72, rx - rs * 0.18, ry - rs * 0.92);
+          ctx.quadraticCurveTo(rx + rs * 0.42, ry - rs * 0.7, rx + rs * 0.78, ry - rs * 0.12);
+          ctx.quadraticCurveTo(rx + rs, ry + rs * 0.2, rx + rs, ry + rs * 0.34);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "rgba(246,240,224,0.35)";
+          ctx.beginPath();
+          ctx.moveTo(rx - rs * 0.55, ry - rs * 0.4);
+          ctx.quadraticCurveTo(rx - rs * 0.2, ry - rs * 0.88, rx + rs * 0.1, ry - rs * 0.62);
+          ctx.quadraticCurveTo(rx - rs * 0.25, ry - rs * 0.3, rx - rs * 0.55, ry - rs * 0.4);
+          ctx.fill();
+        }
+      }
       function drawClouds() {
         // ziehende Wolken über dem Wasser, Dichte nach Wetter
         var alpha = 0.05 + weather.cloud * 0.13;
@@ -1364,45 +1577,59 @@
         });
       }
       function drawRoute() {
-        if (!current || !next || state === "ending" || state === "over") return;
-        var a = islandPos(current), b = islandPos(next);
+        if (!current || !nextChoices.length || state === "ending" || state === "over") return;
+        if (state === "hopping") return;
+        var a = islandPos(current);
         var ax = a.x - camX, ay = a.y - current.r * 0.3;
-        var bx = b.x - camX, by = b.y - next.r * 0.3;
-        var mx = (ax + bx) / 2, my = Math.min(ay, by) - 74 - Math.abs(bx - ax) * 0.2;
-        ctx.save();
-        // Hell = Landung ohne Taumeln, matt = Nebel über der Landestelle.
-        // Durch kommt man immer.
-        var clear = fogClearForHop();
-        ctx.strokeStyle = next.fog
-          ? (clear ? "rgba(233,201,121,0.95)" : "rgba(201,164,92,0.3)")
-          : "rgba(201,164,92,0.5)";
-        ctx.lineWidth = next.fog && clear ? 2.4 : 1.6;
-        ctx.setLineDash([2, 7]);
-        ctx.lineDashOffset = -time * 14;
         var mode = modeForNext();
-        ctx.beginPath();
-        if (mode === "swim") {
-          // flache Linie durchs Wasser: hier wird geschwommen
-          ctx.moveTo(ax, ay + 8);
-          ctx.quadraticCurveTo(mx, Math.max(ay, by) + 34, bx, by + 8);
-        } else if (mode === "current") {
-          ctx.moveTo(ax, ay - 8);
-          ctx.quadraticCurveTo(mx, my + 26, bx, by - 8);
-        } else if (mode === "wave") {
-          ctx.moveTo(ax, ay - 30);
-          for (var wi = 1; wi <= 24; wi++) {
-            var wt = wi / 24;
-            var wx = lerp(ax, bx, wt);
-            var wy = lerp(ay, by, wt) - 30 - Math.sin(wt * Math.PI) * 56
-              - Math.max(0, Math.sin(wt * Math.PI * 2)) * 16;
-            ctx.lineTo(wx, wy);
+        nextChoices.forEach(function (target) {
+          var b = islandPos(target);
+          var bx = b.x - camX, by = b.y - target.r * 0.3;
+          var mx = (ax + bx) / 2;
+          var my = Math.min(ay, by) - 74 - Math.abs(bx - ax) * 0.2;
+          ctx.save();
+          // Klare Insel: helle Linie. Nebelinsel: matte Linie.
+          // Durch kommt man immer.
+          ctx.strokeStyle = target.fog
+            ? "rgba(220,228,226,0.6)"
+            : "rgba(233,201,121,0.85)";
+          ctx.lineWidth = target.fog ? 1.8 : 2.4;
+          ctx.setLineDash([2, 7]);
+          ctx.lineDashOffset = -time * 14;
+          ctx.beginPath();
+          if (mode === "swim") {
+            ctx.moveTo(ax, ay + 8);
+            ctx.quadraticCurveTo(mx, Math.max(ay, by) + 34, bx, by + 8);
+          } else if (mode === "current") {
+            ctx.moveTo(ax, ay - 8);
+            ctx.quadraticCurveTo(mx, my + 26, bx, by - 8);
+          } else if (mode === "wave") {
+            ctx.moveTo(ax, ay - 30);
+            for (var wi = 1; wi <= 24; wi++) {
+              var wt = wi / 24;
+              var wx = lerp(ax, bx, wt);
+              var wy = lerp(ay, by, wt) - 30 - Math.sin(wt * Math.PI) * 56
+                - Math.max(0, Math.sin(wt * Math.PI * 2)) * 16;
+              ctx.lineTo(wx, wy);
+            }
+          } else {
+            ctx.moveTo(ax, ay - 34);
+            ctx.quadraticCurveTo(mx, my - 34, bx, by - 34);
           }
-        } else {
-          ctx.moveTo(ax, ay - 34);
-          ctx.quadraticCurveTo(mx, my - 34, bx, by - 34);
-        }
-        ctx.stroke();
-        ctx.restore();
+          ctx.stroke();
+          ctx.restore();
+          // Pulsierender Ring: Diese Insel kann man antippen.
+          if (state === "playing") {
+            var pulse = reduced ? 0.5 : (Math.sin(time * 3.2) * 0.5 + 0.5);
+            ctx.save();
+            ctx.strokeStyle = "rgba(233,201,121," + (0.35 + pulse * 0.4) + ")";
+            ctx.lineWidth = 2.4;
+            ellipse(bx, by + target.r * 0.3, target.r * (1.08 + pulse * 0.07),
+              target.r * 0.42 * (1.08 + pulse * 0.07));
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
       }
       function drawChest(x, y, s) {
         var glow = ctx.createRadialGradient(x, y - 10 * s, 0, x, y - 10 * s, 42 * s);
@@ -1453,6 +1680,7 @@
         var x = p.x - camX, y = p.y, r = isl.r;
         if (x < -r - 140 || x > W + r + 140) return;
         var shape = isl.shape;
+        if (isl.missed) ctx.globalAlpha = 0.5;
 
         // weicher Schatten im Wasser
         ctx.save();
@@ -1565,19 +1793,25 @@
           ctx.restore();
         });
 
-        if (isl.treasure) {
+        if (isl.treasureItem) {
           drawChest(x + r * 0.44, y - r * 0.1, clamp(r / 74, 0.72, 1.05));
         }
-        if (isl.fog) drawFog(isl);
-        drawIslandName(isl, x, y + r * 0.42 + 22);
+        if (isl.fog && !isl.landed) drawFog(isl);
+        var isChoice = nextChoices.indexOf(isl) >= 0;
+        var nameY = isChoice && isl.yFrac > 0.6
+          ? y - r * 0.48 - 62
+          : y + r * 0.42 + 22;
+        drawIslandName(isl, x, nameY);
+        ctx.globalAlpha = 1;
       }
       function drawIslandName(isl, x, y) {
         var name = isl.topic.name;
+        x = clamp(x, 86, W - 86);
         ctx.save();
         ctx.font = "italic 600 17.5px 'Cormorant Garamond', Georgia, serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-        var maxW = 184, lines = [], line = "";
+        var maxW = nextChoices.indexOf(isl) >= 0 ? 152 : 184, lines = [], line = "";
         name.split(" ").forEach(function (word) {
           var test = line ? line + " " + word : word;
           if (ctx.measureText(test).width > maxW && line) {
@@ -1587,25 +1821,53 @@
           }
         });
         if (line) lines.push(line);
-        var near = isl === current || isl === next;
+        var widest = 0;
+        lines.forEach(function (l) {
+          widest = Math.max(widest, ctx.measureText(l).width);
+        });
+        if (widest < W - 16) x = clamp(x, widest / 2 + 8, W - widest / 2 - 8);
+        var near = isl === current || nextChoices.indexOf(isl) >= 0;
         ctx.fillStyle = "rgba(233,220,188," + (near ? 0.95 : 0.72) + ")";
         ctx.shadowColor = "rgba(5,28,34,0.85)";
         ctx.shadowBlur = 6;
         lines.forEach(function (l, i) { ctx.fillText(l, x, y + i * 19); });
+        // Am Abzweig steht darunter, was auf der Insel wartet,
+        // damit die Entscheidung eine echte Entscheidung ist.
+        if (state === "playing" && nextChoices.indexOf(isl) >= 0) {
+          var sub = null;
+          if (isl.treasureItem) {
+            sub = "Schatz: " + isl.treasureItem.kind + (isl.fog ? " · im Nebel" : "");
+          } else if (isl.bonus) {
+            sub = (isl.bonusLabel || "Ruhiger Weg") + " · +" + isl.bonus + " Punkte";
+          }
+          if (sub) {
+            ctx.font = "700 13.5px 'Source Sans 3', sans-serif";
+            ctx.fillStyle = isl.fog ? "rgba(220,228,226,0.95)" : "#e9c979";
+            ctx.fillText(sub, x, y + lines.length * 19 + 3);
+          }
+        }
         ctx.restore();
       }
       function drawFog(isl) {
+        // Eine Nebelbank ueber der ganzen Insel. Der Schatz schimmert
+        // noch durch, der Name bleibt lesbar: Man sieht, was man
+        // waehlt – es ist nur ungemuetlicher.
         var f = fogPos(isl);
         var x = f.x - camX, y = f.y;
-        for (var i = 0; i < 6; i++) {
-          var ox = Math.sin(isl.seed + i * 1.35 + time * 0.24) * f.r * 0.42;
-          var oy = Math.cos(isl.seed * 2 + i * 2.1) * f.r * 0.18;
-          var rr = f.r * (0.52 + (i % 3) * 0.15);
+        for (var i = 0; i < 11; i++) {
+          var ox = Math.sin(isl.seed + i * 1.35 + time * 0.22) * f.r * 0.62;
+          var oy = Math.cos(isl.seed * 2 + i * 2.1) * f.r * 0.2;
+          var rr = f.r * (0.42 + (i % 3) * 0.14);
           var g = ctx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rr);
-          g.addColorStop(0, "rgba(238,242,240,0.44)");
+          g.addColorStop(0, i % 2 ? "rgba(196,212,214,0.55)" : "rgba(238,242,240,0.6)");
           g.addColorStop(1, "rgba(238,242,240,0)");
           ctx.fillStyle = g;
           ctx.beginPath(); ctx.arc(x + ox, y + oy, rr, 0, Math.PI * 2); ctx.fill();
+        }
+        if (isl.treasureItem) {
+          var p = islandPos(isl);
+          drawChest(p.x - camX + isl.r * 0.44, p.y - isl.r * 0.1,
+            clamp(isl.r / 74, 0.72, 1.05));
         }
       }
       function drawFish(f) {
@@ -1746,6 +2008,61 @@
         ctx.quadraticCurveTo(-6, 10, -44, 13);
         ctx.moveTo(20, -2);
         ctx.quadraticCurveTo(-8, -8, -42, -10);
+        ctx.stroke();
+        ctx.restore();
+      }
+      function drawStartleShark() {
+        if (!startle || startle.t < 0) return;
+        var t = clamp(startle.t, 0, 1);
+        var x = startle.x - startle.len / 2 + startle.len * t - camX;
+        var y = startle.y - Math.sin(t * Math.PI) * startle.height;
+        var ang = Math.atan2(-Math.cos(t * Math.PI) * Math.PI * startle.height, startle.len);
+        // Schatten und Spritzer auf dem Wasser
+        ctx.fillStyle = "rgba(5,28,34,0.3)";
+        ellipse(x, startle.y + 6, 62, 11); ctx.fill();
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang);
+        var bodyG = ctx.createLinearGradient(0, -26, 0, 26);
+        bodyG.addColorStop(0, "#5d7d84");
+        bodyG.addColorStop(0.55, "#8aa5ab");
+        bodyG.addColorStop(1, "#e6e2d2");
+        ctx.fillStyle = bodyG;
+        ctx.beginPath();
+        ctx.moveTo(78, 0);
+        ctx.quadraticCurveTo(40, -24, -34, -18);
+        ctx.quadraticCurveTo(-66, -13, -78, 0);
+        ctx.quadraticCurveTo(-66, 13, -34, 18);
+        ctx.quadraticCurveTo(40, 24, 78, 0);
+        ctx.fill();
+        // Schwanzflosse
+        ctx.fillStyle = "#5d7d84";
+        ctx.beginPath();
+        ctx.moveTo(-72, 0);
+        ctx.quadraticCurveTo(-98, -30, -104, -34);
+        ctx.quadraticCurveTo(-92, 0, -104, 28);
+        ctx.quadraticCurveTo(-96, 20, -72, 0);
+        ctx.fill();
+        // Rueckenflosse
+        ctx.beginPath();
+        ctx.moveTo(14, -18);
+        ctx.quadraticCurveTo(2, -46, -14, -52);
+        ctx.quadraticCurveTo(-12, -30, -22, -16);
+        ctx.closePath(); ctx.fill();
+        // Brustflosse
+        ctx.beginPath();
+        ctx.moveTo(30, 14);
+        ctx.quadraticCurveTo(12, 40, 0, 46);
+        ctx.quadraticCurveTo(20, 26, 40, 18);
+        ctx.fill();
+        // Auge und Maul – freundlich, nicht gruselig
+        ctx.fillStyle = "#173a3e";
+        ctx.beginPath(); ctx.arc(56, -6, 3.4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(23,58,62,0.55)";
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(62, 4, 13, 0.25, 1.25);
         ctx.stroke();
         ctx.restore();
       }
@@ -2046,12 +2363,14 @@
       }
       function draw() {
         drawSea();
+        drawZoneTintAndRocks();
         drawClouds();
         drawRipples();
         drawShark();
         islands.forEach(drawIsland);
         drawRoute();
         fishes.forEach(drawFish);
+        drawStartleShark();
         drawNet();
         drawMovementFx();
         drawBarb();
@@ -2161,7 +2480,7 @@
           list.appendChild(li);
         });
       }
-      function setNetOpen(open) {
+      function setNetOpen(open, scroll) {
         netOpen = open;
         $("netContents").hidden = !open;
         $("netBtn").setAttribute("aria-expanded", open ? "true" : "false");
@@ -2171,7 +2490,7 @@
         if (open) {
           buildNetContents();
           var contents = $("netContents");
-          if (contents.scrollIntoView) {
+          if (scroll !== false && contents.scrollIntoView) {
             contents.scrollIntoView({
               behavior: reduced ? "auto" : "smooth", block: "nearest"
             });
@@ -2211,11 +2530,44 @@
             return;
           }
         }
+        if (state === "playing" && nextChoices.length > 1) {
+          // Am Abzweig entscheidet der Tipp auf die Insel selbst.
+          var bestChoice = null, bestDist = Infinity;
+          nextChoices.forEach(function (isl) {
+            var p = islandPos(isl);
+            var d = Math.hypot(e.clientX - (p.x - camX),
+              (e.clientY - (p.y - isl.r * 0.2)) * 1.25);
+            if (d < bestDist) { bestDist = d; bestChoice = isl; }
+          });
+          if (bestChoice && bestDist < Math.max(110, bestChoice.r * 1.7)) {
+            startHop(bestChoice);
+          } else {
+            showWeatherTag("Tippe auf eine der beiden Inseln.");
+          }
+          return;
+        }
         startHop();
       });
       document.addEventListener("keydown", function (e) {
+        if (state === "playing" && nextChoices.length > 1 &&
+            (e.code === "ArrowUp" || e.code === "ArrowDown")) {
+          e.preventDefault();
+          var sorted = nextChoices.slice().sort(function (a, b) {
+            return a.yFrac - b.yFrac;
+          });
+          startHop(e.code === "ArrowUp" ? sorted[0] : sorted[sorted.length - 1]);
+          return;
+        }
         if (e.code === "Space" || e.code === "Enter") {
-          if (state === "playing") { e.preventDefault(); startHop(); }
+          if (state === "playing") {
+            e.preventDefault();
+            if (nextChoices.length > 1) {
+              var clear = nextChoices.filter(function (i) { return !i.fog; })[0];
+              startHop(clear || nextChoices[0]);
+            } else {
+              startHop();
+            }
+          }
         }
         if (e.code === "Escape") {
           if (state === "paused") resumeGame(); else pauseGame();
