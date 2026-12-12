@@ -97,28 +97,7 @@ textarea:disabled{opacity:.75}
 </style>
 <script src="spielende.js"></script>
 <link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
-<style>
-/* Einklappbare Karten (Vorschau) */
-details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
-details.klapp>summary::-webkit-details-marker{display:none}
-details.klapp>summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;opacity:.75}
-details.klapp[open]>summary::after{content:"\2013"}
-details.klapp>summary h2,details.klapp>summary h3{margin:0}
-details.klapp>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
-details.klapp-karte{border:2px solid rgba(36,56,44,.35);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
-details.klapp-unter{border-top:1px solid rgba(36,56,44,.25);padding:4px 0}
-details.klapp-unter>summary{padding:8px 2px}
-.klapp-hinweis{opacity:.85}
-td,th{overflow-wrap:anywhere}
-@media (max-width:640px){
-  table.klapp-tabelle,table.klapp-tabelle tbody,table.klapp-tabelle tr,table.klapp-tabelle td{display:block;width:100%}
-  table.klapp-tabelle tr.klapp-kopf{display:none}
-  table.klapp-tabelle tr{border-bottom:1px solid rgba(36,56,44,.25);padding:8px 0}
-  table.klapp-tabelle td{border-bottom:none;padding:4px 2px}
-  table.klapp-tabelle td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:2px}
-}
-@media print{details.klapp>summary::after{display:none}}
-</style></head>
+</head>
 <body>
 <style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}</style><p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
 
@@ -266,11 +245,11 @@ function stepEnd(){if(!allDone()||!S.ki)return '';
  <div class="row"><button type="button" class="primary" id="check">Schritt prüfen</button><button type="button" class="ghost" id="copy">Alles kopieren</button></div>
  <div id="checkres" aria-live="polite"></div></section>`}
 
-const about=`<details class="card stack klapp"><summary><h3>Über dieses Lernspiel</h3></summary>
+const about=`<section class="card stack"><h3>Über dieses Lernspiel</h3>
  <p class="muted" style="max-width:68ch">Der Fürsorge-Kompass stammt aus Barbaras Handreichung „Acht Schritte für schwere Tage im Beruf“. Hier wird er mit drei Brillen gelesen. Henderson fragt nach Kraft, Wille und Wissen. Peplau fragt nach Beziehungen und Rollen. Die Arbeitsbedingungen-Brille fragt, was gar kein persönliches Problem ist, sondern eines der Bedingungen. Jede Brille zeigt etwas, und jede übersieht etwas. Die KI-Brille klingt überzeugend und liegt trotzdem oft daneben.</p>
  <p class="muted" style="max-width:68ch">Die Prüfung deines Schritts macht keine KI, sondern eine einfache, offen gezeigte Regel. Auch das gehört zum Lernen: zu sehen, was eine Regel erkennt und was sie übersieht.</p>
  <p class="help">Dieses Spiel ersetzt keine Beratung. Wenn Beschwerden anhalten oder zunehmen: Hausarztpraxis, betriebsärztlicher Dienst, psychotherapeutische Praxis oder Beratungsstelle. Die TelefonSeelsorge ist rund um die Uhr erreichbar unter 0800 1110111 oder 0800 1110222. In akuter Gefahr: 112.</p>
- <p class="muted"><strong>Konzept:</strong> Barbara Magdalena Mayer · Technische Umsetzung mit KI-Unterstützung · Theorien: Henderson V (1966) The Nature of Nursing; Peplau HE (1952) Interpersonal Relations in Nursing · Arbeitsbedingungen nach WHO „Guidelines on mental health at work“ (2022), BAuA „Psychische Belastung“ und Arbeitsschutzgesetz § 5 · Erklärungen in eigenen Worten, in Anlehnung an die Quellen</p></details>`;
+ <p class="muted"><strong>Konzept:</strong> Barbara Magdalena Mayer · Technische Umsetzung mit KI-Unterstützung · Theorien: Henderson V (1966) The Nature of Nursing; Peplau HE (1952) Interpersonal Relations in Nursing · Arbeitsbedingungen nach WHO „Guidelines on mental health at work“ (2022), BAuA „Psychische Belastung“ und Arbeitsschutzgesetz § 5 · Erklärungen in eigenen Worten, in Anlehnung an die Quellen</p></section>`;
 
 function render(){app.innerHTML=`<div class="stack">${stepArea()}${stepSit()}${stepLens()}${stepKI()}${stepEnd()}${about}</div>`}
 
@@ -316,19 +295,5 @@ render();
 <style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="./" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
 <script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
 <script src="https://barbara-magdalena-mayer.github.io/korb.js" defer></script>
-<script>
-(function(){
-  function zielOeffnen(){
-    if(!location.hash) return;
-    var z=document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if(!z) return;
-    var d=z.closest('details'); while(d){d.open=true; d=d.parentElement?d.parentElement.closest('details'):null;}
-    if(z.tagName==='DETAILS') z.open=true;
-  }
-  window.addEventListener('hashchange',zielOeffnen); zielOeffnen();
-  var vorher=[];
-  window.addEventListener('beforeprint',function(){vorher=[];document.querySelectorAll('details').forEach(function(d){vorher.push(d.open);d.open=true;});});
-  window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=vorher[i];});});
-})();
-</script></body>
+</body>
 </html>
