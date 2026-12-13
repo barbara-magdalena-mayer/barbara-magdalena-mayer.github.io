@@ -84,6 +84,18 @@ h1{font:700 clamp(32px,5vw,48px)/1.05 Literata,Georgia,serif;letter-spacing:-.02
 .schatz img{border-radius:8px;border:1px solid var(--edge);background:#fff}
 .slop-bild{margin:16px 0 0}.slop-bild img{display:block;width:100%;max-width:520px;height:auto;border-radius:8px;border:1px solid var(--edge);background:#fff}.slop-bild figcaption{margin-top:6px;font-weight:600}
 @media(max-width:480px){.schatz{grid-template-columns:minmax(0,1fr)}}
+.routebtn{font:700 17px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--pink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin:0 0 12px}
+.routebtn[aria-pressed=true]{background:var(--pink);color:#fff}
+#lernroute,#lernroute-pfad{display:none}#map.route-an #lernroute,#map.route-an #lernroute-pfad{display:inline}
+.rpfad{fill:none;stroke:var(--pink);stroke-width:4;stroke-dasharray:3 13;stroke-linecap:round}
+.boje{cursor:pointer}.boje circle{fill:var(--pink);stroke:var(--card);stroke-width:3}.boje text{font:700 17px "Source Sans 3",sans-serif;fill:#fff}
+.boje.geschafft circle{fill:var(--line)}.boje:focus{outline:none}.boje:focus-visible circle{stroke:var(--ink);stroke-width:4}
+.nebelinsel{cursor:pointer}.nebelinsel .land{fill:var(--sand);stroke:var(--line);stroke-width:2.5;stroke-dasharray:6 6;opacity:.75}
+.nebelinsel .tag{fill:var(--card);stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}.nebelinsel text{font:600 15px "Source Sans 3",sans-serif;fill:var(--ink)}
+.nebelinsel:focus{outline:none}.nebelinsel:focus-visible .land{stroke:var(--pink);stroke-width:4}
+.rlabel{font:700 16px "Source Sans 3",sans-serif;fill:var(--pink)}
+.weiter{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer;margin-top:10px}.weiter input{width:24px;height:24px;accent-color:var(--pink);flex:none}
+.etappen{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}.etappen button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--pink);background:var(--card);color:var(--ink);cursor:pointer}.etappen button[aria-current=true]{background:var(--pink);color:#fff}
 .eigen{display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px;font-weight:600;margin-bottom:8px}
 footer{font-size:14px;color:var(--muted)}
 .treffer{pointer-events:all}
@@ -98,10 +110,11 @@ footer{font-size:14px;color:var(--muted)}
   <nav class="zurueck"><a href="https://barbara-magdalena-mayer.github.io/">← Zur Startseite</a></nav>
   <span class="entwurf">Arbeitsprobe · erste Fassung · wächst mit</span>
   <h1>Meine Ideenlandkarte</h1>
-  <p class="intro">Eine erste, vorläufige Sammlung. Neu ist die Bucht der Beziehung mit Ideen zur Pflege von Menschen mit Demenz. Jede Insel ist eine Idee, die mir in der Pflegebildung begegnet ist und mit der ich mich gerade beschäftige. Manches wird sich noch ändern. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passen könnte. Auf manchen Inseln liegt ein Schatz, und der Kompass oben rechts zeigt nicht nach Norden, sondern zu dir. Boote, Fische und Möwen hüten Geheimnisse, die erst noch entstehen. Die Karte wächst mit.</p>
+  <p class="intro">Eine erste, vorläufige Sammlung. Neu ist die Bucht der Beziehung mit Ideen zur Pflege von Menschen mit Demenz. Jede Insel ist eine Idee, die mir in der Pflegebildung begegnet ist und mit der ich mich gerade beschäftige. Manches wird sich noch ändern. Tipp eine Insel an: Du liest, was die Idee sagt, wie sie im Pflegealltag aussieht, woher sie kommt und welches Lernspiel dazu passen könnte. Auf manchen Inseln liegt ein Schatz, und der Kompass oben rechts zeigt nicht nach Norden, sondern zu dir. Boote, Fische und Möwen hüten Geheimnisse, die erst noch entstehen. Die Karte wächst mit. Neu, erste Fassung: die Lernroute „Didaktik lernen“. Sie führt in acht Bojen von Insel zu Insel, so wie man Unterricht Schritt für Schritt verstehen kann. Inseln, die noch fehlen, liegen im Nebel.</p>
 </div>
 
 <div class="band" style="padding-top:0">
+  <button type="button" class="routebtn" id="routeBtn" aria-pressed="false">⛵ Lernroute „Didaktik lernen“ einblenden</button>
   <div class="mapwrap" id="mapwrap"><svg id="map" viewBox="0 0 1500 1760" role="group" aria-label="Landkarte mit Inseln. Jede Insel öffnet eine Erklärung."></svg></div>
   <p class="wisch">Die Karte lässt sich hin und her schieben.</p>
   <ul class="chips" id="chips" aria-label="Alle Inseln"></ul>
@@ -284,7 +297,7 @@ let svg=`<g class="sea">${waves}`;
 routes.forEach(([a,b])=>{const A=P[a],B=P[b],mx=(A.x+B.x)/2+(A.y-B.y)*.12,my=(A.y+B.y)/2+(B.x-A.x)*.12;svg+=`<path d="M${A.x},${A.y}Q${mx},${my} ${B.x},${B.y}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".5"/>`});
 const deko=(inner,x,y)=>`<g class="deko" data-x="${x}" data-y="${y}" tabindex="0" role="button" aria-label="Geheimnis: hier entsteht etwas"><circle cx="${x}" cy="${y}" r="26" fill="transparent" stroke="none"/><g class="wackel">${inner}</g></g>`;
 // Fisch versetzt (760,640) → (920,690): lag unter der neuen Insel „Die Pflegerolle verstehen" (735,600).
-svg+=deko(boat(790,330,1),790,318)+deko(boat(120,410,.8),120,400)+deko(boat(1110,370,.7),1110,362)+deko(fish(920,690),920,690)+deko(fish(330,450),330,450)+deko(fish(1090,690),1090,690)+deko(gull(520,60)+gull(548,48),536,52)+deko(gull(800,90),800,88);
+svg+=deko(boat(1400,540,1),1400,528)+deko(boat(120,410,.8),120,400)+deko(boat(1200,630,.7),1200,622)+deko(fish(920,690),920,690)+deko(fish(330,450),330,450)+deko(fish(1090,690),1090,690)+deko(gull(520,60)+gull(548,48),536,52)+deko(gull(1010,40),1010,38);
 svg+=`<text x="215" y="400" text-anchor="middle">Reflexion</text><text x="1000" y="740" text-anchor="middle">Meer der Ideen</text><text x="750" y="1055" text-anchor="middle">Bucht der Beziehung · Demenz</text>`;
 // Sichtbarer Nebel um die beiden KI-Inseln: helle, weiche Wolken, hinter den Inseln (Inseln werden danach gezeichnet und liegen darüber)
 const nebel=(cx,cy)=>`<g fill="var(--card)" stroke="none"><ellipse cx="${cx-80}" cy="${cy-35}" rx="110" ry="34" opacity=".38"/><ellipse cx="${cx+80}" cy="${cy+30}" rx="120" ry="38" opacity=".32"/><ellipse cx="${cx}" cy="${cy-80}" rx="100" ry="30" opacity=".42"/><ellipse cx="${cx-60}" cy="${cy+45}" rx="90" ry="30" opacity=".36"/><ellipse cx="${cx+80}" cy="${cy-50}" rx="80" ry="26" opacity=".4"/><ellipse cx="${cx-140}" cy="${cy}" rx="70" ry="28" opacity=".34"/><ellipse cx="${cx+140}" cy="${cy}" rx="70" ry="28" opacity=".34"/></g>`;
@@ -347,6 +360,7 @@ ${o.schatz?`<g class="truhe" transform="translate(${(-o.r*1.25).toFixed(0)} 0)">
  <rect class="tag" x="${-w/2}" y="${o.r*.82-30}" width="${w}" height="50" rx="10"/>
  <text text-anchor="middle" y="${o.r*.82-8}">${esc(o.name)}</text><text class="who" text-anchor="middle" y="${o.r*.82+12}">${esc(o.who)}</text></g>`});
 map.innerHTML=svg;
+
 document.getElementById('chips').innerHTML=[...I.filter(o=>!o.kompass),...I.filter(o=>o.kompass)].map(o=>`<li><button type="button" data-id="${o.id}" aria-pressed="false">${esc(o.name)}</button></li>`).join('');
 const panel=document.getElementById('panel');
 function show(id,scroll){const o=P[id];if(!o)return;
@@ -371,8 +385,60 @@ map.addEventListener('click',e=>{const k=e.target.closest('.deko');if(k){geheimn
 map.addEventListener('keydown',e=>{const k=e.target.closest('.deko');if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();geheimnis(k)}});
 map.addEventListener('keydown',e=>{const g=e.target.closest('.isle');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id,false);zurInselFahren(P[g.dataset.id])}});
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
-const start=(location.hash||'').slice(1);show(P[start]?start:'gibbs',false);
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P[h])show(h,false)});
+// Lernroute „Didaktik lernen“ (13.12.2026): acht Bojen, Nebelinseln für Themen, die noch entstehen.
+// Inhalte liegen als Beiträge in der Didaktischen Werkstatt (Entwicklungsprojekt 01–10).
+const WS=S+'didaktische-werkstatt/';
+const RT=[
+ {n:1,et:'Orientieren',name:'Wie ist Unterricht gebaut?',x:1330,y:205,nebel:true,b:[1250,150],leit:'Woraus besteht eine Unterrichtsstunde?',txt:'Fünf Bausteine: Gegenstand, Lernziel, Lernaktivität, Methode und Ergebnissicherung. Dazu das didaktische Dreieck: Lehrende, Lernende und Gegenstand hängen zusammen. Ändert sich eine Ecke, ändern sich die anderen mit.',weiter:'Ich kann die fünf Bausteine an einer Stunde zeigen.',ws:['01']},
+ {n:2,et:'Modelle als Brillen',name:'Fälle als Lernanlass',x:1330,y:375,nebel:true,b:[1250,330],leit:'Wie wird eine Situation aus dem Berufsalltag zum Lernanlass?',txt:'Fallorientierter Unterricht geht von Situationen aus dem Beruf aus. Didaktische Modelle helfen, einen Fall zu befragen, zum Beispiel die Didaktische Analyse (Klafki) oder das Berliner Modell (Heimann, Otto und Schulz).',weiter:'Ich kann erklären, warum ein Fall ein guter Lernanlass sein kann.',ws:['04']},
+ {n:3,et:'Ziele und Planung',name:'Lernziele in Stufen',insel:'bloom',x:615,y:165,b:[522,96],leit:'Was sollen Lernende am Ende können?',txt:'Lernziele lassen sich in Stufen ordnen, vom Erinnern bis zum Erschaffen. Operatoren wie „nennen“, „erklären“ oder „begründen“ zeigen, auf welcher Stufe eine Aufgabe liegt. Hier kannst du auch einsteigen, wenn du gleich praktisch werden willst.',weiter:'Ich kann ein Lernziel mit passendem Operator formulieren.',ws:['02']},
+ {n:4,et:'Ziele und Planung',name:'Ziel, Methode, Auftrag',x:775,y:105,nebel:true,top:true,b:[892,44],leit:'Passen Lernziel, Methode und Arbeitsauftrag zusammen?',txt:'Wer als Ziel „begründen“ hat, lässt im Auftrag auch begründen und schaut am Ende auf die Begründung. Dieser Gedanke heißt Constructive Alignment (Biggs 1996).',weiter:'Ziel, Auftrag und Sicherung meiner Stunde passen zusammen.',ws:['03']},
+ {n:5,et:'Ziele und Planung',name:'Wer lernt hier?',insel:'optimum',x:610,y:440,b:[748,412],leit:'Was bringen die Lernenden schon mit?',txt:'Unterricht beginnt bei dem, was Lernende schon wissen und können. Lernen am Optimum fragt: Was ist das Beste, was jemand jetzt schon kann? Von dort aus geht es weiter.',weiter:'Ich weiß, wie ich Vorwissen zu Beginn sichtbar machen kann.',ws:['05']},
+ {n:6,et:'Unterricht führen',name:'Gespräch und Sicherung',x:492,y:262,nebel:true,b:[440,224],leit:'Wie halte ich im Unterricht den Faden in der Hand?',txt:'Fragen und Impulse öffnen das Denken. Ein Erwartungshorizont hält fest, welche Antworten du erwartest und wie du mit anderen Antworten umgehst. Am Ende wird gesichert, was gelernt wurde.',weiter:'Ich habe für jede Phase eine Frage oder einen Auftrag und weiß, wie ich am Ende sichere.',ws:['06','07','08']},
+ {n:7,et:'Beobachten und nachdenken',name:'Nachdenken nach der Stunde',insel:'gibbs',x:345,y:318,b:[296,236],leit:'Was ist passiert, und was lerne ich daraus?',txt:'Die Inseln der Reflexion helfen beim Nachdenken: Reflektierendes Denken, Lernzyklus und Reflexionszyklus. Unsicherheit gehört zum Beruf dazu und ist kein Fehler.',weiter:'Ich kann sagen, was ich beim nächsten Mal anders plane.',ws:['09']},
+ {n:8,et:'Zurück zur Planung',name:'Die nächste Stunde planen',insel:'bloom',x:615,y:165,b:[466,124],leit:'Wie fließt das Nachdenken in die nächste Planung?',txt:'Mit dem, was du beim Nachdenken gemerkt hast, planst du die nächste Stunde selbst. Die Route beginnt wieder bei den Lernzielen.',weiter:'Ich habe eine Stunde eigenständig geplant.',ws:['10']}];
+const WSN={'01':'Wie ist Unterricht eigentlich konstruiert?','02':'Lernziele und Lernzieltaxonomien','03':'Zusammenhang zwischen Lernziel, Methode und Arbeitsauftrag','04':'Fallorientierung in der beruflichen Bildung','05':'Vorwissen aktivieren und Lernvoraussetzungen erkennen','06':'Unterrichtsgespräche professionell gestalten','07':'Erwartungshorizonte und Umgang mit Lernendenantworten','08':'Ergebnissicherung und Unterrichtsabschluss','09':'Professionelles Handeln unter Unsicherheit','10':'Eigenständige Unterrichtsplanung'};
+const RKEY='lernroute-didaktik-v1';let RD={};try{RD=JSON.parse(localStorage.getItem(RKEY)||'{}')||{}}catch(e){}
+const rsave=()=>{try{localStorage.setItem(RKEY,JSON.stringify(RD))}catch(e){}};
+const Q=(a,c,b)=>`M${a[0]},${a[1]}Q${c[0]},${c[1]} ${b[0]},${b[1]}`;
+const pt=i=>[RT[i].x,RT[i].y];
+function routePfad(){let h='<g id="lernroute-pfad">';
+ const nf=(cx,cy)=>`<g fill="var(--card)" stroke="none"><ellipse cx="${cx-46}" cy="${cy-20}" rx="62" ry="18" opacity=".45"/><ellipse cx="${cx+44}" cy="${cy+16}" rx="64" ry="20" opacity=".4"/><ellipse cx="${cx-24}" cy="${cy-42}" rx="48" ry="14" opacity=".45"/></g>`;
+ [[0,[1385,290],1],[1,[1000,330],2],[2,[700,60],3],[3,[800,300],4],[4,[520,380],5],[5,[420,300],6]].forEach(([i,c,j])=>h+=`<path class="rpfad" d="${Q(pt(i),c,pt(j))}"/>`);
+ h+=`<path class="rpfad" d="${Q(pt(6),[430,90],pt(2))}" style="stroke-dasharray:1 9;opacity:.85"/>`;
+ h+=`<text class="rlabel" x="1330" y="122" text-anchor="middle">Start: Didaktik lernen</text>`;
+ return h+'</g>'}
+function routeSvg(){let h='<g id="lernroute">';
+ const nf=(cx,cy)=>`<g fill="var(--card)" stroke="none"><ellipse cx="${cx-46}" cy="${cy-20}" rx="62" ry="18" opacity=".45"/><ellipse cx="${cx+44}" cy="${cy+16}" rx="64" ry="20" opacity=".4"/><ellipse cx="${cx-24}" cy="${cy-42}" rx="48" ry="14" opacity=".45"/></g>`;
+ RT.filter(r=>r.nebel).forEach(r=>{const w=r.name.length*8+28,ty=r.top?r.y-76:r.y+36;
+  h+=nf(r.x,r.y)+`<g class="nebelinsel" tabindex="0" role="button" data-boje="${r.n}" aria-label="Nebelinsel ${esc(r.name)}: hier entsteht etwas"><path class="land" d="M${r.x-44},${r.y}q4,-30 40,-32q38,-4 50,22q8,24 -24,36q-36,10 -56,-6q-14,-8 -10,-20z"/>
+  <rect class="tag" x="${r.x-w/2}" y="${ty}" width="${w}" height="34" rx="9"/><text x="${r.x}" y="${ty+23}" text-anchor="middle">${esc(r.name)}</text></g>`});
+ RT.forEach(r=>{h+=`<g class="boje${RD[r.n]?' geschafft':''}" tabindex="0" role="button" data-boje="${r.n}" aria-label="Boje ${r.n}: ${esc(r.name)}${RD[r.n]?', geschafft':''}"><circle cx="${r.b[0]}" cy="${r.b[1]}" r="17"/><text x="${r.b[0]}" y="${r.b[1]+6}" text-anchor="middle">${r.n}</text></g>`});
+ return h+'</g>'}
+map.insertAdjacentHTML('beforeend',routeSvg());{const t=document.createElementNS('http://www.w3.org/2000/svg','g');t.innerHTML=routePfad();map.insertBefore(t.firstChild,map.querySelector('.isle'))}
+const routeBtn=document.getElementById('routeBtn');
+function routeAn(on){map.classList.toggle('route-an',on);routeBtn.setAttribute('aria-pressed',on);routeBtn.textContent=on?'⛵ Lernroute ausblenden':'⛵ Lernroute „Didaktik lernen“ einblenden'}
+function boje(n,scroll){const r=RT.find(x=>x.n===+n);if(!r)return;routeAn(true);
+ document.querySelectorAll('.isle').forEach(g=>g.classList.toggle('on',g.dataset.id===r.insel));
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed','false'));
+ const insel=r.insel?P[r.insel]:null;
+ panel.innerHTML=`<div><span class="eigen">Lernroute „Didaktik lernen“ · Boje ${r.n} von 8</span><h2>${esc(r.name)}</h2><p class="von">Etappe: ${esc(r.et)}</p>
+ <p><b>${esc(r.leit)}</b></p><p>${esc(r.txt)}</p>
+ <label class="weiter"><input type="checkbox" id="rweiter" ${RD[r.n]?'checked':''}> Weiter, wenn … ${esc(r.weiter)}</label>
+ <ul class="etappen" aria-label="Alle Bojen">${RT.map(x=>`<li><button type="button" data-boje="${x.n}" aria-current="${x.n===r.n}">${x.n}${RD[x.n]?' ✓':''}</button></li>`).join('')}</ul></div>
+ <div>${r.nebel?`<div class="bsp"><h3>Nebelinsel</h3><p style="margin:0">✨ Hier entsteht etwas. Diese Insel gibt es noch nicht. Sie taucht aus dem Nebel auf, sobald der Beitrag dazu fertig ist.</p></div>`:''}
+ ${insel?`<h3>Die Insel dazu</h3><div class="links"><a href="#${insel.id}" data-insel="${insel.id}">${esc(insel.name)}</a>${r.n===7?'<a href="#dewey" data-insel="dewey">Reflektierendes Denken</a><a href="#kolb" data-insel="kolb">Lernzyklus</a>':''}</div>`:''}
+ <h3>Beitrag in der Didaktischen Werkstatt</h3><div class="links">${r.ws.map(k=>`<a href="${WS}#modul-${k}">${k} · ${esc(WSN[k])}</a>`).join('')}</div>
+ <p class="meta">Die Beiträge sind in Entwicklung. Deine Häkchen bleiben nur in diesem Browser auf diesem Gerät.<br>${r.n<8?`Nächste Boje: ${RT[r.n].n} · ${esc(RT[r.n].name)}`:'Danach beginnt die Route wieder bei Boje 3.'}</p></div>`;
+ try{history.replaceState(null,'','#boje-'+r.n)}catch(e){}
+ if(scroll)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+routeBtn.addEventListener('click',()=>{const on=!map.classList.contains('route-an');routeAn(on);if(on)boje(1,false)});
+map.addEventListener('click',e=>{const b=e.target.closest('[data-boje]');if(b){e.stopPropagation();boje(b.dataset.boje,true)}},true);
+map.addEventListener('keydown',e=>{const b=e.target.closest('[data-boje]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();boje(b.dataset.boje,true)}},true);
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-boje]');if(b){boje(b.dataset.boje,false);return}const a=e.target.closest('[data-insel]');if(a){e.preventDefault();show(a.dataset.insel,true)}});
+panel.addEventListener('change',e=>{if(e.target.id==='rweiter'){const n=+location.hash.replace('#boje-','')||1;RD[n]=e.target.checked;rsave();const g=map.querySelector(`.boje[data-boje="${n}"]`);if(g)g.classList.toggle('geschafft',e.target.checked);panel.querySelectorAll(`.etappen [data-boje="${n}"]`).forEach(x=>x.textContent=n+(e.target.checked?' ✓':''))}});
+const start=(location.hash||'').slice(1);if(/^boje-\d$/.test(start))boje(start.slice(5),false);else if(start==='route')boje(1,false);else show(P[start]?start:'gibbs',false);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^boje-\d$/.test(h))boje(h.slice(5),false);else if(P[h])show(h,false)});
 }
 </script>
 
