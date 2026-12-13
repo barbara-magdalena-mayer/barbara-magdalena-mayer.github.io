@@ -91,6 +91,7 @@ textarea{display:block;width:100%;min-height:80px;resize:vertical;border:1px sol
 .mysit{background:var(--surface);border-left:4px solid var(--coral);border-radius:8px;padding:8px 12px;font-size:15px;white-space:pre-wrap}
 .fb.lese{background:var(--surface)}
 .msg{color:var(--coral-ink);font-size:15px;min-height:1em}
+.sitfb{font-size:15px}.sitfb p{margin:0}.sitfb ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}.sitfb li{color:var(--muted)}.sitfb li.done{color:var(--good);font-weight:700}
 #app label{display:block;font-weight:700;margin-top:4px}
 .hint{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -202,6 +203,12 @@ const A=()=>AREAS.find(a=>a.id===S.area);
 const words=s=>s.trim().split(/\s+/).filter(Boolean);
 const looksText=s=>{const w=words(s);if(w.length<4)return false;const ok=w.filter(x=>/[aeiouäöü]/i.test(x)&&x.length<=18).length;return ok/w.length>=.7};
 const sitOk=()=>S.sit.trim().length>=40&&looksText(S.sit);
+function sitFeedback(){const t=S.sit.trim(),real=looksText(t),long=t.length>=40;
+ const list=`<ul><li class="${real?'done':''}">${real?'✓':'○'} Echte Wörter mit Leerzeichen dazwischen</li><li class="${long&&real?'done':''}">${long&&real?'✓':'○'} Zwei, drei Sätze lang</li></ul>`;
+ if(sitOk())return `<div class="fb ok sitfb" id="sitfb" aria-live="polite"><p><strong>✓ Genug geschrieben – die Brillen sind offen.</strong> Weiter zu Schritt 3: Setz die Brillen auf.</p>${list}</div>`;
+ if(t.length>=20&&!real)return `<div class="fb no sitfb" id="sitfb" aria-live="polite"><p><strong>Das sieht nach Buchstabensalat aus – das zählt nicht.</strong> Schreib zwei, drei echte Sätze mit Wörtern und Leerzeichen: Was ist passiert? Was hast du gemacht? Wie ging es dir danach?</p>${list}</div>`;
+ if(real&&t.length>=20)return `<div class="fb sitfb" id="sitfb" aria-live="polite" style="background:var(--sunk)"><p><strong>Guter Anfang – noch ein Satz,</strong> dann öffnen sich die Brillen.</p>${list}</div>`;
+ return `<div class="fb sitfb" id="sitfb" aria-live="polite" style="background:var(--sunk)"><p><strong>Die Brillen öffnen sich nach zwei, drei echten Sätzen.</strong> Schreib mit Wörtern und Leerzeichen: Was ist passiert? Was hast du gemacht?</p>${list}</div>`}
 const ownOk=k=>S.l[k].own.trim().length>=20&&looksText(S.l[k].own);
 function deutungFehler(t){const f=[];if(t.trim().length<40||words(t).length<8)f.push('sie ist noch zu kurz (mindestens ein paar ganze Sätze)');if(!/weil/i.test(t))f.push('das „weil“ fehlt, die Begründung ist der Kern');if(!/[.!?]/.test(t))f.push('ein Satzzeichen am Satzende fehlt');if(!looksText(t))f.push('das sieht aus wie Buchstabensalat, schreib echte Wörter');return f}
 const allDone=()=>ORDER.every(k=>S.l[k].s3);
@@ -224,7 +231,7 @@ function stepArea(){return `<section class="card stack"><span class="label">Schr
 function stepSit(){const a=A();if(!a)return '';return `<section class="card stack"><span class="label">Schritt 2 von 5</span><h2>Eine Situation aus deiner Woche</h2>
  <p class="q">${esc(a.sit)}</p><p class="muted">Beschreib sie so, wie sie war. Was ist passiert? Was hast du gemacht? Wie ging es dir danach? Ein paar Sätze reichen. Ohne eine echte Situation können die Brillen nichts sehen.</p>
  <label for="sit" class="label">Meine Situation</label><textarea id="sit" data-f="sit" style="min-height:120px">${esc(S.sit)}</textarea>
- ${sitOk()?'':'<p class="muted">Die Brillen öffnen sich, wenn du ein paar Sätze geschrieben hast.</p>'}</section>`}
+ ${sitFeedback()}</section>`}
 
 function lensPanel(k){const L=LENS[k],x=S.l[k],a=A();
  let h=`<div class="lensbox" style="background:${L.bg}"><span class="lname" style="color:${L.col}">${L.name}-Brille</span><p class="q">${esc(L.frage)}</p>
@@ -303,7 +310,7 @@ const msg=(id,t)=>{const m=document.getElementById(id);if(m)m.textContent=t};
 const keep=(fn)=>{const y=window.scrollY;fn();save();render();window.scrollTo(0,y)};
 
 document.addEventListener('input',e=>{const t=e.target;if(!app.contains(t))return;
- if(t.dataset.f){const was=sitOk();S[t.dataset.f]=t.value;save();if(t.dataset.f==='sit'&&was!==sitOk()){const p=t.selectionStart;keep(()=>{});const n=document.getElementById('sit');n.focus();n.setSelectionRange(p,p)}return}
+ if(t.dataset.f){const was=sitOk();S[t.dataset.f]=t.value;save();if(t.dataset.f==='sit'){if(was!==sitOk()){const p=t.selectionStart;keep(()=>{});const n=document.getElementById('sit');n.focus();n.setSelectionRange(p,p)}else{const f=document.getElementById('sitfb');if(f)f.outerHTML=sitFeedback()}}return}
  if(t.dataset.own){const k=t.dataset.own,was=ownOk(k);S.l[k].own=t.value;save();if(was!==ownOk(k)){const p=t.selectionStart;keep(()=>{});const n=document.getElementById(t.id);n.focus();n.setSelectionRange(p,p)}return}
  if(t.dataset.verm)S.l[t.dataset.verm].verm=t.value;
  if(t.dataset.and)S.l[t.dataset.and].anders=t.value;
