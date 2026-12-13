@@ -72,7 +72,12 @@ textarea{display:block;width:100%;min-height:80px;resize:vertical;border:1px sol
 .cmp th,.cmp td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}
 .cmp th{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .help{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
-@media(max-width:860px){.grid{grid-template-columns:1fr}.glasses{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.glasses{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gbtn[data-l="n"]{border-style:dashed;color:var(--muted)}
+.gbtn[data-l="n"][aria-pressed="true"]{background:var(--sunk);color:var(--fg)}
+.lensbox.n{background:var(--sunk)}.lensbox.n .lname{color:var(--muted)}
+.progress{display:flex;flex-wrap:wrap;gap:6px}.progress span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--surface)}.progress span.done{background:var(--good-bg);border-color:var(--good)}
+@media(max-width:560px){.glasses{grid-template-columns:repeat(2,minmax(0,1fr))}}}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 .areas-big{display:flex;flex-direction:column;gap:8px}
 .area{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--surface);border:2px solid var(--line);padding:12px 14px;border-radius:14px;min-height:44px}
@@ -189,13 +194,16 @@ const KI={
 const ERR={passt:'Passt so',quelle:'Erfindet eine Quelle',diagnose:'Stellt eine Diagnose',struktur:'Macht Strukturelles zu meinem Problem'};
 const ORDER=['h','p','a'];
 
-const fresh=()=>({area:null,sit:'',lens:'h',l:{h:{own:'',verm:'',s2:false,anders:'',gr:'',s3:false},p:{own:'',verm:'',s2:false,anders:'',gr:'',s3:false},a:{own:'',verm:'',s2:false,anders:'',gr:'',s3:false}},ki:null,best:null,bw:'',nicht:'',step:''});
+const fresh=()=>({area:null,sit:'',lens:'h',l:{h:{own:'',verm:'',s2:false,anders:'',gr:'',s3:false},p:{own:'',verm:'',s2:false,anders:'',gr:'',s3:false},a:{own:'',verm:'',s2:false,anders:'',gr:'',s3:false}},ki:null,best:null,bw:'',nicht:'',step:'',kamera:null});
 let S=fresh();try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.l)S=Object.assign(fresh(),r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const app=document.getElementById('app');
 const A=()=>AREAS.find(a=>a.id===S.area);
-const sitOk=()=>S.sit.trim().length>=40;
-const ownOk=k=>S.l[k].own.trim().length>=20;
+const words=s=>s.trim().split(/\s+/).filter(Boolean);
+const looksText=s=>{const w=words(s);if(w.length<4)return false;const ok=w.filter(x=>/[aeiouäöü]/i.test(x)&&x.length<=18).length;return ok/w.length>=.7};
+const sitOk=()=>S.sit.trim().length>=40&&looksText(S.sit);
+const ownOk=k=>S.l[k].own.trim().length>=20&&looksText(S.l[k].own);
+function deutungFehler(t){const f=[];if(t.trim().length<40||words(t).length<8)f.push('sie ist noch zu kurz (mindestens ein paar ganze Sätze)');if(!/weil/i.test(t))f.push('das „weil“ fehlt, die Begründung ist der Kern');if(!/[.!?]/.test(t))f.push('ein Satzzeichen am Satzende fehlt');if(!looksText(t))f.push('das sieht aus wie Buchstabensalat, schreib echte Wörter');return f}
 const allDone=()=>ORDER.every(k=>S.l[k].s3);
 
 function compass(){const C=250,R=150,a=A(),lc=S.area&&sitOk()?LENS[S.lens].col:'var(--navy)';
@@ -229,10 +237,11 @@ function lensPanel(k){const L=LENS[k],x=S.l[k],a=A();
  <label for="verm_${k}">Deine Deutung<span class="hint">„Ich vermute, dass …, weil …“ Nutze die Begriffe der Brille.</span></label>
  <textarea id="verm_${k}" data-verm="${k}" ${x.s2?'disabled':''}>${esc(x.verm)}</textarea>`;
  if(!x.s2)return h+`<div class="row"><button type="button" class="primary" data-s2="${k}">Deutung abgeben</button></div><p class="msg" id="m2"></p></div></div>`;
- h+=`<div class="fb lese"><b>Was diese Brille hier oft zeigt</b><br>${esc(L.zeigt[a.id])}</div>
+ h+=`<div class="fb ok"><b>Deutung steht ✓</b> Weiter geht es gleich hier: erst schauen, was diese Brille oft zeigt, dann Ebene 3, ihre Grenze.</div>
+ <div class="fb lese"><b>Was diese Brille hier oft zeigt</b><br>${esc(L.zeigt[a.id])}</div>
  <label for="and_${k}">Was ist bei dir anders? Was stimmt für dich, was nicht?</label><textarea id="and_${k}" data-and="${k}">${esc(x.anders)}</textarea></div>
  <div class="lv"><span class="label">Ebene 3 · Wo hört die Brille auf?</span>
- <p class="q">Was sieht die ${L.name}-Brille in deiner Situation nicht?</p>
+ <p class="q" id="ebene3_${k}">Was sieht die ${L.name}-Brille in deiner Situation nicht?</p>
  <textarea id="gr_${k}" data-gr="${k}" aria-label="Was die Brille nicht sieht" ${x.s3?'disabled':''}>${esc(x.gr)}</textarea>`;
  if(!x.s3)return h+`<div class="row"><button type="button" class="primary" data-s3="${k}">Grenze benennen</button></div><p class="msg" id="m3"></p></div></div>`;
  h+=`<div class="fb lese"><b>Eine mögliche Antwort</b><br>${esc(L.grenze)}</div></div>`;
@@ -240,10 +249,18 @@ function lensPanel(k){const L=LENS[k],x=S.l[k],a=A();
  h+=`<div class="row">${next?`<button type="button" class="primary" data-lens="${next}">Jetzt die ${LENS[next].name}-Brille aufsetzen</button>`:'<a class="primary" href="#schritt4" style="text-decoration:none">Weiter zur KI-Brille</a>'}</div>`;
  return h+'</div>'}
 
+function keineBrille(){const next=ORDER.find(o=>!S.l[o].s3)||'h';
+ return `<div class="lensbox n"><span class="lname">Keine Brille · der vorschnelle Berater</span>
+ <p class="q">„Das ist doch klar: Du musst dich einfach mehr zusammenreißen und positiver denken. Problem gelöst.“</p>
+ <p>So klingt es ohne Brille: schnell, sicher und ohne hinzuschauen. Der falsche Berater deutet sofort, fragt nichts nach und macht aus allem dein persönliches Problem. Merkst du, wie wenig das mit deiner Situation zu tun hat?</p>
+ <p><b>Prüf es selbst:</b> Kann man das beobachten wie mit einer Kamera, oder ist es eine Deutung? „Zusammenreißen“ und „positiver denken“ kann keine Kamera filmen. Es ist eine Deutung, und zwar eine ungeprüfte.</p>
+ <p class="muted">Ohne Brille bleibt man bei der ersten Erklärung stehen. Mit Brille schaust du genauer hin. Du kannst jederzeit wechseln, nichts geht verloren.</p>
+ <div class="row"><button type="button" class="primary" data-lens="${next}">Doch eine Brille aufsetzen: ${LENS[next].name}</button></div></div>`}
 function stepLens(){if(!A()||!sitOk())return '';return `<section class="card stack"><span class="label">Schritt 3 von 5</span><h2>Setz die Brillen auf</h2>
- <p class="muted">Jede Brille hat drei Ebenen: verstehen, auf deine Situation schauen, Grenzen sehen. Setz alle drei Brillen auf, in deiner Reihenfolge.</p>
- <div class="glasses" role="group" aria-label="Brille wählen">${ORDER.map(k=>`<button type="button" class="gbtn" data-lens="${k}" aria-pressed="${S.lens===k}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><circle cx="43" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><path d="M25 11 Q29 7 33 11" fill="none" stroke="${LENS[k].col}" stroke-width="2.5"/></svg><span>${LENS[k].name}${S.l[k].s3?' ✓':''}</span></button>`).join('')}</div>
- ${lensPanel(S.lens)}</section>`}
+ <p class="muted">Jede Brille hat drei Ebenen: verstehen, auf deine Situation schauen, Grenzen sehen. Setz alle drei Brillen auf, in deiner Reihenfolge. Oder probier erst „Keine Brille“ und hör dem vorschnellen Berater zu.</p>
+ <div class="progress" aria-label="Fortschritt">${ORDER.map(k=>`<span class="${S.l[k].s3?'done':''}">${LENS[k].name} ${S.l[k].s3?'✓ fertig':S.l[k].s2?'· Ebene 3 offen':ownOk(k)?'· Ebene 2 offen':'· offen'}</span>`).join('')}</div>
+ <div class="glasses" role="group" aria-label="Brille wählen">${ORDER.map(k=>`<button type="button" class="gbtn" data-lens="${k}" aria-pressed="${S.lens===k}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><circle cx="43" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><path d="M25 11 Q29 7 33 11" fill="none" stroke="${LENS[k].col}" stroke-width="2.5"/></svg><span>${LENS[k].name}${S.l[k].s3?' ✓':''}</span></button>`).join('')}<button type="button" class="gbtn" data-lens="n" aria-pressed="${S.lens==='n'}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="43" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M8 20 L50 4" stroke="currentColor" stroke-width="2.5"/></svg><span>Keine Brille</span></button></div>
+ ${S.lens==='n'?keineBrille():lensPanel(S.lens)}</section>`}
 
 function stepKI(){if(!allDone())return '';const k=KI[S.area],ans=S.ki;
  return `<section class="card stack" id="schritt4"><span class="label">Schritt 4 von 5</span><h2>Die KI-Brille: Stimmt, was sie sagt?</h2>
@@ -254,6 +271,10 @@ function stepKI(){if(!allDone())return '';const k=KI[S.area],ans=S.ki;
 
 function stepEnd(){if(!allDone()||!S.ki)return '';
  return `<section class="card stack"><span class="label">Schritt 5 von 5</span><h2>Was hast du gesehen?</h2>
+ <p class="q">Zum Schluss eine Prüffrage an deine eigenen Deutungen: Kann man das beobachten wie mit einer Kamera, oder ist es eine Deutung?</p>
+ <p class="muted">Eine Kamera filmt nur, was man sehen und hören kann: wer da war, was gesagt wurde, wie lange es dauerte. Alles andere, Gründe, Gefühle, Absichten, ist Deutung. Deutungen sind nicht falsch, aber sie sind Vermutungen. Sie werden besser, wenn man sie als solche erkennt und prüft.</p>
+ <div class="row">${[['kamera','Beobachtbar wie mit einer Kamera'],['deutung','Eine Deutung'],['beides','Beides vermischt']].map(([v,t])=>`<button type="button" class="chip" data-kamera="${v}" aria-pressed="${S.kamera===v}">${t}</button>`).join('')}</div>
+ ${S.kamera?`<div class="fb lese">${S.kamera==='kamera'?'Schau noch einmal in deine Deutungen: Steht da ein „weil“? Dann steckt eine Begründung darin, und die kann keine Kamera filmen. Das ist kein Fehler, nur gut zu wissen.':S.kamera==='deutung'?'Genau. Deine Deutungen sind Vermutungen mit Begründung. Du kannst sie prüfen: Woran würdest du merken, ob sie stimmt? Was würde dagegen sprechen?':'Das ist der ehrlichste Blick: Beobachtung und Deutung stehen fast immer nebeneinander. Hilfreich ist, sie zu trennen: Was war zu sehen? Und was habe ich daraus geschlossen?'}</div>`:''}
  <div class="three">${ORDER.map(k=>`<div style="background:${LENS[k].bg}"><b style="color:${LENS[k].col}">${LENS[k].name}</b><p>${esc(S.l[k].verm)}</p><p class="muted"><i>Sieht nicht:</i> ${esc(S.l[k].gr)}</p></div>`).join('')}</div>
  <p class="q">Welche Brille hat dir am meisten gezeigt?</p>
  <div class="row">${ORDER.map(k=>`<button type="button" class="chip" data-best="${k}" aria-pressed="${S.best===k}">${LENS[k].name}</button>`).join('')}<button type="button" class="chip" data-best="alle" aria-pressed="${S.best==='alle'}">Erst alle zusammen</button></div>
@@ -276,7 +297,7 @@ function render(){app.innerHTML=`<div class="stack">${stepArea()}${stepSit()}${s
 
 function summary(){const a=A();if(!a)return '';const o=[`Fürsorge-Kompass – Bereich: ${a.name}`,'',`Meine Situation: ${S.sit}`,''];
  ORDER.forEach(k=>{const x=S.l[k];o.push(`${LENS[k].name}-Brille: ${x.verm}`);if(x.anders)o.push(`Bei mir anders: ${x.anders}`);o.push(`Sieht nicht: ${x.gr}`,'')});
- if(S.best)o.push(`Am meisten gezeigt: ${S.best==='alle'?'alle zusammen':LENS[S.best].name} – ${S.bw}`);if(S.nicht)o.push(`Nicht mein persönliches Problem: ${S.nicht}`);if(S.step)o.push(`Mein Schritt: ${S.step}`);return o.join('\n')}
+ if(S.kamera)o.push(`Kamera oder Deutung: ${{kamera:'beobachtbar wie mit einer Kamera',deutung:'eine Deutung',beides:'beides vermischt'}[S.kamera]}`);if(S.best)o.push(`Am meisten gezeigt: ${S.best==='alle'?'alle zusammen':LENS[S.best].name} – ${S.bw}`);if(S.nicht)o.push(`Nicht mein persönliches Problem: ${S.nicht}`);if(S.step)o.push(`Mein Schritt: ${S.step}`);return o.join('\n')}
 
 const msg=(id,t)=>{const m=document.getElementById(id);if(m)m.textContent=t};
 const keep=(fn)=>{const y=window.scrollY;fn();save();render();window.scrollTo(0,y)};
@@ -291,9 +312,10 @@ document.addEventListener('input',e=>{const t=e.target;if(!app.contains(t))retur
 app.addEventListener('click',async e=>{const b=e.target.closest('button,[data-area]');if(!b||b.disabled)return;
  if(b.dataset.area)return keep(()=>{if(S.area!==b.dataset.area){const keepSit=S.sit;S=Object.assign(fresh(),{area:b.dataset.area,sit:S.area?'':keepSit})}});
  if(b.dataset.lens)return keep(()=>S.lens=b.dataset.lens);
- if(b.dataset.s2){const x=S.l[b.dataset.s2];if(x.verm.trim().length<40||!/weil/i.test(x.verm))return msg('m2','Schreib deine Deutung in ganzen Sätzen mit „weil“. Die Begründung ist der Kern.');return keep(()=>x.s2=true)}
- if(b.dataset.s3){const x=S.l[b.dataset.s3];if(x.gr.trim().length<25)return msg('m3','Schreib ein, zwei Sätze. Was bleibt mit dieser Brille im Dunkeln?');return keep(()=>x.s3=true)}
+ if(b.dataset.s2){const k=b.dataset.s2,x=S.l[k],f=deutungFehler(x.verm);if(f.length)return msg('m2','Fast. Deine Deutung geht noch nicht weiter, weil '+f.join(' und ')+'. Beispiel: „Ich vermute, dass …, weil …“');keep(()=>x.s2=true);const z=document.getElementById('ebene3_'+k);if(z)z.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(b.dataset.s3){const x=S.l[b.dataset.s3];if(x.gr.trim().length<25||!looksText(x.gr))return msg('m3','Schreib ein, zwei ganze Sätze mit echten Wörtern. Was bleibt mit dieser Brille im Dunkeln?');return keep(()=>x.s3=true)}
  if(b.dataset.ki)return keep(()=>S.ki=b.dataset.ki);
+ if(b.dataset.kamera)return keep(()=>S.kamera=b.dataset.kamera);
  if(b.dataset.best)return keep(()=>S.best=b.dataset.best);
  if(b.dataset.take){const v=LENS[b.dataset.take].schritt[S.area];S.step=v;save();const m=document.getElementById('mystep');m.value=v;m.focus();document.getElementById('checkres').innerHTML='<p class="muted">Übernommen. Mach ihn zu deinem: Wann genau, mit wem, wie lange?</p>';return}
  if(b.id==='copy'){try{await navigator.clipboard.writeText(summary());b.textContent='Kopiert'}catch(err){b.textContent='Bitte markieren und kopieren'}return}
