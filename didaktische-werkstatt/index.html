@@ -57,6 +57,18 @@ details.regal[open] summary .plus{background:var(--rose-zart);color:var(--rose-t
 .modul p{margin:0;color:var(--muted)}
 .karte{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:24px 22px;margin-top:26px}
 a{color:var(--salbei-tief)}
+
+details.regal.nebel,.modul.nebel{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--karte) 35%,#eef0ea 75%,var(--rose-zart))}
+details.regal.nebel::after,.modul.nebel::after{content:"";position:absolute;inset:auto -12% -34% -12%;height:72%;pointer-events:none;border-radius:50%;filter:blur(20px);background:radial-gradient(ellipse at center,rgba(246,234,237,.9),rgba(230,236,226,.55) 55%,rgba(246,234,237,0) 78%)}
+details.regal.nebel summary,details.regal.nebel .regal-inhalt,.modul.nebel>*{position:relative;z-index:1}
+details.regal.nebel .regal-inhalt p,details.regal.nebel .faecher{opacity:.78}
+.nebel-zeichen{margin-left:auto;flex:none;font-family:var(--schrift);font-size:1.3rem;line-height:1;color:var(--rose-tief);background:rgba(253,252,249,.75);border:1px dashed var(--rose);border-radius:999px;padding:3px 13px 6px}
+details.regal.nebel summary .plus{margin-left:0}
+.faecher li.nebel{background:linear-gradient(150deg,rgba(253,252,249,.6),var(--rose-zart));opacity:.85}
+details.regal.klar,.modul.klar{border-color:var(--salbei);box-shadow:0 4px 16px rgba(109,133,112,.10)}
+.etikett.klar-da{background:var(--salbei-zart);color:var(--salbei-tief)}
+@media(max-width:420px){.nebel-zeichen{font-size:1.12rem;padding:2px 9px 5px}details.regal summary{gap:8px;padding:14px 14px}}
+@media print{details.regal.nebel::after,.modul.nebel::after{display:none}}
 @media print{details.regal .regal-inhalt{display:block}}
 .routelink{display:inline-block;margin-top:6px;font-weight:600;font-size:.95rem}
 .routelink.gross{font-size:1.05rem}
@@ -68,75 +80,75 @@ a{color:var(--salbei-tief)}
   <p class="schriftzug">Unterricht verstehen, gestalten, reflektieren</p>
   <h1>Didaktische Werkstatt</h1>
   <p>Dieser Bereich beschäftigt sich mit den wissenschaftlichen Grundlagen und der praktischen Gestaltung von Unterricht und Bildungsprozessen. Die Regale beginnen leer, wie ein Bildungsregal: Sie füllen sich nach und nach mit meiner Arbeit, Thema für Thema, wie in einem Portfolio.</p>
-  <p class="tipp">Tippe auf ein Regalfach, um es zu öffnen. Leere Fächer zeigen nur das Thema, mit dem ich mich beschäftige, und sind als „in Entwicklung“ gekennzeichnet.</p>
+  <p class="tipp">Tippe auf ein Regalfach, um es zu öffnen. Leere Fächer zeigen nur das Thema, mit dem ich mich beschäftige: Sie liegen noch im Nebel und sind als „in Entwicklung“ gekennzeichnet. Was schon da ist – die Bibliothek mit allen Quellen und die fünf Teile von Unterricht – bleibt klar und ohne Nebel sichtbar.</p>
 
   <h2>Die <span class="schrift">Regale</span></h2>
 
-  <details class="regal" open>
-    <summary>Didaktische Grundlagen <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Didaktische Modelle, Theorien und Grundbegriffe.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel" open>
+    <summary>Didaktische Grundlagen <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Didaktische Modelle, Theorien und Grundbegriffe.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Lernziele und Kompetenzen <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Bloom, Anderson und Krathwohl, Operatoren, Kompetenzentwicklung.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Lernziele und Kompetenzen <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Bloom, Anderson und Krathwohl, Operatoren, Kompetenzentwicklung.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Unterrichtsplanung <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Bedingungsanalyse, Sachanalyse, didaktische Reduktion, Verlaufsplanung.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Unterrichtsplanung <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Bedingungsanalyse, Sachanalyse, didaktische Reduktion, Verlaufsplanung.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Pflegedidaktik <span class="plus">+</span></summary>
+  <details class="regal nebel">
+    <summary>Pflegedidaktik <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
     <div class="regal-inhalt">
       <p>Ein leeres Bildungsregal: Die Fächer zeigen die Themen, mit denen ich mich beschäftige. Sie füllen sich mit meiner Arbeit, sobald Beiträge entstehen.</p>
       <ul class="faecher">
-        <li><span class="thema">Theorieatlas</span> <span class="etikett">in Entwicklung</span></li>
-        <li><span class="thema">Forschungslandkarte seit 2020</span> <span class="etikett">in Entwicklung</span></li>
-        <li><span class="thema">Begriffslexikon</span> <span class="etikett">in Entwicklung</span></li>
-        <li><span class="thema">Falllabor</span> <span class="etikett">in Entwicklung</span></li>
-        <li><span class="thema">Ein Fall – viele Brillen</span> <span class="etikett">Spielidee, in Entwicklung</span></li>
-        <li><span class="thema">Eigenes Forschungsprofil</span> <span class="etikett">in Entwicklung</span></li>
+        <li class="nebel"><span class="thema">Theorieatlas</span> <span class="etikett">im Nebel · in Entwicklung</span></li>
+        <li class="nebel"><span class="thema">Forschungslandkarte seit 2020</span> <span class="etikett">im Nebel · in Entwicklung</span></li>
+        <li class="nebel"><span class="thema">Begriffslexikon</span> <span class="etikett">im Nebel · in Entwicklung</span></li>
+        <li class="nebel"><span class="thema">Falllabor</span> <span class="etikett">im Nebel · in Entwicklung</span></li>
+        <li class="nebel"><span class="thema">Ein Fall – viele Brillen</span> <span class="etikett">Spielidee, im Nebel · in Entwicklung</span></li>
+        <li class="nebel"><span class="thema">Eigenes Forschungsprofil</span> <span class="etikett">im Nebel · in Entwicklung</span></li>
       </ul>
     </div>
   </details>
-  <details class="regal">
-    <summary>Unterrichtsführung <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Gesprächsführung, Fragetechniken, Arbeitsaufträge und Unterrichtsphasen.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Unterrichtsführung <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Gesprächsführung, Fragetechniken, Arbeitsaufträge und Unterrichtsphasen.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Professionelles Handeln <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Pädagogische Beziehungen, Anerkennung, Unsicherheit und Reflexion.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Professionelles Handeln <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Pädagogische Beziehungen, Anerkennung, Unsicherheit und Reflexion.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Hospitation und Beobachtung <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Beobachtungsinstrumente und Unterrichtsanalyse.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Hospitation und Beobachtung <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Beobachtungsinstrumente und Unterrichtsanalyse.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Methodenkoffer <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Unterrichtsmethoden und praktische Einsatzmöglichkeiten.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Methodenkoffer <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Unterrichtsmethoden und praktische Einsatzmöglichkeiten.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
-    <summary>Übungswerkstatt <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Interaktive Übungen und didaktische Lernmodule.</p><span class="etikett">in Entwicklung</span></div>
+  <details class="regal nebel">
+    <summary>Übungswerkstatt <span class="nebel-zeichen">im Nebel</span> <span class="plus">+</span></summary>
+    <div class="regal-inhalt"><p>Interaktive Übungen und didaktische Lernmodule.</p><span class="etikett">im Nebel · in Entwicklung</span></div>
   </details>
-  <details class="regal">
+  <details class="regal klar">
     <summary>Bibliothek <span class="plus">+</span></summary>
-    <div class="regal-inhalt"><p>Wissenschaftliche Literatur und weiterführende Quellen. Alle Quellen dieser Webseite stehen hier gesammelt, mit Fundstellen und Stand der Prüfung.</p><p><a href="bibliothek/">Bibliothek öffnen – alle Quellen</a></p></div>
+    <div class="regal-inhalt"><p>Wissenschaftliche Literatur und weiterführende Quellen. Alle Quellen dieser Webseite stehen hier gesammelt, mit Fundstellen und Stand der Prüfung.</p><p><span class="etikett klar-da">schon da</span></p><p><a href="bibliothek/">Bibliothek öffnen – alle Quellen</a></p></div>
   </details>
 
   <h2>Erstes Entwicklungsprojekt: <span class="schrift">Praktische Didaktik</span></h2>
   <p>Eine didaktische Lernreihe zur Konstruktion, Planung und Durchführung von Unterricht, Schritt für Schritt entwickelt. Nicht jeder Inhalt muss ein Spiel sein: Die Darstellungsform ergibt sich aus dem jeweiligen Bildungsgegenstand und Lernziel.</p>
   <p><a class="routelink gross" href="../landkarte/#route">⛵ Die Reihe als Lernroute auf der Ideenlandkarte ansehen</a></p>
 
-  <div class="modul" id="modul-01"><span class="nr">01</span><div><h3>Wie ist Unterricht eigentlich konstruiert?</h3><p>Erster Beitrag: fünf grundlegende Elemente der Unterrichtskonstruktion – Unterrichtsgegenstand, Lernziel, Lernaktivität, Unterrichtsmethode, Ergebnissicherung. <span class="etikett">in Entwicklung</span></p> <a class="routelink" href="../landkarte/#boje-1">⛵ Auf der Lernroute zeigen (Boje 1)</a></div></div>
-  <div class="modul" id="modul-02"><span class="nr">02</span><div><h3>Lernziele und Lernzieltaxonomien</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-3">⛵ Auf der Lernroute zeigen (Boje 3)</a></div></div>
-  <div class="modul" id="modul-03"><span class="nr">03</span><div><h3>Zusammenhang zwischen Lernziel, Methode und Arbeitsauftrag</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-4">⛵ Auf der Lernroute zeigen (Boje 4)</a></div></div>
-  <div class="modul" id="modul-04"><span class="nr">04</span><div><h3>Fallorientierung in der beruflichen Bildung</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-2">⛵ Auf der Lernroute zeigen (Boje 2)</a></div></div>
-  <div class="modul" id="modul-05"><span class="nr">05</span><div><h3>Vorwissen aktivieren und Lernvoraussetzungen erkennen</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-5">⛵ Auf der Lernroute zeigen (Boje 5)</a></div></div>
-  <div class="modul" id="modul-06"><span class="nr">06</span><div><h3>Unterrichtsgespräche professionell gestalten</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-6">⛵ Auf der Lernroute zeigen (Boje 6)</a></div></div>
-  <div class="modul" id="modul-07"><span class="nr">07</span><div><h3>Erwartungshorizonte und Umgang mit Lernendenantworten</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-6">⛵ Auf der Lernroute zeigen (Boje 6)</a></div></div>
-  <div class="modul" id="modul-08"><span class="nr">08</span><div><h3>Ergebnissicherung und Unterrichtsabschluss</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-6">⛵ Auf der Lernroute zeigen (Boje 6)</a></div></div>
-  <div class="modul" id="modul-09"><span class="nr">09</span><div><h3>Professionelles Handeln unter Unsicherheit</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-7">⛵ Auf der Lernroute zeigen (Boje 7)</a></div></div>
-  <div class="modul" id="modul-10"><span class="nr">10</span><div><h3>Eigenständige Unterrichtsplanung</h3><span class="etikett">in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-8">⛵ Auf der Lernroute zeigen (Boje 8)</a></div></div>
+  <div class="modul klar" id="modul-01"><span class="nr">01</span><div><h3>Wie ist Unterricht eigentlich konstruiert?</h3><p>Erster Beitrag: fünf grundlegende Elemente der Unterrichtskonstruktion – Unterrichtsgegenstand, Lernziel, Lernaktivität, Unterrichtsmethode, Ergebnissicherung. <span class="etikett klar-da">die fünf Teile – schon da</span></p> <a class="routelink" href="../landkarte/#boje-1">⛵ Auf der Lernroute zeigen (Boje 1)</a></div></div>
+  <div class="modul nebel" id="modul-02"><span class="nr">02</span><div><h3>Lernziele und Lernzieltaxonomien</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-3">⛵ Auf der Lernroute zeigen (Boje 3)</a></div></div>
+  <div class="modul nebel" id="modul-03"><span class="nr">03</span><div><h3>Zusammenhang zwischen Lernziel, Methode und Arbeitsauftrag</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-4">⛵ Auf der Lernroute zeigen (Boje 4)</a></div></div>
+  <div class="modul nebel" id="modul-04"><span class="nr">04</span><div><h3>Fallorientierung in der beruflichen Bildung</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-2">⛵ Auf der Lernroute zeigen (Boje 2)</a></div></div>
+  <div class="modul nebel" id="modul-05"><span class="nr">05</span><div><h3>Vorwissen aktivieren und Lernvoraussetzungen erkennen</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-5">⛵ Auf der Lernroute zeigen (Boje 5)</a></div></div>
+  <div class="modul nebel" id="modul-06"><span class="nr">06</span><div><h3>Unterrichtsgespräche professionell gestalten</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-6">⛵ Auf der Lernroute zeigen (Boje 6)</a></div></div>
+  <div class="modul nebel" id="modul-07"><span class="nr">07</span><div><h3>Erwartungshorizonte und Umgang mit Lernendenantworten</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-6">⛵ Auf der Lernroute zeigen (Boje 6)</a></div></div>
+  <div class="modul nebel" id="modul-08"><span class="nr">08</span><div><h3>Ergebnissicherung und Unterrichtsabschluss</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-6">⛵ Auf der Lernroute zeigen (Boje 6)</a></div></div>
+  <div class="modul nebel" id="modul-09"><span class="nr">09</span><div><h3>Professionelles Handeln unter Unsicherheit</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-7">⛵ Auf der Lernroute zeigen (Boje 7)</a></div></div>
+  <div class="modul nebel" id="modul-10"><span class="nr">10</span><div><h3>Eigenständige Unterrichtsplanung</h3><span class="etikett">im Nebel · in Entwicklung</span> <a class="routelink" href="../landkarte/#boje-8">⛵ Auf der Lernroute zeigen (Boje 8)</a></div></div>
 
   <section class="karte">
     <h2 style="margin-top:0">So arbeite ich hier</h2>
