@@ -170,7 +170,7 @@ const DEF = {
  "kikompetenz": {
   "def": "Die Fähigkeiten, Kenntnisse und das Verständnis, die es Anbietern, Betreibern und Betroffenen ermöglichen, KI-Systeme sachkundig einzusetzen und sich der Chancen und Risiken von KI und möglicher Schäden bewusst zu werden (Art. 3 Nr. 56). In der Bildungsforschung: Fähigkeiten, mit denen Menschen KI kritisch bewerten, mit KI kommunizieren und zusammenarbeiten und KI als Werkzeug nutzen (Long & Magerko, 2020).",
   "quelle": {
-   "t": "KI-Verordnung (EU) 2024/1689, Artikel 3; dazu Long & Magerko (2020): What is AI Literacy?",
+   "t": "KI-Verordnung (EU) 2024/1689, Artikel 3; dazu Long & Magerko (2020): What is AI Literacy? Competencies and Design Considerations. DOI: 10.1145/3313831.3376727",
    "u": "https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-3"
   }
  },

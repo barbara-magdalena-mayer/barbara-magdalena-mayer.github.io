@@ -194,7 +194,7 @@ Wähle heute nur einen Schritt: Bewerte deinen Fürsorge-Kompass, notiere ein Wa
 - Mayer, Barbara Magdalena (2026): *Die eigene psychische Gesundheit im Pflegeberuf stärken. Eine praxisnahe Handreichung zur Selbstreflexion.* Bereitgestellte Handreichung.
 - Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA): [Psychische Faktoren](https://www.baua.de/DE/Themen/Arbeitsgestaltung/Gefaehrdungsbeurteilung/Handbuch-Gefaehrdungsbeurteilung/Expertenwissen/Psychische-Faktoren), abgerufen am 08.10.2026.
 - World Health Organization (WHO): [Mental health at work](https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work), 15.09.2026.
-- gesund.bund.de: [Anlaufstellen bei psychischen Krisen](https://gesund.bund.de/wege-im-gesundheitswesen/erwachsenenleben/notfaelle/psychische-krisen), Stand 23.04.2026.
+- gesund.bund.de: [Anlaufstellen bei psychischen Krisen](https://gesund.bund.de/wege-im-gesundheitswesen/erwachsenenleben/psychische-gesundheit/anlaufstellen-bei-psychischen-krisen), Stand 23.04.2026.
 - TelefonSeelsorge Deutschland: [Telefonische Beratung](https://www.telefonseelsorge.de/telefon/), abgerufen am 08.10.2026.
 
 <!-- [INTERNAL-LINK] Ergänze hier bei Veröffentlichung einen Link zur vollständigen Handreichung. -->

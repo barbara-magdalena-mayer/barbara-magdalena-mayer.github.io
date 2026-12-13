@@ -134,7 +134,7 @@ Nicht geht: echte Fälle oder Unterlagen aus dem Betrieb eingeben, Noten von der
 2. **Die richtigen Leute holen.** Neben der Schulleitung braucht es den Datenschutz, die IT und bei Beschäftigten die Interessenvertretung. Liegen Entscheidungen beim Land, beim Schulträger oder bei einem Unternehmen, gehören sie von Anfang an dazu.
 3. **Regeln aufschreiben.** Eine Seite für alle: Wofür darf KI genutzt werden? Welche Daten sind tabu? Wie wird KI-Nutzung bei Hausarbeiten angegeben? Wer beantwortet Fragen? Sprecht die Regeln mit den Ausbildungsbetrieben ab.
 4. **Einen Zugang wählen.** Fragen an jeden Anbieter: Gibt es einen Vertrag zur Auftragsverarbeitung? Ist das Training mit Eingaben ausgeschlossen? Wo liegen die Daten, wie lange? Geht es ohne Klarnamen? Gibt es verbotene Funktionen wie Emotionserkennung? Öffentliche Schulen bekommen inzwischen ein kostenfreies Angebot der Länder (AIS.chat, früher „telli“). Schulen in freier Trägerschaft fragen beim Land nach, ob sie es nutzen dürfen.
-5. **Lernen und nachsteuern.** Fortbildung für Lehrende, zum Beispiel entlang der Ergänzung des europäischen Kompetenzrahmens DigCompEdu um KI (Bekiaridis & Attwell 2025), eine Einführung für jeden Jahrgang, Zeit zum Ausprobieren. Nach einem Halbjahr auswerten. Die Rechtslage jedes Jahr neu prüfen, spätestens vor Dezember 2027.
+5. **Lernen und nachsteuern.** Fortbildung für Lehrende, zum Beispiel entlang der Ergänzung des europäischen Kompetenzrahmens DigCompEdu um KI (Bekiaridis 2024), eine Einführung für jeden Jahrgang, Zeit zum Ausprobieren. Nach einem Halbjahr auswerten. Die Rechtslage jedes Jahr neu prüfen, spätestens vor Dezember 2027.
 
 ## 6. Checklisten
 
@@ -178,22 +178,22 @@ Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](https://barb
 **Recht und Aufsicht**
 
 - Verordnung (EU) 2024/1689 (KI-Verordnung), geändert durch Verordnung (EU) 2026/1744. Lesehilfe: [EU AI Act Explorer](https://explorer.artificialintelligenceact.eu/en/)
-- Heuking: [KI-Omnibus 2026: Trilog-Einigung zur Änderung des AI Act](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/ki-omnibus-2026-trilog-einigung-zur-aenderung-des-ai-act-bringt-laengere-fristen-und-weniger-buerokratie.html)
+- Heuking: [KI-Omnibus 2026: Trilog-Einigung zur Änderung des AI Acts bringt längere Fristen und weniger Bürokratie](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/ki-omnibus-2026-trilog-einigung-zur-aenderung-des-ai-act-bringt-laengere-fristen-und-weniger-buerokratie.html)
 - sicherio: [KI-Kompetenz nach Art. 4, neue Fassung seit 27.07.2026](https://sicherio.de/ratgeber/ki-compliance/ki-kompetenz)
 - usd: [KI-Omnibus: die neuen Fristen des EU AI Act](https://www.usd.de/ki-omnibus-was-aendert-sich-am-eu-ai-act/)
 - Heuking: [EuG bestätigt Wirksamkeit des EU-US Data Privacy Framework](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/eug-bestaetigt-wirksamkeit-des-eu-us-data-privacy-framework.html) (3. September 2025)
 - Datenschutzkonferenz: [Orientierungshilfe Künstliche Intelligenz und Datenschutz](https://www.datenschutzkonferenz-online.de/media/oh/20240506_DSK_Orientierungshilfe_KI_und_Datenschutz.pdf), Version 1.0, Mai 2024
 - dr-datenschutz: [Kirchlicher Datenschutz: DSGVO, DSG-EKD und KDG im Überblick](https://www.dr-datenschutz.de/der-datenschutz-in-der-kirche/)
-- Datenschutz-Grundverordnung; § 203 Strafgesetzbuch; Geschäftsgeheimnisgesetz; § 60a Urheberrechtsgesetz; § 87 Betriebsverfassungsgesetz; Pflegeberufe-Ausbildungs- und Prüfungsverordnung; Schulgesetze der Länder
+- Datenschutz-Grundverordnung; § 203 Strafgesetzbuch; Geschäftsgeheimnisgesetz; § 60a Urheberrechtsgesetz (https://www.gesetze-im-internet.de/urhg/__60a.html); § 87 Betriebsverfassungsgesetz; Pflegeberufe-Ausbildungs- und Prüfungsverordnung; Schulgesetze der Länder
 
 **Bildung und Gesundheitswesen**
 
 - Kultusministerkonferenz (2016): Bildung in der digitalen Welt
 - Kultusministerkonferenz (2021): Lehren und Lernen in der digitalen Welt
 - Kultusministerkonferenz (2024): Handlungsempfehlung für die Bildungsverwaltung zum Umgang mit Künstlicher Intelligenz in schulischen Bildungsprozessen
-- Deutsche Krankenhausgesellschaft (2025): [Nutzung von Künstlicher Intelligenz im Krankenhaus. Thesen und Forderungen](https://www.dkgev.de/fileadmin/default/Mediapool/1_DKG/1.3_Politik/Positionen/2025-10-23_DKG-Positionspapier_KI_im_Krankenhaus.pdf)
-- Alles, S., Falck, J., Flick, M., Schulz, R. (2025): [KI-Kompetenzen für Lehrende und Lernende](https://zenodo.org/records/15047793)
-- Bekiaridis, G. & Attwell, G. (2025): [Ergänzung des DigCompEDU-Rahmenwerks](https://aipioneers.org/wp-content/uploads/2024/01/WP3_Ergaenzung_DigCompEDU_Deutsch.pdf), AI Pioneers
+- Deutsche Krankenhausgesellschaft (2025): [Nutzung von Künstlicher Intelligenz (KI) im Krankenhaus – Thesen und Forderungen der Deutschen Krankenhausgesellschaft (23.10.2025)](https://www.dkgev.de/fileadmin/default/Mediapool/1_DKG/1.3_Politik/Positionen/2025-10-23_DKG-Positionspapier_KI_im_Krankenhaus.pdf)
+- Alles, S., Falck, J., Flick, M., Schulz, R. (2025): [KI-Kompetenzen für Lehrende und Lernende. Aus der Praxis für die Praxis – eine adaptierbare Basis](https://zenodo.org/records/15047793) (Version v2, 18. März 2025)
+- Bekiaridis, G. (2024): Ergänzung des DigCompEDU-Rahmenwerks: Skizzierung der Fähigkeiten und Kompetenzen von pädagogischen Fachkräften im Zusammenhang mit KI in der Bildung (G. Attwell, Hrsg.). Bremen: Universität Bremen, Institut Technik und Bildung (AI Pioneers).
 
 **Zahlen und Angebote**
 
