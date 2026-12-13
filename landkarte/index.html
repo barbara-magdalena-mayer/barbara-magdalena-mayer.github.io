@@ -39,6 +39,14 @@ h1{font:700 clamp(32px,5vw,48px)/1.05 Literata,Georgia,serif;letter-spacing:-.02
 .entwurf{display:inline-block;background:var(--sand);border:1px solid var(--edge);border-radius:8px;padding:4px 10px;font-size:14px;margin-bottom:12px}
 .mapwrap{overflow-x:auto;border-radius:18px;border:2px solid var(--line);background:var(--sea)}
 .mapwrap svg{display:block;width:100%;min-width:760px;height:auto}
+.kartenrahmen{position:relative}
+.kartenrahmen::before,.kartenrahmen::after{content:"";position:absolute;left:-4%;right:-4%;pointer-events:none;z-index:2;border-radius:50%;filter:blur(16px)}
+.kartenrahmen::before{top:-26px;height:76px;background:radial-gradient(ellipse at 30% 50%,rgba(250,246,238,.75),rgba(250,246,238,0) 70%),radial-gradient(ellipse at 75% 50%,rgba(230,236,226,.65),rgba(230,236,226,0) 70%)}
+.kartenrahmen::after{bottom:-30px;height:88px;background:radial-gradient(ellipse at 22% 50%,rgba(246,234,237,.7),rgba(246,234,237,0) 70%),radial-gradient(ellipse at 72% 50%,rgba(250,246,238,.75),rgba(250,246,238,0) 72%)}
+.nebelnotiz{font-size:15px;color:var(--muted);margin:10px 0 0;max-width:62ch}
+@media(max-width:640px){.kartenrahmen::before{height:52px;top:-18px}.kartenrahmen::after{height:60px;bottom:-20px}}
+@media(prefers-reduced-motion:reduce){.kartenrahmen::before,.kartenrahmen::after{filter:blur(16px)}}
+@media print{.kartenrahmen::before,.kartenrahmen::after{display:none}}
 .wisch{font-size:14px;color:var(--muted);margin:8px 0 0}
 @media(min-width:780px){.wisch{display:none}}
 .isle{cursor:pointer}
@@ -115,7 +123,8 @@ footer{font-size:14px;color:var(--muted)}
 
 <div class="band" style="padding-top:0">
   <button type="button" class="routebtn" id="routeBtn" aria-pressed="false">⛵ Lernroute „Didaktik lernen“ einblenden</button>
-  <div class="mapwrap" id="mapwrap"><svg id="map" viewBox="0 0 1500 1760" role="group" aria-label="Landkarte mit Inseln. Jede Insel öffnet eine Erklärung."></svg></div>
+  <div class="kartenrahmen"><div class="mapwrap" id="mapwrap"><svg id="map" viewBox="0 0 1500 1760" role="group" aria-label="Landkarte mit Inseln. Jede Insel öffnet eine Erklärung."></svg></div></div>
+  <p class="nebelnotiz">Ein leichter Nebel liegt über den Rändern der Karte: Hier entsteht noch etwas, manches liegt noch im Nebel. Alle Inseln bleiben zu sehen und anzutippen. Die KI- und Fake-Inseln sind eigens markiert: „Nebel – hier ist nichts echt“.</p>
   <p class="wisch">Die Karte lässt sich hin und her schieben.</p>
   <ul class="chips" id="chips" aria-label="Alle Inseln"></ul>
   <section class="panel" id="panel" aria-live="polite"></section>

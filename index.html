@@ -99,6 +99,16 @@ footer a{color:var(--salbei-tief)}
 .tuer ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
 .tuer .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:999px;background:var(--salbei-tief);color:#fff;font-weight:600}
 .tuer .knopf.rose{background:var(--rose-tief)}
+
+.tuer.nebel{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--surface) 30%,#eef0ea 70%,var(--rose-zart))}
+.tuer.nebel::before,.tuer.nebel::after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(22px)}
+.tuer.nebel::before{width:120%;height:46%;left:-25%;top:-18%;background:radial-gradient(ellipse at center,rgba(230,236,226,.95),rgba(230,236,226,0) 70%)}
+.tuer.nebel::after{width:130%;height:52%;left:-15%;bottom:-24%;background:radial-gradient(ellipse at center,rgba(246,234,237,.95),rgba(205,163,174,.35) 55%,rgba(246,234,237,0) 75%)}
+.tuer.nebel>*{position:relative;z-index:1}
+.tuer.nebel ul{opacity:.68}
+.nebel-schild{display:inline-block;font-family:var(--schrift);font-size:1.45rem;line-height:1.15;color:var(--rose-tief);background:rgba(253,252,249,.72);border:1px dashed var(--rose);border-radius:999px;padding:2px 16px 5px;margin:0 0 14px}
+.tuer .klar-da{font-size:.95rem;color:var(--tief);margin:0 0 16px}
+@media print{.tuer.nebel::before,.tuer.nebel::after{display:none}.tuer.nebel ul{opacity:1}}
 .atelier-hinweis{color:var(--muted);font-size:.95rem;text-align:center;margin-top:20px}
 </style>
 </head>
@@ -148,10 +158,11 @@ footer a{color:var(--salbei-tief)}
         </ul>
         <span class="knopf">Hier spielerisch entdecken</span>
       </a>
-      <a class="tuer rose" href="didaktische-werkstatt/">
+      <a class="tuer rose nebel" href="didaktische-werkstatt/" aria-label="Tür 2: Didaktische Werkstatt – liegt noch im Nebel, hier entsteht etwas">
         <span class="nr">Tür 2</span>
         <h3>Didaktische Werkstatt</h3>
-        <p>Unterricht verstehen, gestalten und reflektieren.</p>
+        <span class="nebel-schild">liegt noch im Nebel – hier entsteht etwas</span>
+        <p>Unterricht verstehen, gestalten und reflektieren. Die Richtung ist schon zu sehen, das meiste dahinter entsteht noch.</p>
         <ul>
           <li>Didaktische Grundlagen</li>
           <li>Lernziele und Kompetenzen</li>
@@ -159,10 +170,11 @@ footer a{color:var(--salbei-tief)}
           <li>Pflegedidaktik</li>
           <li>Methodenkoffer und Bibliothek</li>
         </ul>
+        <p class="klar-da">Schon klar zu sehen: die Bibliothek mit allen Quellen und die fünf Teile von Unterricht.</p>
         <span class="knopf rose">Werkstatt betreten</span>
       </a>
     </div>
-    <p class="atelier-hinweis">Das Atelier wächst Schritt für Schritt. Inhalte, die noch entstehen, sind als „in Entwicklung“ gekennzeichnet.</p>
+    <p class="atelier-hinweis">Das Atelier wächst Schritt für Schritt. Was noch entsteht, liegt im Nebel und ist als „in Entwicklung“ gekennzeichnet.</p>
   </section>
 
 
