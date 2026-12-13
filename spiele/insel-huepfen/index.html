@@ -543,7 +543,7 @@
 
       /* ---------- Schätze und Themeninseln ----------
          Nur echte Schätze von der Ideenlandkarte, jeder mit direktem
-         Link auf den Schatz selbst: Happen direkt zur Audiodatei,
+         Link auf den Schatz selbst: Geschichte direkt zur Geschichten-Seite,
          Ausmalbild direkt zum Bild, Handreichung direkt zur Seite.
          Kein Link führt auf eine Übersicht. */
       var SITE = "https://barbara-magdalena-mayer.github.io/";
@@ -563,16 +563,16 @@
           benefit: "Hier gibt es ein Ausmalbild: Was braucht diese Person?",
           href: SITE + "landkarte/mandala-was-braucht-diese-person.pdf",
           linkLabel: "Mandala als A4-Blatt öffnen" },
-        { name: "Gesprochener Happen – Bindung und Sicherheit", island: "Bindung und Sicherheit",
-          kind: "Gesprochener Happen", treasure: "Gesprochener Happen zum Anhören, ca. 7 Minuten",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
-          href: SITE + "landkarte/podcast/gesprochener-happen-bindung-und-sicherheit.mp3",
-          linkLabel: "Happen anhören" },
-        { name: "Gesprochener Happen – Vier Bausteine", island: "Vier Bausteine – die Person im Mittelpunkt",
-          kind: "Gesprochener Happen", treasure: "Gesprochener Happen zum Anhören, ca. 4 Minuten",
-          benefit: "Hier gibt es einen Gesprochenen Happen zum Anhören.",
-          href: SITE + "landkarte/podcast/gesprochener-happen-kitwood.mp3",
-          linkLabel: "Happen anhören" },
+        { name: "Kleine Geschichte – Bindung und Sicherheit", island: "Bindung und Sicherheit",
+          kind: "Kleine Geschichte", treasure: "Kleine Geschichte zum Lesen, mit leiser Musik",
+          benefit: "Hier gibt es eine kleine Geschichte zum Lesen.",
+          href: SITE + "landkarte/geschichten/bindung-und-sicherheit.html",
+          linkLabel: "Geschichte lesen" },
+        { name: "Kleine Geschichte – Vier Bausteine", island: "Vier Bausteine – die Person im Mittelpunkt",
+          kind: "Kleine Geschichte", treasure: "Kleine Geschichte zum Lesen, mit leiser Musik",
+          benefit: "Hier gibt es eine kleine Geschichte zum Lesen.",
+          href: SITE + "landkarte/geschichten/kitwood.html",
+          linkLabel: "Geschichte lesen" },
         { name: "Handreichung – Psychische Gesundheit im Pflegeberuf", island: "Psychische Gesundheit",
           kind: "Handreichung", treasure: "Handreichung zum Lesen und Mitnehmen",
           benefit: "Hier gibt es eine Handreichung zur psychischen Gesundheit im Pflegeberuf.",
@@ -2371,7 +2371,7 @@
             ctx.arc(Math.cos(a) * 6.4, Math.sin(a) * 6.4, 1.15, 0, Math.PI * 2);
             ctx.fill();
           }
-        } else if (kind === "Gesprochener Happen") {
+        } else if (kind === "Kleine Geschichte") {
           ctx.fillStyle = "#14505a";
           ctx.strokeStyle = "#c9a45c"; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -2717,7 +2717,7 @@
             '<rect x="9" y="19" width="18" height="9" rx="2" fill="#a39a88" stroke="#6f6a5e"/>' +
             '<path d="M11 9 L25 29 M25 9 L11 29" stroke="#b06a5a" stroke-width="2.6" stroke-linecap="round"/></svg>';
         }
-        if (kind === "Gesprochener Happen") {
+        if (kind === "Kleine Geschichte") {
           return '<svg viewBox="0 0 36 36" aria-hidden="true">' +
             '<circle cx="18" cy="18" r="11" fill="none" stroke="#c9a45c" stroke-width="2"/>' +
             '<path d="M15 12.5 L24 18 L15 23.5 Z" fill="#e9dcbc"/></svg>';
