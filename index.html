@@ -86,6 +86,20 @@ footer a{color:var(--salbei-tief)}
   .kv{grid-template-columns:1fr 1fr}
   .contact{grid-template-columns:1fr 1fr}
 }
+
+.atelier-intro p{max-width:36em}
+.leitmotiv{font-family:var(--serif);font-size:1.12rem;color:var(--salbei-tief)}
+.tueren{display:grid;gap:16px;margin-top:20px}
+@media(min-width:640px){.tueren{grid-template-columns:1fr 1fr}}
+.tuer{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 6px 20px rgba(92,108,94,.06)}
+.tuer.salbei{border-top:6px solid var(--salbei)}
+.tuer.rose{border-top:6px solid var(--rose)}
+.tuer .nr{font-family:var(--schrift);font-size:1.4rem;color:var(--rose-tief)}
+.tuer h3{margin:2px 0 8px;font-size:1.25rem}
+.tuer ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+.tuer .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:999px;background:var(--salbei-tief);color:#fff;font-weight:600}
+.tuer .knopf.rose{background:var(--rose-tief)}
+.atelier-hinweis{color:var(--muted);font-size:.95rem;text-align:center;margin-top:20px}
 </style>
 </head>
 <body>
@@ -111,6 +125,46 @@ footer a{color:var(--salbei-tief)}
       </nav>
     </div>
   </header>
+
+  <section class="atelier-intro" aria-labelledby="h-atelier">
+    <span class="eyebrow">Bildungsatelier</span>
+    <h2 id="h-atelier">Mein <span class="schrift">Bildungsatelier</span></h2>
+    <p>Ein wachsender Arbeits- und Entwicklungsraum an der Schnittstelle von Bildungswissenschaft, Pflegepädagogik und digitalem Lernen.</p>
+    <p>Hier entstehen wissenschaftlich fundierte Impulse, interaktive Lernangebote, didaktische Modelle und praxisorientierte Instrumente zur Gestaltung von Bildungsprozessen.</p>
+    <p>Das Atelier versteht sich als offener Entwicklungsraum, in dem theoretische Erkenntnisse erschlossen, auf berufliche Handlungssituationen übertragen und für andere Lernende und Lehrende zugänglich gemacht werden.</p>
+    <p class="leitmotiv">Bildung verstehen. Lernen gestalten. Wissen teilen.</p>
+    <div class="tueren">
+      <a class="tuer salbei" href="arbeitsproben.html">
+        <span class="nr">Tür 1</span>
+        <h3>Digitale Lernwerkstatt</h3>
+        <p>Meine digitalen Bildungsprodukte, zum Ausprobieren und Weiterdenken.</p>
+        <ul>
+          <li>Interaktive Lernspiele</li>
+          <li>Gamification</li>
+          <li>KI-gestützte Lernangebote</li>
+          <li>Digitale Lernformate</li>
+          <li>Interaktive Wissensvermittlung</li>
+          <li>Fallbasierte Simulationen</li>
+        </ul>
+        <span class="knopf">Hier spielerisch entdecken</span>
+      </a>
+      <a class="tuer rose" href="didaktische-werkstatt/">
+        <span class="nr">Tür 2</span>
+        <h3>Didaktische Werkstatt</h3>
+        <p>Unterricht verstehen, gestalten und reflektieren.</p>
+        <ul>
+          <li>Didaktische Grundlagen</li>
+          <li>Lernziele und Kompetenzen</li>
+          <li>Unterrichtsplanung</li>
+          <li>Pflegedidaktik</li>
+          <li>Methodenkoffer und Bibliothek</li>
+        </ul>
+        <span class="knopf rose">Werkstatt betreten</span>
+      </a>
+    </div>
+    <p class="atelier-hinweis">Das Atelier wächst Schritt für Schritt. Inhalte, die noch entstehen, sind als „in Entwicklung“ gekennzeichnet.</p>
+  </section>
+
 
   <section aria-labelledby="h-karte">
     <span class="eyebrow">Ideengarten</span>
