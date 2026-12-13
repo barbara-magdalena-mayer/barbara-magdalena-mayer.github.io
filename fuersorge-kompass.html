@@ -213,7 +213,7 @@ const ownOk=k=>S.l[k].own.trim().length>=20&&looksText(S.l[k].own);
 function deutungFehler(t){const f=[];if(t.trim().length<40||words(t).length<8)f.push('sie ist noch zu kurz (mindestens ein paar ganze Sätze)');if(!/weil/i.test(t))f.push('das „weil“ fehlt, die Begründung ist der Kern');if(!/[.!?]/.test(t))f.push('ein Satzzeichen am Satzende fehlt');if(!looksText(t))f.push('das sieht aus wie Buchstabensalat, schreib echte Wörter');return f}
 const allDone=()=>ORDER.every(k=>S.l[k].s3);
 
-function compass(){const C=250,R=150,a=A(),lc=S.area&&sitOk()?LENS[S.lens].col:'var(--navy)';
+function compass(){const C=250,R=150,a=A(),lc=S.area&&sitOk()&&LENS[S.lens]?LENS[S.lens].col:'var(--ki)';
  const pos={o:[C,46,'middle'],k:[C,470,'middle'],g:[-70,C+6,'start'],b:[570,C+6,'end']};
  return `<svg viewBox="-85 0 670 500" role="img" aria-label="Fürsorge-Kompass${a?', die Nadel zeigt auf '+a.name:''}">
  <circle cx="${C}" cy="${C}" r="${R+12}" fill="none" stroke="${lc}" stroke-width="5"/>
@@ -253,24 +253,27 @@ function lensPanel(k){const L=LENS[k],x=S.l[k],a=A();
  if(!x.s3)return h+`<div class="row"><button type="button" class="primary" data-s3="${k}">Grenze benennen</button></div><p class="msg" id="m3"></p></div></div>`;
  h+=`<div class="fb lese"><b>Eine mögliche Antwort</b><br>${esc(L.grenze)}</div></div>`;
  const next=ORDER.find(o=>!S.l[o].s3);
- h+=`<div class="row">${next?`<button type="button" class="primary" data-lens="${next}">Jetzt die ${LENS[next].name}-Brille aufsetzen</button>`:'<a class="primary" href="#schritt4" style="text-decoration:none">Weiter zur KI-Brille</a>'}</div>`;
+ h+=`<div class="row">${next?`<button type="button" class="primary" data-lens="${next}">Jetzt die ${LENS[next].name}-Brille aufsetzen</button>`:'<a class="primary" href="#schritt4" style="text-decoration:none">Weiter: KI-Antwort prüfen</a>'}</div>`;
  return h+'</div>'}
 
 function keineBrille(){const next=ORDER.find(o=>!S.l[o].s3)||'h';
- return `<div class="lensbox n"><span class="lname">Keine Brille · der vorschnelle Berater</span>
- <p class="q">„Das ist doch klar: Du musst dich einfach mehr zusammenreißen und positiver denken. Problem gelöst.“</p>
- <p>So klingt es ohne Brille: schnell, sicher und ohne hinzuschauen. Der falsche Berater deutet sofort, fragt nichts nach und macht aus allem dein persönliches Problem. Merkst du, wie wenig das mit deiner Situation zu tun hat?</p>
- <p><b>Prüf es selbst:</b> Kann man das beobachten wie mit einer Kamera, oder ist es eine Deutung? „Zusammenreißen“ und „positiver denken“ kann keine Kamera filmen. Es ist eine Deutung, und zwar eine ungeprüfte.</p>
- <p class="muted">Ohne Brille bleibt man bei der ersten Erklärung stehen. Mit Brille schaust du genauer hin. Du kannst jederzeit wechseln, nichts geht verloren.</p>
- <div class="row"><button type="button" class="primary" data-lens="${next}">Doch eine Brille aufsetzen: ${LENS[next].name}</button></div></div>`}
+ return `<div class="lensbox k" id="ki-brille-panel"><span class="lname" style="color:var(--ki)">KI-Brille · eine KI antwortet</span>
+ <p class="muted">Stell dir vor, du fragst eine KI um Rat, wie einen Sparringspartner. Sie antwortet sofort, glatt und sicher:</p>
+ <p class="q">„Du bist nicht erschöpft, du denkst nur falsch. Lächle mehr, dann löst sich alles. Wer positiv bleibt, braucht keine Pause.“</p>
+ <p><b>Das ist großer Quatsch – und er kann schaden.</b> Die Antwort klingt überzeugend, schiebt aber alles auf dich: deine Gedanken, dein Lächeln, deine Haltung. Sie übersieht die Bedingungen deiner Arbeit und die Beziehung zu den Menschen um dich. Wer so berät, macht aus Erschöpfung einen persönlichen Fehler. Das ist eine ungeprüfte KI-Deutung, kein Rat.</p>
+ <p>Eine KI kann ein Plus sein, als Sparringspartner zum Nachdenken. Aber nur, wenn du ihre Antwort prüfst – zum Beispiel mit den drei theoretischen Brillen: Henderson fragt nach Kraft, Wille und Wissen, Peplau nach Beziehung und Rolle, die Arbeitsbedingungen-Brille nach dem, was gar nicht dein persönliches Problem ist.</p>
+ <p><b>Prüf es selbst:</b> Kann man das beobachten wie mit einer Kamera, oder ist es eine Deutung? „Falsch denken“ und „mehr lächeln“ kann keine Kamera filmen. Es ist eine Deutung, und zwar eine ungeprüfte.</p>
+ <p class="muted">Du kannst jederzeit wechseln, nichts geht verloren.</p>
+ <div class="row"><button type="button" class="primary" data-lens="${next}">Jetzt mit Brille prüfen: ${LENS[next].name}</button></div></div>`}
+
 function stepLens(){if(!A()||!sitOk())return '';return `<section class="card stack"><span class="label">Schritt 3 von 5</span><h2>Setz die Brillen auf</h2>
- <p class="muted">Jede Brille hat drei Ebenen: verstehen, auf deine Situation schauen, Grenzen sehen. Setz alle drei Brillen auf, in deiner Reihenfolge. Oder probier erst „Keine Brille“ und hör dem vorschnellen Berater zu.</p>
+ <p class="muted">Jede Brille hat drei Ebenen: verstehen, auf deine Situation schauen, Grenzen sehen. Setz alle drei Brillen auf, in deiner Reihenfolge. Oder probier erst die KI-Brille: Eine KI antwortet glatt und sicher – und du prüfst, ob das stimmt.</p>
  <div class="progress" aria-label="Fortschritt">${ORDER.map(k=>`<span class="${S.l[k].s3?'done':''}">${LENS[k].name} ${S.l[k].s3?'✓ fertig':S.l[k].s2?'· Ebene 3 offen':ownOk(k)?'· Ebene 2 offen':'· offen'}</span>`).join('')}</div>
- <div class="glasses" role="group" aria-label="Brille wählen">${ORDER.map(k=>`<button type="button" class="gbtn" data-lens="${k}" aria-pressed="${S.lens===k}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><circle cx="43" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><path d="M25 11 Q29 7 33 11" fill="none" stroke="${LENS[k].col}" stroke-width="2.5"/></svg><span>${LENS[k].name}${S.l[k].s3?' ✓':''}</span></button>`).join('')}<button type="button" class="gbtn" data-lens="n" aria-pressed="${S.lens==='n'}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="43" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M8 20 L50 4" stroke="currentColor" stroke-width="2.5"/></svg><span>Keine Brille</span></button></div>
+ <div class="glasses" role="group" aria-label="Brille wählen">${ORDER.map(k=>`<button type="button" class="gbtn" data-lens="${k}" aria-pressed="${S.lens===k}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><circle cx="43" cy="12" r="10" fill="${LENS[k].col}" fill-opacity=".25" stroke="${LENS[k].col}" stroke-width="2.5"/><path d="M25 11 Q29 7 33 11" fill="none" stroke="${LENS[k].col}" stroke-width="2.5"/></svg><span>${LENS[k].name}${S.l[k].s3?' ✓':''}</span></button>`).join('')}<button type="button" class="gbtn" data-lens="n" aria-pressed="${S.lens==='n'}"><svg viewBox="0 0 58 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="43" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M8 20 L50 4" stroke="currentColor" stroke-width="2.5"/></svg><span>KI-Brille</span></button></div>
  ${S.lens==='n'?keineBrille():lensPanel(S.lens)}</section>`}
 
 function stepKI(){if(!allDone())return '';const k=KI[S.area],ans=S.ki;
- return `<section class="card stack" id="schritt4"><span class="label">Schritt 4 von 5</span><h2>Die KI-Brille: Stimmt, was sie sagt?</h2>
+ return `<section class="card stack" id="schritt4"><span class="label">Schritt 4 von 5</span><h2>Die KI-Antwort prüfen: Stimmt, was sie sagt?</h2>
  <p class="muted">Eine KI hat deine Situation gelesen und antwortet. Sie klingt sicher. Prüf sie mit dem, was du durch die drei Brillen gesehen hast.</p>
  <p class="kiquote">${esc(k.text)}</p><p class="muted">Was trifft auf diese Antwort zu?</p>
  <div class="row">${Object.entries(ERR).map(([e,t])=>`<button type="button" class="chip" data-ki="${e}" aria-pressed="${ans===e}" ${ans?'disabled':''}>${t}</button>`).join('')}</div>
@@ -318,7 +321,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!app.contains(t))retur
 
 app.addEventListener('click',async e=>{const b=e.target.closest('button,[data-area]');if(!b||b.disabled)return;
  if(b.dataset.area)return keep(()=>{if(S.area!==b.dataset.area){const keepSit=S.sit;S=Object.assign(fresh(),{area:b.dataset.area,sit:S.area?'':keepSit})}});
- if(b.dataset.lens)return keep(()=>S.lens=b.dataset.lens);
+ if(b.dataset.lens){keep(()=>S.lens=b.dataset.lens);if(b.dataset.lens==='n'){const z=document.getElementById('ki-brille-panel');if(z)z.scrollIntoView({behavior:'smooth',block:'start'})}return}
  if(b.dataset.s2){const k=b.dataset.s2,x=S.l[k],f=deutungFehler(x.verm);if(f.length)return msg('m2','Fast. Deine Deutung geht noch nicht weiter, weil '+f.join(' und ')+'. Beispiel: „Ich vermute, dass …, weil …“');keep(()=>x.s2=true);const z=document.getElementById('ebene3_'+k);if(z)z.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(b.dataset.s3){const x=S.l[b.dataset.s3];if(x.gr.trim().length<25||!looksText(x.gr))return msg('m3','Schreib ein, zwei ganze Sätze mit echten Wörtern. Was bleibt mit dieser Brille im Dunkeln?');return keep(()=>x.s3=true)}
  if(b.dataset.ki)return keep(()=>S.ki=b.dataset.ki);
