@@ -4,6 +4,16 @@
    links: optionale Zusatzknöpfe (PDF, Spiel). */
 window.BEITRAEGE = [
   {
+    datum: "2026-12-14",
+    titel: "Lesbar heißt noch nicht fair",
+    art: "Sprache · Verstehbarkeit",
+    kurz: "Was Lesbarkeitsindizes zeigen können und was nicht: Ein guter Wert heißt noch nicht, dass eine Aufgabe fair ist.",
+    url: "https://barbara-magdalena-mayer.github.io/artikel/lesbar-heisst-noch-nicht-fair/",
+    links: [
+      { text: "Zur Insel Verstehbar schreiben", url: "https://barbara-magdalena-mayer.github.io/lernfall/verstehbar-schreiben.html" }
+    ]
+  },
+  {
     datum: "2026-12-11",
     titel: "Tun, bevor man es kann",
     art: "Didaktik · Lernen am Optimum",

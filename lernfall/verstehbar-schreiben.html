@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
+<title>Verstehbar schreiben – Ideengarten | Barbara Magdalena Mayer</title>
+<meta name="description" content="Was Lesbarkeitsindizes messen – und was sie auslassen: Arbeitsverb, erwartete Begründung, Vorwissen, Fairness und Richtigkeit.">
+<style>
+  :root{
+    --sage:#7d8b74; --sage-dark:#5c6a54; --sage-soft:#e6eae0;
+    --rose:#c49a9a; --rose-soft:#f3e7e4;
+    --bg:#f4f2ec; --card:#fbfaf6; --text:#3c4038; --muted:#6d7268;
+    --border:#d9dccf; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;font-size:17px}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+  .kicker{font-family:Caveat,"Segoe Script",cursive;font-size:1.7rem;color:var(--sage-dark);margin:8px 0 0}
+  h1{font-family:Literata,Georgia,serif;font-weight:600;font-size:2rem;line-height:1.2;margin:.1em 0 .3em}
+  .intro{color:var(--muted);margin:0 0 6px}
+  .hint{font-size:.95rem;color:var(--muted)}
+  details.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    margin:14px 0;padding:0 18px;box-shadow:0 1px 4px rgba(90,100,80,.07)}
+  details.card summary{cursor:pointer;list-style:none;padding:16px 34px 16px 0;position:relative;
+    font-family:Literata,Georgia,serif;font-size:1.15rem;font-weight:600}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;border-radius:50%;background:var(--sage-soft);color:var(--sage-dark);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-family:inherit}
+  details.card[open] summary::after{content:"–";background:var(--rose-soft);color:#9a6f6f}
+  details.card .body{padding:0 0 18px}
+  details.card p{margin:.5em 0}
+  ul{margin:.4em 0;padding-left:1.2em}
+  li{margin:.3em 0}
+  .merk{background:var(--rose-soft);border-radius:12px;padding:12px 16px;margin:14px 0}
+  .merk .hand{font-family:Caveat,"Segoe Script",cursive;font-size:1.45rem;color:#8a5f5f}
+  .quellen{font-size:.92rem;color:var(--muted)}
+  .quellen p{margin:.35em 0;padding-left:1.4em;text-indent:-1.4em}
+
+  /* Spiel */
+  .spiel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(90,100,80,.07)}
+  .spiel h2{font-family:Literata,Georgia,serif;font-size:1.25rem;margin:.1em 0 .3em}
+  .textkarte{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--border);
+    border-radius:12px;padding:14px 16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;position:relative}
+  .textkarte:hover{border-color:var(--sage)}
+  .textkarte:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .textkarte .nr{display:none;position:absolute;top:-11px;right:12px;background:var(--sage);
+    color:#fff;border-radius:999px;min-width:26px;height:26px;padding:0 7px;
+    align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+  .textkarte.gewaehlt{border-color:var(--sage);background:var(--sage-soft)}
+  .textkarte.gewaehlt .nr{display:flex}
+  .textkarte .label{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+  .textkarte .wert{display:none;margin-top:8px;font-size:.92rem;color:var(--sage-dark);font-weight:600}
+  .spiel.aufgeloest .textkarte{cursor:default}
+  .spiel.aufgeloest .textkarte .wert{display:block}
+  .knopf{background:var(--sage);color:#fff;border:none;border-radius:999px;padding:12px 24px;
+    font:inherit;font-weight:600;cursor:pointer;margin:8px 8px 0 0;min-height:48px}
+  .knopf:hover{background:var(--sage-dark)}
+  .knopf.leise{background:var(--rose-soft);color:#8a5f5f}
+  .knopf[disabled]{opacity:.45;cursor:default}
+  #spiel-status{color:var(--muted);font-size:.95rem;min-height:1.4em}
+  #spiel-aufloesung{display:none;background:var(--sage-soft);border-radius:12px;padding:14px 16px;margin-top:14px}
+  #spiel-aufloesung .hand{font-family:Caveat,"Segoe Script",cursive;font-size:1.5rem;color:var(--sage-dark)}
+  footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+  @media print{ details.card .body{display:block} .knopf{display:none} }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">eine Insel im Ideengarten</p>
+  <h1>Verstehbar schreiben</h1>
+  <p class="intro">Diese Insel lädt dazu ein, Texte so zu schreiben, dass eine Person sie verstehen kann –
+  auch wenn sie noch keine Fachperson ist. Es geht um Lesbarkeitsindizes: kleine Formeln, die zeigen können,
+  wie schwer ein Text zu lesen ist. Und um die Frage, was diese Formeln alles nicht sehen.</p>
+  <p class="hint">Tippe auf eine Überschrift, um den Abschnitt zu öffnen. Unten wartet ein kleines Sortierspiel.</p>
+
+  <details class="card" open>
+    <summary>Was ein Lesbarkeitsindex messen kann</summary>
+    <div class="body">
+      <p>Ein Lesbarkeitsindex ist eine Formel. Sie schaut sich einen Text an und gibt einen Wert aus.
+      Der Wert lässt sich lesen als Hinweis, wie leicht oder schwer der Text zu lesen ist.</p>
+      <p>Dabei zählt die Formel nur wenige Dinge:</p>
+      <ul>
+        <li>Wie lang sind die Sätze?</li>
+        <li>Wie lang sind die Wörter?</li>
+        <li>Wie viele Silben haben die Wörter?</li>
+        <li>Wie viele lange Wörter stehen im Text?</li>
+      </ul>
+      <p>Mehr kann eine Formel nicht sehen. Sie kennt den Inhalt nicht. Sie weiß nicht, ob ein Wort
+      bekannt ist, und sie weiß nicht, was eine Person vorher schon gelernt hat.</p>
+      <p>Bekannte Indizes sind zum Beispiel:</p>
+      <ul>
+        <li><strong>Flesch Reading Ease (Flesch, 1948)</strong> – die bekannte Originalformel, meist
+        zwischen 0 und 100. Höher heißt: leichter zu lesen.</li>
+        <li><strong>Wiener Sachtextformel (Bamberger und Vanecek, 1984)</strong> – für deutsche
+        Sachtexte gemacht, sie gibt ungefähr eine Schulstufe an. Für deutsche Texte kann sie besser
+        passen als eine Formel für Englisch.</li>
+        <li><strong>LIX (Björnsson, 1968)</strong> – schaut auf Satzlänge und den Anteil langer
+        Wörter. Einfach, und für mehrere Sprachen nutzbar.</li>
+        <li><strong>SMOG (McLaughlin, 1969)</strong> – zählt vor allem Wörter mit drei oder mehr
+        Silben. SMOG wird oft im Gesundheitswesen genutzt, zum Beispiel bei Informationen für
+        Personen, die eine Behandlung bekommen.</li>
+      </ul>
+      <p>Die Namen klingen genau, die Werte wirken genau. Trotzdem bleibt es eine Schätzung.
+      Ein Index kann einen Hinweis geben – er kann kein Urteil abnehmen.</p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Was ein Index auslässt</summary>
+    <div class="body">
+      <p>Ein Index kann sehen, ob ein Satz lang ist. Er kann nicht sehen, ob eine Aufgabe fair ist.</p>
+      <p>„Nehmen Sie Stellung.“ – der Satz ist kurz, ein Index würde ihn wahrscheinlich als leicht
+      lesbar einstufen. Aber weiß eine Person dann, was zu tun ist? Nur eine Meinung schreiben?
+      Eine Entscheidung beurteilen? Gründe aus dem Fall nennen? Das steht nicht im Satz.</p>
+      <p>„Beurteilen Sie die Entscheidung und begründen Sie Ihr Urteil mit Angaben aus dem Fall.“ –
+      dieser Satz ist länger, ein Index könnte ihn als schwerer einstufen. Trotzdem kann er klarer
+      sein, weil die Aufgabe deutlicher wird.</p>
+      <p>Was die Formel auslässt:</p>
+      <ul>
+        <li>das <strong>Arbeitsverb</strong> – ist klar, was die Person tun soll?</li>
+        <li>die <strong>erwartete Begründung</strong> – steht da, ob Gründe verlangt werden?</li>
+        <li>das <strong>Vorwissen</strong> – konnte das vorher gelernt und geübt werden?</li>
+        <li>die <strong>Fairness</strong> – kann eine Person ihr fachliches Können zeigen,
+        auch in ungewohnter Satzstellung?</li>
+        <li>die <strong>Richtigkeit</strong> – ein glatter Text kann falsch sein, ein schwerer
+        Text kann stimmen.</li>
+      </ul>
+      <div class="merk"><span class="hand">Lesbar ist ein Anfang. Fair ist mehr.</span></div>
+      <p>Ein guter Wert heißt also nicht: Diese Aufgabe ist fair. Und ein schlechter Wert heißt
+      nicht automatisch: Diese Aufgabe ist unfair. Manchmal ist ein Fachwort nötig, zum Beispiel
+      wenn eine Beobachtung an ein Team weitergegeben wird. Dann darf das Wort nicht einfach
+      gestrichen werden, nur damit der Wert besser wird.</p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Verstehbarkeit ist mehr als einfache Sprache</summary>
+    <div class="body">
+      <p>Einfache Sprache ist eine Technik: kurze Sätze, bekannte Wörter, wenig Verschachtelung.
+      Verstehbarkeit fragt weiter: Kann eine Person die Aufgabe lösen? Weiß sie, was verlangt ist?
+      Kann sie ihre Antwort begründen?</p>
+      <p>Das gilt besonders für Lernende, die noch keine Fachpersonen sind. Für sie sollte der Text
+      nicht schwerer sein als die Sache selbst. Wer eine Aufgabe nicht versteht, kann nicht zeigen,
+      was fachlich gekonnt wird – dann misst die Aufgabe Sprache statt Können, und das kann
+      Ungleichheit verstärken.</p>
+      <p>Auch bei Texten aus einer KI lohnt sich dieser Blick: KI-Texte wirken oft glatt und leicht
+      lesbar, auch wenn sie leer oder falsch sind. Ein guter Lesbarkeitswert sagt nichts über
+      Richtigkeit. Erst selbst urteilen, dann prüfen – das bleibt nötig.</p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Als ersten Blick nutzen – in vier Schritten</summary>
+    <div class="body">
+      <p><strong>1. Wert ansehen.</strong> Text in ein Prüfwerkzeug geben, für Deutsch zum Beispiel
+      die Wiener Sachtextformel. Wert merken, aber nicht blind glauben.</p>
+      <p><strong>2. Lange Stellen suchen.</strong> Sind die Sätze sehr lang? Stehen viele lange Wörter
+      in einem Satz? Lässt sich ein Satz teilen, ohne dass der Sinn verloren geht?</p>
+      <p><strong>3. Inhaltlich prüfen.</strong> Ist das Arbeitsverb deutlich? Wird eine Begründung
+      erwartet, und steht das da? Wurde das vorher geübt? Sind Fachwörter nötig oder erklärbar?</p>
+      <p><strong>4. Mit einer echten Person prüfen.</strong> Versteht sie die Aufgabe? Weiß sie,
+      was sie schreiben soll? Wo bleibt sie hängen? Das ist oft ehrlicher als jede Zahl.</p>
+      <p>Gerade bei einem Glossar kann ein Index helfen: Ein Glossar soll schwierige Wörter erklären.
+      Wenn die Erklärung selbst schwer zu lesen ist, hilft sie wenig.</p>
+    </div>
+  </details>
+
+  <section class="spiel" id="spiel" aria-label="Sortierspiel">
+    <p class="kicker">spielend prüfen</p>
+    <h2>Welcher Text ist am leichtesten zu verstehen?</h2>
+    <p>Drei kurze Texte, alle frei erfunden. Tippe sie in der Reihenfolge an:
+    zuerst den leichtesten, dann den mittleren, dann den schwersten.
+    Es gibt kein Falsch, das dich festhält – die Auflösung kommt in jedem Fall.</p>
+    <p id="spiel-status">Tippe den Text an, der für dich am leichtesten zu verstehen ist.</p>
+
+    <button type="button" class="textkarte" data-id="ki">
+      <span class="nr" aria-hidden="true"></span>
+      <span class="label">Text A</span>
+      <span class="text">Die Person ist müde. Sie soll mehr lächeln. Dann geht es ihr gut. Eine Pause ist nicht nötig.</span>
+      <span class="wert"></span>
+    </button>
+
+    <button type="button" class="textkarte" data-id="klar">
+      <span class="nr" aria-hidden="true"></span>
+      <span class="label">Text B</span>
+      <span class="text">Beurteilen Sie, ob die Person eine Pause braucht, und begründen Sie Ihr Urteil mit Angaben aus der Situation.</span>
+      <span class="wert"></span>
+    </button>
+
+    <button type="button" class="textkarte" data-id="schwer">
+      <span class="nr" aria-hidden="true"></span>
+      <span class="label">Text C</span>
+      <span class="text">Die Durchführung einer Beurteilung der Pausenbedürftigkeit erfolgt unter Berücksichtigung situationsbezogener Angaben.</span>
+      <span class="wert"></span>
+    </button>
+
+    <button type="button" class="knopf" id="spiel-aufloesen" disabled>Auflösung zeigen</button>
+    <button type="button" class="knopf leise" id="spiel-nochmal" hidden>Nochmal sortieren</button>
+
+    <div id="spiel-aufloesung" role="status"></div>
+  </section>
+
+  <details class="card">
+    <summary>Quellen</summary>
+    <div class="body quellen">
+      <p>Bamberger, R., &amp; Vanecek, E. (1984). <em>Lesen – Verstehen – Lernen – Schreiben.
+      Die Schwierigkeitsstufen von Texten deutscher Sprache.</em> Jugend und Volk; Diesterweg.</p>
+      <p>Björnsson, C.-H. (1968). <em>Läsbarhet.</em> Liber.</p>
+      <p>Flesch, R. (1948). A new readability yardstick. <em>Journal of Applied Psychology,
+      32</em>(3), 221–233.</p>
+      <p>McLaughlin, G. H. (1969). SMOG grading: A new readability formula.
+      <em>Journal of Reading, 12</em>(8), 639–646.</p>
+    </div>
+  </details>
+
+  <nav aria-label="Weiter" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px">
+<a href="https://barbara-magdalena-mayer.github.io/artikel/lesbar-heisst-noch-nicht-fair/" style="background:var(--sage);color:#fff;text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:600">Blogbeitrag: Lesbar heißt noch nicht fair</a>
+<a href="https://barbara-magdalena-mayer.github.io/spiele/glossar/" style="background:var(--rose-soft);color:#8a5f5f;text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:600">Zum Glossar</a>
+<a href="https://barbara-magdalena-mayer.github.io/landkarte/#verstehbar" style="background:var(--sage-soft);color:var(--sage-dark);text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:600">Zurück zur Ideenlandkarte</a></nav>
+<footer>Verstehbar schreiben · eine Insel im Ideengarten · Stand: Dezember 2026 · <a href="https://barbara-magdalena-mayer.github.io/ueber-mich.html#impressum">Impressum</a></footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var spiel = document.getElementById("spiel");
+  var karten = Array.prototype.slice.call(spiel.querySelectorAll(".textkarte"));
+  var status = document.getElementById("spiel-status");
+  var knopfAufloesen = document.getElementById("spiel-aufloesen");
+  var knopfNochmal = document.getElementById("spiel-nochmal");
+  var aufloesung = document.getElementById("spiel-aufloesung");
+  var reihenfolge = [];
+  var fertig = false;
+
+  // LIX: Woerter pro Satz + Anteil langer Woerter (> 6 Buchstaben) in Prozent.
+  function lix(text){
+    var saetze = text.split(/[.!?]+/).filter(function(s){ return s.trim().length > 0; });
+    var woerter = text.replace(/[.!?,;:„“"()]/g, " ").split(/\s+/).filter(Boolean);
+    var lang = woerter.filter(function(w){ return w.length > 6; }).length;
+    if (!saetze.length || !woerter.length) return 0;
+    return Math.round(woerter.length / saetze.length + 100 * lang / woerter.length);
+  }
+  function lixText(wert){
+    if (wert < 30) return "sehr leicht";
+    if (wert < 40) return "leicht";
+    if (wert < 50) return "mittel";
+    if (wert < 60) return "schwer";
+    return "sehr schwer";
+  }
+
+  karten.forEach(function(karte){
+    karte.addEventListener("click", function(){
+      if (fertig) return;
+      var id = karte.getAttribute("data-id");
+      var pos = reihenfolge.indexOf(id);
+      if (pos !== -1) {           // Antippen nimmt die Wahl zurueck
+        reihenfolge.splice(pos, 1);
+      } else if (reihenfolge.length < 3) {
+        reihenfolge.push(id);
+      }
+      zeichnen();
+    });
+  });
+
+  function zeichnen(){
+    karten.forEach(function(karte){
+      var pos = reihenfolge.indexOf(karte.getAttribute("data-id"));
+      karte.classList.toggle("gewaehlt", pos !== -1);
+      karte.querySelector(".nr").textContent = pos === -1 ? "" : String(pos + 1);
+    });
+    knopfAufloesen.disabled = reihenfolge.length !== 3;
+    if (reihenfolge.length === 0) {
+      status.textContent = "Tippe den Text an, der für dich am leichtesten zu verstehen ist.";
+    } else if (reihenfolge.length === 1) {
+      status.textContent = "Gut. Jetzt den mittleren Text antippen.";
+    } else if (reihenfolge.length === 2) {
+      status.textContent = "Und jetzt den schwersten Text antippen.";
+    } else {
+      status.textContent = "Alle drei sortiert. Du kannst noch umsortieren oder die Auflösung zeigen.";
+    }
+  }
+
+  knopfAufloesen.addEventListener("click", function(){
+    if (reihenfolge.length !== 3 || fertig) return;
+    fertig = true;
+    spiel.classList.add("aufgeloest");
+    knopfAufloesen.hidden = true;
+    knopfNochmal.hidden = false;
+
+    var werte = {};
+    karten.forEach(function(karte){
+      var wert = lix(karte.querySelector(".text").textContent);
+      werte[karte.getAttribute("data-id")] = wert;
+      karte.querySelector(".wert").textContent =
+        "LIX-Wert: " + wert + " (" + lixText(wert) + ") – kleiner heißt: für die Formel leichter.";
+    });
+
+    var deine = reihenfolge.map(function(id){
+      return {ki:"A", klar:"B", schwer:"C"}[id];
+    }).join(" → ");
+    status.textContent = "Deine Reihenfolge: " + deine + ". Die Formel sortiert: A → B → C.";
+
+    aufloesung.innerHTML =
+      '<p><span class="hand">Die Überraschung:</span></p>' +
+      '<p>Text A gewinnt bei der Formel klar – kurze Sätze, kurze Wörter, bester Wert. ' +
+      'Aber Text A ist leer und kann sogar schaden: „Mehr lächeln, keine Pause nötig“ ' +
+      'schiebt alles auf die Person und übersieht die Lage. So glatt kann ein KI-Text klingen: ' +
+      'leicht zu lesen, trotzdem falsch.</p>' +
+      '<p>Text B ist für die Formel schwerer, aber als Aufgabe am klarsten: Arbeitsverb ' +
+      '(beurteilen, begründen) und erwartete Begründung stehen da. Eine Person weiß, was zu tun ist.</p>' +
+      '<p>Text C ist auch für die Formel der schwerste – viele lange Wörter, ein einziger Satz. ' +
+      'Hier stimmen Formel und Gefühl überein.</p>' +
+      '<p>Ein Index misst die Oberfläche. Verstehen, Fairness und Richtigkeit muss eine Person prüfen.</p>';
+    aufloesung.style.display = "block";
+  });
+
+  knopfNochmal.addEventListener("click", function(){
+    fertig = false;
+    reihenfolge = [];
+    spiel.classList.remove("aufgeloest");
+    aufloesung.style.display = "none";
+    aufloesung.innerHTML = "";
+    knopfAufloesen.hidden = false;
+    knopfNochmal.hidden = true;
+    karten.forEach(function(karte){ karte.querySelector(".wert").textContent = ""; });
+    zeichnen();
+  });
+
+  zeichnen();
+})();
+</script>
+</body>
+</html>
