@@ -6,7 +6,7 @@
   var U='https://barbara-magdalena-mayer.github.io/';
   var G=U+'grundbegriffe.html';
   var ITEMS={
-    lernorte:{t:'Digitale dritte Lernorte',s:'Was ich baue',u:G+'#t1',a:'t1'},
+    lernorte:{t:'Digitale Lernorte',s:'Was ich baue',u:G+'#t1',a:'t1'},
     ki:{t:'Eine KI, die irren darf',s:'Das Plus ist die KI',u:G+'#t1c',a:'t1c'},
     theorie:{t:'Was ist eine Pflegetheorie?',s:'Kurz erklärt',u:G+'#t2',a:'t2'},
     henderson:{t:'Henderson',s:'Kraft · Wille · Wissen',u:G+'#t3',a:'t3'},
