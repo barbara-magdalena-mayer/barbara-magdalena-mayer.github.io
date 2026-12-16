@@ -198,7 +198,7 @@ Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](https://barb
 **Zahlen und Angebote**
 
 - Institut der deutschen Wirtschaft: [Schatten-KI: Beschäftigte sind schneller als ihre Betriebe](https://www.iwkoeln.de/fileadmin/user_upload/Studien/Kurzberichte/PDF/2026/IW-Kurzbericht_2026-Schatten-KI.pdf), IW-Kurzbericht 63/2026
-- channelpartner: [Bitkom-Umfrage unter Lehrkräften zu KI](https://www.channelpartner.de/article/4205568/jeder-funfte-lehrer-ist-ki-komplettverweigerer.html)
+- Bitkom (2026): [Schule und KI: Große Chancen, ungleiche Voraussetzungen](https://www.bitkom.org/Presse/Presseinformation/Schule-und-KI-Grosse-Chancen-ungleiche-Voraussetzungen). Presseinformation, 5. August 2026.
 - FWU: [Aus telli wird AIS.chat](https://fwu.de/wp-content/uploads/2026/05/PM-Aus-tellli-wird-AIS.chat_.pdf), Mai 2026
 
 *Stand: 12. November 2026. Die Rechtslage ändert sich schnell. Diese Handreichung ist keine Rechtsberatung.*
