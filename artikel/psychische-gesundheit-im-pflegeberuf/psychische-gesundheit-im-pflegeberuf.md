@@ -153,7 +153,7 @@ Der Plan darf sich verändern. Prüfe ihn nach einigen Wochen oder nach einer be
 
 ## Wann professionelle Hilfe wichtig ist
 
-Wende dich an eine geeignete Fachperson, wenn Beschwerden anhalten, zunehmen oder deinen Schlaf, Alltag und deine Arbeit deutlich beeinträchtigen. Erste Anlaufstellen können die Hausarztpraxis, eine psychotherapeutische Praxis, der betriebsärztliche Dienst, eine Beratungsstelle oder ein Krisendienst sein. Das Bundesgesundheitsportal verweist außerhalb der Öffnungszeiten außerdem auf den ärztlichen Bereitschaftsdienst unter **116 117**. ([gesund.bund.de, Psychische Krisen](https://gesund.bund.de/wege-im-gesundheitswesen/erwachsenenleben/notfaelle/psychische-krisen))
+Wende dich an eine geeignete Fachperson, wenn Beschwerden anhalten, zunehmen oder deinen Schlaf, Alltag und deine Arbeit deutlich beeinträchtigen. Erste Anlaufstellen können die Hausarztpraxis, eine psychotherapeutische Praxis, der betriebsärztliche Dienst, eine Beratungsstelle oder ein Krisendienst sein. Das Bundesgesundheitsportal verweist außerhalb der Öffnungszeiten außerdem auf den ärztlichen Bereitschaftsdienst unter **116 117**. ([gesund.bund.de, Psychische Krisen](https://gesund.bund.de/wege-im-gesundheitswesen/erwachsenenleben/psychische-gesundheit/anlaufstellen-bei-psychischen-krisen))
 
 Die TelefonSeelsorge ist anonym, kostenfrei und rund um die Uhr erreichbar unter **0800 1110111**, **0800 1110222** oder **116 123**. ([TelefonSeelsorge Deutschland](https://www.telefonseelsorge.de/telefon/))
 
