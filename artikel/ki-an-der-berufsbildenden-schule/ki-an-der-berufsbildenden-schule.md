@@ -33,7 +33,7 @@ Diese Handreichung erklärt, was rechtlich gilt und worauf du achtest. Sie ist f
 | Öffentliche Berufsschule oder Berufsfachschule | DSGVO, Schulgesetz und Datenschutzgesetz des Landes |
 | Private Schule, Schule eines Unternehmens oder Krankenhauses | DSGVO und Bundesdatenschutzgesetz |
 | Schule eines katholischen Trägers | Gesetz über den Kirchlichen Datenschutz (KDG), neu gefasst 2026 |
-| Schule eines evangelischen Trägers | EKD-Datenschutzgesetz (DSG-EKD), neu gefasst 2026 |
+| Schule eines evangelischen Trägers | EKD-Datenschutzgesetz (DSG-EKD), neu gefasst 2025 |
 
 Pflegeschulen sind meist keine Berufsschulen. Viele gehören zu einem Krankenhaus oder einem kirchlichen Träger.
 
@@ -178,12 +178,12 @@ Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](https://barb
 **Recht und Aufsicht**
 
 - Verordnung (EU) 2024/1689 (KI-Verordnung), geändert durch Verordnung (EU) 2026/1744. Lesehilfe: [EU AI Act Explorer](https://explorer.artificialintelligenceact.eu/en/)
-- Heuking: [KI-Omnibus 2026: Trilog-Einigung zur Änderung des AI Acts bringt längere Fristen und weniger Bürokratie](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/ki-omnibus-2026-trilog-einigung-zur-aenderung-des-ai-act-bringt-laengere-fristen-und-weniger-buerokratie.html)
-- sicherio: [KI-Kompetenz nach Art. 4, neue Fassung seit 27.07.2026](https://sicherio.de/ratgeber/ki-compliance/ki-kompetenz)
-- usd: [KI-Omnibus: die neuen Fristen des EU AI Act](https://www.usd.de/ki-omnibus-was-aendert-sich-am-eu-ai-act/)
-- Heuking: [EuG bestätigt Wirksamkeit des EU-US Data Privacy Framework](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/eug-bestaetigt-wirksamkeit-des-eu-us-data-privacy-framework.html) (3. September 2025)
+- [Verordnung (EU) 2026/1744 vom 8. Juli 2026 (Digital-Omnibus-Verordnung zur KI)](https://data.europa.eu/eli/reg/2026/1744/oj). Amtsblatt der Europäischen Union, 24. Juli 2026.
+- Bundesnetzagentur: [KI-Kompetenz nach Artikel 4 der KI-Verordnung](https://www.bundesnetzagentur.de/ki-kompetenz).
+- Gericht der Europäischen Union: [Urteil vom 3. September 2025, T-553/23, Latombe/Kommission](https://curia.europa.eu/juris/documents.jsf?num=T-553/23) (Datenschutzrahmen EU-USA). Rechtsmittel eingelegt, C-703/25 P.
 - Datenschutzkonferenz: [Orientierungshilfe Künstliche Intelligenz und Datenschutz](https://www.datenschutzkonferenz-online.de/media/oh/20240506_DSK_Orientierungshilfe_KI_und_Datenschutz.pdf), Version 1.0, Mai 2024
-- dr-datenschutz: [Kirchlicher Datenschutz: DSGVO, DSG-EKD und KDG im Überblick](https://www.dr-datenschutz.de/der-datenschutz-in-der-kirche/)
+- Katholisches Datenschutzzentrum: [Gesetz über den Kirchlichen Datenschutz (KDG), Fassung 2026](https://www.katholisches-datenschutzzentrum.de/wp-content/uploads/2026/07/kdg-und-kdg-dvo-2026-fassung-der-dbk-vollversammlung-2025-rev-10.pdf).
+- Evangelische Kirche in Deutschland: [EKD-Datenschutzgesetz (DSG-EKD), Neufassung vom 15. Januar 2025](https://kirchenrecht-ekd.de/pdf/57226.pdf). Amtsblatt der EKD.
 - Datenschutz-Grundverordnung; § 203 Strafgesetzbuch; Geschäftsgeheimnisgesetz; § 60a Urheberrechtsgesetz (https://www.gesetze-im-internet.de/urhg/__60a.html); § 87 Betriebsverfassungsgesetz; Pflegeberufe-Ausbildungs- und Prüfungsverordnung; Schulgesetze der Länder
 
 **Bildung und Gesundheitswesen**
