@@ -199,21 +199,21 @@ const DEF = {
   "def": "Sharable Content Object Reference Model: eine Sammlung von E-Learning-Standards, die die ADL Initiative im Jahr 2000 veröffentlicht hat. Sie regelt, wie Lerninhalte über ein gemeinsames Datenmodell und eine Schnittstelle mit der Lernplattform sprechen, wie sie als Paket von einem System ins andere wandern, wie sie beschrieben werden, damit man sie wiederverwenden kann, und in welcher Reihenfolge sie angeboten werden. Für neue Lerneinheiten empfiehlt die ADL heute xAPI und cmi5.",
   "quelle": {
    "t": "ADL Initiative: SCORM",
-   "u": "https://adlnet.gov/past-projects/scorm"
+   "u": "https://scorm.com/scorm-explained/"
   }
  },
  "xapi": {
   "def": "Eine Spezifikation der ADL Initiative, die Lernleistungen über den ganzen Lernweg hinweg erfasst. Sie entstand im Projekt Tin Can und ist seit 2023 als IEEE 9274.1.1-2023 ein veröffentlichter Standard (auch xAPI 2.0 genannt).",
   "quelle": {
    "t": "ADL Initiative: xAPI Officially Becomes a Published IEEE Standard (2023)",
-   "u": "https://adlnet.gov/news/2023/11/22/xAPI-Officially-Becomes-a-Published-IEEE-Standard"
+   "u": "https://standards.ieee.org/ieee/9274.1.1/7321/"
   }
  },
  "cmi5": {
   "def": "Eine Spezifikation zum Verpacken und Ausliefern von Lerninhalten, 2015 von der AICC und der ADL Initiative als Alternative zu SCORM geschaffen. cmi5 baut auf xAPI auf und ergänzt Regeln für Start, Anmeldung, Sitzung, Rückmeldung und Kursaufbau zwischen Lernplattform und Inhalt.",
   "quelle": {
    "t": "ADL Initiative: cmi5 Specification",
-   "u": "https://adlnet.gov/projects/cmi5-specification"
+   "u": "https://aicc.github.io/CMI-5_Spec_Current/"
   }
  },
  "dsgvo": {
