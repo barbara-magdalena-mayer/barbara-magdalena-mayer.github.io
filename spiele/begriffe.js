@@ -199,7 +199,7 @@ const DEF = {
   "def": "Sharable Content Object Reference Model: eine Sammlung von E-Learning-Standards, die die ADL Initiative im Jahr 2000 veröffentlicht hat. Sie regelt, wie Lerninhalte über ein gemeinsames Datenmodell und eine Schnittstelle mit der Lernplattform sprechen, wie sie als Paket von einem System ins andere wandern, wie sie beschrieben werden, damit man sie wiederverwenden kann, und in welcher Reihenfolge sie angeboten werden. Für neue Lerneinheiten empfiehlt die ADL heute xAPI und cmi5.",
   "quelle": {
    "t": "ADL Initiative: SCORM",
-   "u": "https://scorm.com/scorm-explained/"
+   "u": "https://adlnet.gov/past-projects/scorm"
   }
  },
  "xapi": {
@@ -220,7 +220,7 @@ const DEF = {
   "def": "Verordnung (EU) 2016/679 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten. Gesundheitsdaten gehören nach Art. 9 zu den besonderen Kategorien, deren Verarbeitung grundsätzlich verboten und nur ausnahmsweise erlaubt ist.",
   "quelle": {
    "t": "Datenschutz-Grundverordnung, Artikel 9",
-   "u": "https://dsgvo-gesetz.de/art-9-dsgvo/"
+   "u": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   }
  }
 };
