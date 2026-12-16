@@ -177,7 +177,7 @@ Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](https://barb
 
 **Recht und Aufsicht**
 
-- Verordnung (EU) 2024/1689 (KI-Verordnung), geändert durch Verordnung (EU) 2026/1744. Lesehilfe: [EU AI Act Explorer](https://explorer.artificialintelligenceact.eu/en/)
+- Verordnung (EU) 2024/1689 (KI-Verordnung), geändert durch Verordnung (EU) 2026/1744. [Amtlicher Text bei EUR-Lex](https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=OJ%3AL_202401689)
 - [Verordnung (EU) 2026/1744 vom 8. Juli 2026 (Digital-Omnibus-Verordnung zur KI)](https://data.europa.eu/eli/reg/2026/1744/oj). Amtsblatt der Europäischen Union, 24. Juli 2026.
 - Bundesnetzagentur: [KI-Kompetenz nach Artikel 4 der KI-Verordnung](https://www.bundesnetzagentur.de/ki-kompetenz).
 - Gericht der Europäischen Union: [Urteil vom 3. September 2025, T-553/23, Latombe/Kommission](https://curia.europa.eu/juris/documents.jsf?num=T-553/23) (Datenschutzrahmen EU-USA). Rechtsmittel eingelegt, C-703/25 P.
