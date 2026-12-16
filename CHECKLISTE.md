@@ -27,6 +27,7 @@ Damit kein Spiel irgendwo fehlt. Jeder Punkt muss erledigt sein, bevor ein Spiel
 - [ ] **`index.html`** (Startseite „Bildungswissenschaft und KI“): nur wenn die Arbeit zum Thema unter „Aktuell“ gehört
 
 ## Quellen
+- [ ] Keine Positionspapiere, Verbandsumfragen oder Pressemitteilungen von Interessengruppen (Regel oben in `CLAUDE.md`)
 - [ ] Jeder Link führt zum öffentlichen Original, keine Werbe- oder Verkaufsseiten (Regel oben in `CLAUDE.md`)
 
 ## 4. Testen vor dem Hochladen

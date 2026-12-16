@@ -41,9 +41,7 @@ Pflegeschulen sind meist keine Berufsschulen. Viele gehören zu einem Krankenhau
 
 **Prüfungen haben eigene Regeln.** Abschlussprüfungen werden je nach Beruf von der Kammer oder vom Staat abgenommen. Unerlaubte Hilfsmittel gelten dort als Täuschung.
 
-**Ohne Angebot weicht man aus.** In einer großen Befragung des Instituts der deutschen Wirtschaft (Frühjahr 2026) sagten 29,1 Prozent der Menschen, die beruflich KI nutzen, dass sie dafür auch KI verwenden, die ihr Arbeitgeber nicht bereitgestellt hat. Man nennt das Schatten-KI. Bei Lehrkräften nutzt laut einer Bitkom-Umfrage jede vierte private KI-Zugänge für die Schule.
-
-**KI-Kompetenz gehört in die Ausbildung.** Die Kultusministerkonferenz verlangt einen konstruktiv-kritischen Umgang mit KI in der Bildung (KMK 2024). Für die Pflege fordert die Deutsche Krankenhausgesellschaft, dass KI-Kompetenz in die Lehrpläne der Pflege und der anderen Gesundheitsberufe kommt (DKG 2025). Wer KI später im Beruf sicher nutzen soll, muss sie vorher ausprobieren und hinterfragen dürfen.
+**KI-Kompetenz gehört in die Ausbildung.** Die Kultusministerkonferenz verlangt einen konstruktiv-kritischen Umgang mit KI in der Bildung (KMK 2024). Wer KI später im Beruf sicher nutzen soll, muss sie vorher ausprobieren und hinterfragen dürfen.
 
 > **Am Beispiel Pflege: der strengste Fall**
 >
@@ -191,14 +189,11 @@ Im Lernspiel [„Daten in der Ausbildung: Darf das in den Chat?“](https://barb
 - Kultusministerkonferenz (2016): Bildung in der digitalen Welt
 - Kultusministerkonferenz (2021): Lehren und Lernen in der digitalen Welt
 - Kultusministerkonferenz (2024): Handlungsempfehlung für die Bildungsverwaltung zum Umgang mit Künstlicher Intelligenz in schulischen Bildungsprozessen
-- Deutsche Krankenhausgesellschaft (2025): [Nutzung von Künstlicher Intelligenz (KI) im Krankenhaus – Thesen und Forderungen der Deutschen Krankenhausgesellschaft (23.10.2025)](https://www.dkgev.de/fileadmin/default/Mediapool/1_DKG/1.3_Politik/Positionen/2025-10-23_DKG-Positionspapier_KI_im_Krankenhaus.pdf)
 - Alles, S., Falck, J., Flick, M., Schulz, R. (2025): [KI-Kompetenzen für Lehrende und Lernende. Aus der Praxis für die Praxis – eine adaptierbare Basis](https://zenodo.org/records/15047793) (Version v2, 18. März 2025)
 - Bekiaridis, G. (2024): Ergänzung des DigCompEDU-Rahmenwerks: Skizzierung der Fähigkeiten und Kompetenzen von pädagogischen Fachkräften im Zusammenhang mit KI in der Bildung (G. Attwell, Hrsg.). Bremen: Universität Bremen, Institut Technik und Bildung (AI Pioneers).
 
-**Zahlen und Angebote**
+**Angebote**
 
-- Institut der deutschen Wirtschaft: [Schatten-KI: Beschäftigte sind schneller als ihre Betriebe](https://www.iwkoeln.de/fileadmin/user_upload/Studien/Kurzberichte/PDF/2026/IW-Kurzbericht_2026-Schatten-KI.pdf), IW-Kurzbericht 63/2026
-- Bitkom (2026): [Schule und KI: Große Chancen, ungleiche Voraussetzungen](https://www.bitkom.org/Presse/Presseinformation/Schule-und-KI-Grosse-Chancen-ungleiche-Voraussetzungen). Presseinformation, 5. August 2026.
 - FWU: [Aus telli wird AIS.chat](https://fwu.de/wp-content/uploads/2026/05/PM-Aus-tellli-wird-AIS.chat_.pdf), Mai 2026
 
 *Stand: 12. November 2026. Die Rechtslage ändert sich schnell. Diese Handreichung ist keine Rechtsberatung.*
