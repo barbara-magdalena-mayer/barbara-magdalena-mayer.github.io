@@ -41,7 +41,9 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 nav.top ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.95rem}
 nav.top ul a{text-decoration:none;color:var(--muted)}
 nav.top ul a:hover{color:var(--tief);text-decoration:underline}
-header.profil{padding:56px 0 36px}
+header.profil{padding:56px 0 36px;display:grid;gap:24px;align-items:center}
+@media(min-width:640px){header.profil{grid-template-columns:150px 1fr;gap:32px}}
+.foto{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff;box-shadow:0 2px 14px rgba(47,82,64,.15)}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.2;margin:0 0 10px;color:var(--tief)}
 .rolle{margin:0 0 22px;color:var(--muted);font-size:1.05rem}
 .kern{font-family:var(--serif);font-size:1.2rem;line-height:1.5;margin:0 0 8px;max-width:36em}
@@ -88,10 +90,13 @@ footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;
 
 <main id="inhalt" class="wrap">
 <header class="profil">
+  <img class="foto" src="bilder/barbara-portraet-2026-12.webp" width="150" height="150" alt="Porträt von Barbara Magdalena Mayer">
+  <div>
   <h1>Barbara Magdalena Mayer</h1>
   <p class="rolle">Krankenschwester · Bildungswissenschaftlerin (B. A.) · Masterstudium Bildungswissenschaft, FernUniversität in Hagen</p>
   <p class="kern">Ich arbeite in der Pflegebildung und beschäftige mich mit der Frage, wie Pflegelernende mit digitalen Lernspielen lernen.</p>
   <span class="stand">Stand: Dezember 2026</span>
+  </div>
 </header>
 
 <section id="forschung" aria-labelledby="h-forschung">
