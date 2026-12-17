@@ -1,212 +1,48 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="index, follow">
-<title>Barbara Magdalena Mayer · Pflegebildung und Bildungswissenschaft</title>
-<meta name="description" content="Barbara Magdalena Mayer, Krankenschwester und Bildungswissenschaftlerin (B. A.). Forschungsinteresse: Wie denken Pflegelernende beim Lernen mit digitalen Lernspielen?">
-<link rel="canonical" href="https://barbara-magdalena-mayer.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Barbara Magdalena Mayer · Pflegebildung und Bildungswissenschaft">
-<meta property="og:description" content="Forschungsinteresse: Wie denken Pflegelernende beim Lernen mit digitalen Lernspielen? Lautes Denken, Pflegedidaktik, Serious Games.">
-<meta property="og:url" content="https://barbara-magdalena-mayer.github.io/">
-<meta property="og:image" content="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay-1200.png">
-<meta property="og:locale" content="de_DE">
-<script>/* Alte Abschnittslinks der früheren Startseite (z. B. #impressum, #datenschutz) führen zu „Über mich“. */(function(){var h=location.hash.slice(1);if(h&&!document.getElementById(h)&&["impressum","datenschutz","h-ueber","h-kontakt"].indexOf(h)>-1){location.replace("ueber-mich.html#"+h)}})();</script>
-<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="bilder/logo/barmagmay.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="bilder/logo/apple-touch-icon.png">
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barbara Magdalena Mayer · Pflegebildung und Bildungswissenschaft</title><meta name="description" content="Barbara Magdalena Mayer, Krankenschwester und Bildungswissenschaftlerin. Ich baue digitale Lernorte. Verstehbarkeit, unsichtbare Spielregeln und Bibliothek, meine gesammelten Quellen."><link rel="canonical" href="https://barbara-magdalena-mayer.github.io/">
 <style>
-@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/literata-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/literata-latin-600-normal.woff2") format("woff2")}
-@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2")}
-:root{
-  --bg:#f4f5f1; --surface:#fdfcf9; --ink:#2f3634; --muted:#5f665f;
-  --line:#dde2d8; --tief:#2f5240; --akzent:#6d8570; --zart:#e6ece2;
-  --serif:"Literata",Georgia,serif;
-  --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:1.05rem;-webkit-text-size-adjust:100%}
-a{color:var(--tief);text-underline-offset:3px}
-a:hover{color:var(--akzent)}
-.wrap{max-width:760px;margin:0 auto;padding:0 22px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
-nav.top{border-bottom:1px solid var(--line);background:var(--surface)}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}
-.marke img{width:32px;height:32px}
-nav.top ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.95rem}
-nav.top ul a{text-decoration:none;color:var(--muted)}
-nav.top ul a:hover{color:var(--tief);text-decoration:underline}
-header.profil{padding:56px 0 36px;display:grid;gap:24px;align-items:center}
-@media(min-width:640px){header.profil{grid-template-columns:150px 1fr;gap:32px}}
-.fotobox{margin:0;width:150px}.fotobox figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px}
-.foto{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff;box-shadow:0 2px 14px rgba(47,82,64,.15)}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.2;margin:0 0 10px;color:var(--tief)}
-.rolle{margin:0 0 22px;color:var(--muted);font-size:1.05rem}
-.kern{font-family:var(--serif);font-size:1.2rem;line-height:1.5;margin:0 0 8px;max-width:36em}
-.stand{display:inline-block;margin-top:14px;font-size:.88rem;color:var(--tief);background:var(--zart);border-radius:6px;padding:3px 10px}
-section{padding:40px 0;border-top:1px solid var(--line)}
-.label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--akzent);font-weight:600;margin:0 0 6px}
-h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.3;margin:0 0 14px;color:var(--tief)}
-h3{font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 6px;color:var(--ink)}
-p{margin:0 0 14px}
-.leitfrage{border-left:3px solid var(--tief);padding:4px 0 4px 16px;margin:0 0 18px;font-family:var(--serif);font-size:1.12rem}
-dl.eckdaten{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:18px 0 0;font-size:.98rem}
-dl.eckdaten dt{font-weight:600;color:var(--muted)}
-dl.eckdaten dd{margin:0}
-.karten{display:grid;gap:14px;margin-top:8px}
-.karte{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.karte .meta{font-size:.88rem;color:var(--muted);margin:0 0 8px}
-.karte p{margin:0 0 8px}
-.karte a.mehr{font-weight:600}
-ol.literatur{padding-left:0;list-style:none;margin:0}
-ol.literatur li{padding:10px 0 10px 1.6em;text-indent:-1.6em;border-bottom:1px dotted var(--line);font-size:.98rem}
-ol.literatur li:last-child{border-bottom:0}
-.hinweis{font-size:.92rem;color:var(--muted)}
-.zweispaltig{display:grid;gap:18px}
-@media(min-width:680px){.zweispaltig{grid-template-columns:1fr 1fr}}
-.kasten-begruendung{margin-top:28px}
-.kasten-begruendung h3{margin-top:0}
-.material-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:32px}
-.knopf{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--tief);color:#fff;text-decoration:none;font-weight:600}
-.knopf:hover{background:var(--akzent);color:#fff}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:.92rem;color:var(--muted)}
-footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 18px}
-</style>
-</head>
-<body>
-<a class="skip" href="#inhalt">Zum Inhalt</a>
-<nav class="top" aria-label="Hauptnavigation">
-  <div class="wrap">
-    <a class="marke" href="https://barbara-magdalena-mayer.github.io/"><img src="bilder/logo/barmagmay.svg" alt="" width="32" height="32">Barbara Magdalena Mayer</a>
-    <ul>
-      <li><a href="#forschung">Forschungsinteresse</a></li>
-      <li><a href="#lernangebote">Lernangebote</a></li>
-      <li><a href="#literatur">Literatur</a></li>
-      <li><a href="#beitraege">Beiträge</a></li><li><a href="material/">Material</a></li>
-      <li><a href="spielzimmer/">Spielzimmer</a></li>
-      <li><a href="ueber-mich.html">Über mich</a></li>
-    </ul>
-  </div>
-</nav>
+:root{--sage:#9caf9a;--sage2:#e7ede4;--rose:#d9a7ad;--rose2:#f6e8e9;--blue:#7d93a8;--ink:#334155;--muted:#64748b;--bg:#f7f5f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+.vorschau{background:var(--rose2);border:1px solid var(--rose);border-radius:14px;padding:10px 14px;font-size:.95rem}
+h1{font-size:2.2rem;line-height:1.15;margin:28px 0 6px;font-weight:650}
+.caveat{font-family:"Segoe Script","Bradley Hand",cursive;color:#8a6d72;font-size:1.45rem}
+.lead{font-size:1.12rem;max-width:42rem}
+.linie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.karte{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px}
+.karte h2,.karte h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.bib{background:linear-gradient(135deg,var(--sage2),#fff);border-color:var(--sage)}
+a{color:#526b7d;text-decoration-thickness:1px;text-underline-offset:3px}
+.knopf{display:inline-block;margin-top:10px;background:var(--sage);color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px}
+.flur{margin-top:42px}.flur>p{color:var(--muted);max-width:40rem}
+.tueren{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.tuer{background:#fff;border:1px solid #e2e8f0;border-top:8px solid var(--sage);border-radius:16px;padding:18px;min-height:150px}
+.tuer:nth-child(2){border-top-color:var(--rose)}.tuer:nth-child(3){border-top-color:var(--blue)}.tuer:nth-child(4){border-top-color:var(--rose)}.tuer:nth-child(5){border-top-color:var(--sage)}.tuer:nth-child(6){border-top-color:var(--blue)}
+.tuer p{color:var(--muted);margin:.3rem 0 0}
+footer{margin-top:44px;color:var(--muted);font-size:.95rem;border-top:1px solid #e2e8f0;padding-top:16px}
+</style></head><body><main>
+<p class="caveat">Meine Werkstatt, ein Portfolio</p>
+<h1>Barbara Magdalena Mayer</h1>
+<p class="lead"><strong>Krankenschwester · Bildungswissenschaftlerin.</strong><br>Ich baue digitale Lernorte. Pflege ist ein Beispiel.</p>
+<p class="lead">Mich interessiert, wie Lernen verständlich wird, und welche unausgesprochenen Erwartungen dabei mitspielen. Verstehbarkeit und unsichtbare Spielregeln sind die Linie, an der ich arbeite.</p>
 
-<main id="inhalt" class="wrap">
-<header class="profil">
-  <figure class="fotobox"><img class="foto" src="bilder/barbara-portraet-2026-12.webp" width="150" height="150" alt="Porträt von Barbara Magdalena Mayer vor einem Weihnachtsbaum"><figcaption>KI-bearbeitetes Porträt</figcaption></figure>
-  <div>
-  <h1>Barbara Magdalena Mayer</h1>
-  <p class="rolle">Krankenschwester · Bildungswissenschaftlerin (B. A.)</p>
-  <p class="kern">Ich arbeite in der Pflegebildung und beschäftige mich mit der Frage, wie Pflegelernende mit digitalen Lernspielen lernen.</p>
-  <span class="stand">Stand: Dezember 2026</span>
-  </div>
-</header>
-
-<section id="forschung" aria-labelledby="h-forschung">
-  <p class="label">Forschungsinteresse</p>
-  <h2 id="h-forschung">Wie denken Pflegelernende beim Spielen?</h2>
-  <p class="leitfrage">Welche Denk- und Deutungsprozesse zeigen Auszubildende in der Pflege, wenn sie in einem fallbasierten Lernspiel eine Pflegesituation bearbeiten?</p>
-  <p>Zu Serious Games in der Pflegebildung gibt es viele Wirksamkeitsstudien. Eine Meta-Analyse über 70 Studien findet deutliche Effekte auf Lernleistung und Wissen, bei Fertigkeiten fallen sie kleiner aus (Nylén-Eriksen et al., 2025). Wenig untersucht ist, was beim Spielen im Kopf der Lernenden geschieht.</p>
-  <p>Hier setzt die Methode des Lauten Denkens an: Lernende sprechen ihre Gedanken während der Aufgabe aus. Für die pflegedidaktische Untersuchung von Serious Games wurde sie zuletzt weiterentwickelt (Jeremias-Pölking, 2025).</p>
-  <dl class="eckdaten">
-    <dt>Methode</dt><dd>Lautes Denken während des Spielens, anschließendes Nachgespräch</dd>
-    <dt>Theorie</dt><dd>Interaktionistische Pflegedidaktik (Darmann-Finck, 2010)</dd>
-    <dt>Ausblick</dt><dd>Weiterentwicklung eines Lernspiels in Zyklen (Design-Based Research)</dd>
-    <dt>Stand</dt><dd>Ideenskizze, in Planung. Noch keine Erhebung.</dd>
-  </dl>
+<section class="linie" aria-label="Vorne">
+<article class="karte bib"><h2>Bibliothek</h2><p class="caveat">meine gesammelten Quellen</p><p>Eine nach Alphabet sortierte Auswahl aus Büchern, Literatur und Zeitschriften. Hier habe ich nachgelesen, hier habe ich mich informiert.</p><a class="knopf" href="didaktische-werkstatt/bibliothek/">Bibliothek, meine gesammelten Quellen</a></article>
+<article class="karte"><h2>Verstehbarkeit</h2><p>Lesbar heißt noch nicht fair. Ein Text darf nicht schwerer sein als die Sache selbst.</p><a href="artikel/lesbar-heisst-noch-nicht-fair/">Lesbar heißt noch nicht fair</a></article>
+<article class="karte"><h2>Unsichtbare Spielregeln</h2><p>Manche Erwartungen stehen nirgends. Wer sie nicht kennt, spielt trotzdem mit. Ich mache sie sichtbar, statt sie vorauszusetzen.</p></article>
+<article class="karte"><h2>Warum Begründungen?</h2><p>Offene Forschungsfrage: Wie unterscheiden sich die Denkprozesse von Pflegelernenden, wenn sie ihre Begründung selbst formulieren oder aus Vorschlägen auswählen?</p><p>In den Lernspielen geht es nicht nur um die Entscheidung, sondern auch um ihre Begründung.</p><p><a href="lernfall/nachtdienst-zimmer-14/">Nachtdienst Lernfall ansehen</a> · <a href="spiele/ueberleitung/">Überleitung ansehen</a> · <a href="spiele/kontakt-aufnehmen/">Kontakt aufnehmen ansehen</a></p></article>
 </section>
 
-<section id="lernangebote" aria-labelledby="h-lernangebote">
-  <p class="label">Lernangebote in Weiterentwicklung</p>
-  <h2 id="h-lernangebote">Drei Lernspiele, die ich weiterentwickle</h2>
-  <p>Diese drei Prototypen passen zum Forschungsinteresse. Ich überarbeite sie, damit sie als Lerngegenstand untersucht werden können. Sie sind noch nicht erprobt.</p>
-  <div class="karten">
-    <article class="karte">
-      <h3>Was siehst du wirklich, und was vermutest du nur?</h3>
-      <p class="meta">Fallbasiertes Lernspiel · Nachtdienst · Prototyp seit Oktober 2026</p>
-      <p>Wahrnehmen, deuten, begründen in einer nächtlichen Pflegesituation. Kandidat für die Studie zum Lauten Denken.</p>
-      <a class="mehr" href="lernfall/nachtdienst-zimmer-14/">Prototyp ansehen →</a>
-    </article>
-    <article class="karte">
-      <h3>Was kommt beim Pflegedienst an?</h3>
-      <p class="meta">Fallbasiertes Lernspiel · Überleitung Klinik – ambulante Pflege · Prototyp seit November 2026</p>
-      <p>Entscheiden und begründen an der Schnittstelle, mit einer KI-Zweitstimme, die sich irren kann.</p>
-      <a class="mehr" href="spiele/ueberleitung/">Prototyp ansehen →</a>
-    </article>
-    <article class="karte">
-      <h3>Drei Begegnungen, die nicht laufen wie erhofft</h3>
-      <p class="meta">Lernspiel · Kommunikation und Beziehung · Prototyp seit Oktober 2026</p>
-      <p>Kontakt aufnehmen in schwierigen Situationen. Bezug zur interaktionistischen Pflegedidaktik.</p>
-      <a class="mehr" href="spiele/kontakt-aufnehmen/">Prototyp ansehen →</a>
-    </article>
-  </div>
-  <aside class="material-box kasten-begruendung" aria-labelledby="h-begruendung">
-    <h3 id="h-begruendung">Warum Begründungen?</h3>
-    <p class="leitfrage">Offene Forschungsfrage: Wie unterscheiden sich die Denkprozesse von Pflegelernenden, wenn sie ihre Begründung selbst formulieren oder aus Vorschlägen auswählen?</p>
-    <p>In den Lernspielen geht es nicht nur um die Entscheidung, sondern auch um ihre Begründung. Im Nachtdienst-Lernfall formulieren Lernende jede Begründung selbst und sehen am Ende ihren ganzen Weg mit allen Begründungen.</p>
-    <p>Die Lernforschung spricht dafür, im Spiel zum Erklären anzuregen. Eine Meta-Analyse über 107 Vergleiche fand einen kleinen Vorteil, wenn Lernspiele das Lernen gezielt unterstützen, etwa durch Aufforderungen zum Nachdenken und Erklären (Wouters &amp; van Oostendorp, 2013). In einem Experiment mit einer spielähnlichen Lernumgebung half es, die Begründung aus mehreren Vorschlägen auszuwählen. Frei eingetippte Begründungen brachten dagegen kaum einen Vorteil (Johnson &amp; Mayer, 2010). Untersucht wurden dort Studierende an einem Spiel über Stromkreise, nicht Pflegelernende.</p>
-    <p class="hinweis">Mit dem Lauten Denken lässt sich beobachten, was in beiden Fällen im Kopf geschieht. Noch nicht untersucht.</p>
-  </aside>
-</section>
-
-<section id="literatur" aria-labelledby="h-literatur">
-  <p class="label">Literatur</p>
-  <h2 id="h-literatur">Literatur zum Forschungsinteresse</h2>
-  <p class="hinweis">Eine Auswahl, mit der ich arbeite. Sie wächst mit. Wo es ein frei zugängliches Original gibt, ist es verlinkt.</p>
-  <ol class="literatur">
-    <li>Darmann-Finck, I. (2010). <em>Interaktion im Pflegeunterricht. Begründungslinien der Interaktionistischen Pflegedidaktik.</em> Peter Lang.</li>
-    <li>Darmann-Finck, I., Schepers, C., Wolf, K. D. &amp; Küster, J. (2021). Digital unterstütztes Lernen in der Pflegeausbildung. Die Care Reflection Online (CARO)-Lernumgebung. <em>MedienPädagogik, Jahrbuch Medienpädagogik 16</em>, 317–345. <a href="https://www.medienpaed.com/article/download/1038/1024/4060">Volltext</a></li>
-    <li>Ericsson, K. A. &amp; Simon, H. A. (1993). <em>Protocol Analysis. Verbal Reports as Data</em> (überarb. Aufl.). MIT Press.</li>
-    <li>Jeremias-Pölking, C. (2025). Serious Games in der Pflegebildung pflegedidaktisch untersuchen. Die Methode des Lauten Denkens zur Forschung in der digitalen Pflegebildung. <em>Pädagogik der Gesundheitsberufe</em>, (4), 191–199. <a href="https://zeitschrift-paedagogik.de/archiv/artikel/568662/serious-games-in-der-pflegebildung-pflegedidaktisch-untersuchen-die-methode-des-lauten-denkens-zur-forschung-i">Verlagsseite</a></li>
-    <li>Jeremias-Pölking, C., Knab, C., Hoffmann, B., Dütthorn, N., Hülsken-Giesler, M., Peters, M. &amp; Pechuel, R. (2020). Learning Analytics im Kontext komplexer Fallsimulationen personenbezogener Dienstleistungsberufe. <em>MedienPädagogik</em>, 235–253. <a href="https://doi.org/10.21240/mpaed/00/2020.11.16.x">doi:10.21240/mpaed/00/2020.11.16.x</a></li>
-    <li>Johnson, C. I. &amp; Mayer, R. E. (2010). Applying the self-explanation principle to multimedia learning in a computer-based game-like environment. <em>Computers in Human Behavior, 26</em>(6), 1246–1252. <a href="https://doi.org/10.1016/j.chb.2010.03.025">doi:10.1016/j.chb.2010.03.025</a></li>
-    <li>Kerres, M., Bormann, M. &amp; Vervenne, M. (2009). Didaktische Konzeption von Serious Games: Zur Verknüpfung von Spiel- und Lernangeboten. <em>MedienPädagogik</em>. <a href="https://doi.org/10.21240/MPAED/00/2009.08.25.X">doi:10.21240/MPAED/00/2009.08.25.X</a></li>
-    <li>Koivisto, J.-M., Haavisto, E., Niemi, H., Haho, P., Nylund, S. &amp; Multisilta, J. (2018). Design principles for simulation games for learning clinical reasoning: A design-based research approach. <em>Nurse Education Today, 60</em>, 114–120. <a href="https://pubmed.ncbi.nlm.nih.gov/29096383/">PubMed</a></li>
-    <li>Nylén-Eriksen, M., Stojiljkovic, M., Lillekroken, D., Lindeflaten, K. et al. (2025). Game-thinking; utilizing serious games and gamification in nursing education – a systematic review and meta-analysis. <em>BMC Medical Education</em>. <a href="https://doi.org/10.1186/s12909-024-06531-7">doi:10.1186/s12909-024-06531-7</a></li>
-    <li>Wouters, P. &amp; van Oostendorp, H. (2013). A meta-analytic review of the role of instructional support in game-based learning. <em>Computers &amp; Education, 60</em>(1), 412–425. <a href="https://doi.org/10.1016/j.compedu.2012.07.018">doi:10.1016/j.compedu.2012.07.018</a></li>
-  </ol>
-  <p class="hinweis" style="margin-top:14px">Die frühere, breitere Quellensammlung liegt in der <a href="didaktische-werkstatt/bibliothek/">Bibliothek</a>.</p>
-</section>
-
-<section id="beitraege" aria-labelledby="h-beitraege">
-  <div class="material-box">
-    <p class="label">Material</p>
-    <h2>Material zum Herunterladen</h2>
-    <p>Handreichungen und Mandalas als PDF, frei für den eigenen Unterricht und zum Weitergeben.</p>
-    <a class="knopf" href="material/">Material ansehen →</a>
-  </div>
-  <div class="zweispaltig">
-    <div>
-      <p class="label">Beiträge</p>
-      <h2 id="h-beitraege">Texte mit Datum</h2>
-      <p>Kurze Beiträge und Handreichungen. Jeder trägt sein Veröffentlichungsdatum.</p>
-      <a href="blog/">Alle Beiträge →</a>
-    </div>
-    <div>
-      <p class="label">Spielzimmer</p>
-      <h2>Frühere Prototypen</h2>
-      <p>Lernspiele und Sammlungen aus Oktober bis Dezember 2026, mit Datum. Sie werden nicht weiterentwickelt.</p>
-      <a href="spielzimmer/">Zum Spielzimmer →</a>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <ul>
-      <li><a href="ueber-mich.html">Über mich</a></li>
-      <li><a href="ueber-mich.html#impressum">Impressum</a></li>
-      <li><a href="ueber-mich.html#datenschutz">Datenschutz</a></li>
-      <li><a href="https://bsky.app/profile/3armagmay.bsky.social">Bluesky</a></li>
-      <li><a href="https://www.instagram.com/3armagmay/">Instagram</a></li>
-    </ul>
-    <p>Kontakt: barbara.magdalena.mayer@web.de</p>
-    <p>Idee, Didaktik und Texte sind von mir. Ich arbeite mit KI-Unterstützung beim Programmieren, bei Texten und bei Bildern.</p>
-  </div>
-</footer>
-</body>
-</html>
+<section class="flur"><h2>Ein langer Flur, ein paar Türen</h2>
+<p>Hinter den Türen liegen die Sachen, die über die Zeit entstanden sind. Man kann hingehen, man muss nicht.</p>
+<div class="tueren">
+<article class="tuer"><h3>Digitale Lernwerkstatt</h3><p>Arbeitsproben und digitale Lernorte zum Ausprobieren.</p><p><a href="arbeitsproben.html">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Didaktische Werkstatt</h3><p>Unterricht verstehen, gestalten und reflektieren. Regale, die mit der Arbeit wachsen.</p><p><a href="didaktische-werkstatt/">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Spielebucht und Ideengarten</h3><p>Spiele als Bojen, Inseln als Themen, Schätze zum Finden.</p><p><a href="landkarte/">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Geschichten</h3><p>Kleine Geschichten, in Ruhe zu lesen.</p><p><a href="landkarte/geschichten/">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Handreichungen</h3><p>Kurze Handreichungen aus der eigenen Arbeit, auch in der Bibliothek zu finden.</p><p><a href="didaktische-werkstatt/bibliothek/">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Blog</h3><p>Stücke zu Verstehbarkeit, KI und Lernen.</p><p><a href="blog/">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Material</h3><p>Material zum Herunterladen aus der eigenen Arbeit.</p><p><a href="material/">Tür öffnen</a></p></article>
+<article class="tuer"><h3>Spielzimmer</h3><p>Frühere Prototypen und Spiele zum Ausprobieren.</p><p><a href="spielzimmer/">Tür öffnen</a></p></article>
+</div></section>
+<footer><p>Bildung verstehen. Lernen gestalten. Wissen teilen.</p><p><a href="ueber-mich.html">Über mich</a> · <a href="ueber-mich.html#impressum">Impressum</a> · <a href="ueber-mich.html#datenschutz">Datenschutz</a> · <a href="https://bsky.app/profile/3armagmay.bsky.social">Bluesky</a> · <a href="https://www.instagram.com/3armagmay/">Instagram</a></p><p>Kontakt: barbara.magdalena.mayer@web.de</p><p>Idee, Didaktik und Texte sind von mir. Ich arbeite mit KI-Unterstützung beim Programmieren, bei Texten und bei Bildern.</p></footer>
+</main></body></html>
