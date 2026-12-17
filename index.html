@@ -69,6 +69,9 @@ ol.literatur li:last-child{border-bottom:0}
 .hinweis{font-size:.92rem;color:var(--muted)}
 .zweispaltig{display:grid;gap:18px}
 @media(min-width:680px){.zweispaltig{grid-template-columns:1fr 1fr}}
+.material-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:32px}
+.knopf{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--tief);color:#fff;text-decoration:none;font-weight:600}
+.knopf:hover{background:var(--akzent);color:#fff}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:.92rem;color:var(--muted)}
 footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 18px}
 </style>
@@ -82,7 +85,7 @@ footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;
       <li><a href="#forschung">Forschungsinteresse</a></li>
       <li><a href="#lernangebote">Lernangebote</a></li>
       <li><a href="#literatur">Literatur</a></li>
-      <li><a href="#beitraege">Beiträge</a></li>
+      <li><a href="#beitraege">Beiträge</a></li><li><a href="material/">Material</a></li>
       <li><a href="spielzimmer/">Spielzimmer</a></li>
       <li><a href="ueber-mich.html">Über mich</a></li>
     </ul>
@@ -158,6 +161,12 @@ footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;
 </section>
 
 <section id="beitraege" aria-labelledby="h-beitraege">
+  <div class="material-box">
+    <p class="label">Material</p>
+    <h2>Material zum Herunterladen</h2>
+    <p>Handreichungen und Mandalas als PDF, frei für den eigenen Unterricht und zum Weitergeben.</p>
+    <a class="knopf" href="material/">Material ansehen →</a>
+  </div>
   <div class="zweispaltig">
     <div>
       <p class="label">Beiträge</p>
