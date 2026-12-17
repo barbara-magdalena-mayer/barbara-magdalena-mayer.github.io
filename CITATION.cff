@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Wenn du diese Arbeit zitierst, nutze bitte diese Angaben."
+title: "Lernspiel-Prototypen zur Pflegebildung (Ideengarten)"
+type: software
+authors:
+  - family-names: Mayer
+    given-names: Barbara Magdalena
+repository-code: "https://github.com/barbara-magdalena-mayer/barbara-magdalena-mayer.github.io"
+url: "https://barbara-magdalena-mayer.github.io/"
+date-released: 2026-12-17
+abstract: "Prototypen fallbasierter Lernspiele fuer die Pflegebildung. Stand: Ideenskizze, noch nicht erprobt."
+keywords:
+  - Pflegebildung
+  - Serious Games
+  - Lernspiele
+  - Lautes Denken
