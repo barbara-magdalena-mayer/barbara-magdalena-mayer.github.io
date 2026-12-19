@@ -80,8 +80,8 @@ Object.assign(B, {
     bsp:"Das Programm der Klinik schickt den Bogen an das Programm des Pflegedienstes. Dort erscheint in der Übersicht nur das angekreuzte Feld.", also:["ueberleitung","zucker"]}, UEB)
 });
 
-/* Aus Barbaras Master Bildungswissenschaft, Hausarbeit zu KI-gestützter Fallarbeit (November 2026) */
-const MA = {datum:"November 2026", herkunft:"Master Bildungswissenschaft, Hausarbeit"};
+/* Aus Forschung und Gestaltung zu KI-gestützter Fallarbeit (November 2026) */
+const MA = {datum:"November 2026", herkunft:"Forschung und Gestaltung"};
 Object.assign(B, {
   generativeki: Object.assign({wort:"generative KI", f:"ki",
     kurz:"KI, die neue Inhalte erzeugt: Texte, Bilder oder Töne. Sie setzt aus gelernten Mustern etwas zusammen, das wahrscheinlich passt. Das klingt oft richtig, auch wenn es falsch ist.",

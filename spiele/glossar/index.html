@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Was heißt das eigentlich? Mein mitwachsendes Glossar Pflege und Digitales</title>
-<meta name="description" content="Lernjournal von Barbara Magdalena Mayer: Wörter aus der digitalen Welt, die in der Pflege, in Berichten und im Studium begegnen, einfach erklärt, von A bis Z, mit einem kleinen Spiel: erst selbst erklären, dann vergleichen.">
+<meta name="description" content="Lernjournal von Barbara Magdalena Mayer: Wörter aus der digitalen Welt, die in der Pflege und in Berichten begegnen, einfach erklärt, von A bis Z, mit einem kleinen Spiel: erst selbst erklären, dann vergleichen.">
 <script src="../../spielende.js"></script>
 <script src="../begriffe.js"></script>
 <style>
@@ -286,7 +286,7 @@ function render(){
   <nav class="top" aria-label="Navigation"><a href="../../arbeitsproben.html">← Zurück zu den Arbeitsproben</a></nav>
   <div><span class="eyebrow">Digitale Bildung · Lernjournal · wächst mit</span>
   <h1>Was heißt das eigentlich? <span class="q">Mein mitwachsendes Glossar Pflege und Digitales</span></h1></div>
-  <p class="lead">Hier sammle ich die Wörter aus der digitalen Welt, die mir in der Pflege, in Berichten und in meinem Studium begegnen. Jedes Wort steht hier mit einer einfachen Erklärung, einem Beispiel und dem Tag, an dem ich es aufgenommen habe. Die Liste wächst mit jedem Spiel und mit meinem Studium. Unten siehst du, wann welche Wörter dazugekommen sind.</p>
+  <p class="lead">Hier sammle ich die Wörter aus der digitalen Welt, die mir in der Pflege und in Berichten begegnen. Jedes Wort steht hier mit einer einfachen Erklärung, einem Beispiel und dem Tag, an dem ich es aufgenommen habe. Die Liste wächst mit jedem Spiel. Unten siehst du, wann welche Wörter dazugekommen sind.</p>
   <div class="stand"><b>${ALLE.length} Wörter</b> · zuletzt ergänzt: ${esc(LETZTE.herkunft)}, ${esc(LETZTE.datum)} · neu: ${LETZTE.keys.map(k=>esc(B[k].wort)).join(", ")}</div>
   <details class="ziele"><summary>Das kannst du hier: ${fertig} von ${ALLE.length} Wörtern selbst erklärt</summary><ul>
     <li class="${fertig>0?"got":""}">Du erklärst ein Wort zuerst in eigenen Worten und vergleichst dann.</li>
@@ -323,7 +323,7 @@ function render(){
   </section>
 
   <h3>Woher kommen die Wörter?</h3>
-  <div class="source">Aus meinen Lernspielen, aus Berichten über Kliniken und KI und aus meinem Studium der Bildungswissenschaft. Jedes Wort hat eine Erklärung in einfacher Sprache und ein Beispiel. Wo es eine fachliche oder rechtliche Definition gibt, steht sie mit Quelle dabei, sinngemäß wiedergegeben. Weitere Quellen stehen in dem Spiel, aus dem das Wort kommt.</div>
+  <div class="source">Aus meinen Lernspielen und aus Berichten über Kliniken und KI. Jedes Wort hat eine Erklärung in einfacher Sprache und ein Beispiel. Wo es eine fachliche oder rechtliche Definition gibt, steht sie mit Quelle dabei, sinngemäß wiedergegeben. Weitere Quellen stehen in dem Spiel, aus dem das Wort kommt.</div>
   <div id="spielende"></div>
   <footer>Lernjournal von Barbara Magdalena Mayer · Wörter gesammelt und erklärt mit KI-Unterstützung · Deine eigenen Erklärungen bleiben in deinem Browser. Stand ${esc(B[ALLE[0]].datum)}.</footer>`;
   spiel(); liste("");

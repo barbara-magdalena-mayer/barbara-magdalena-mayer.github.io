@@ -11,7 +11,7 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 
 ## Angaben zur Person
 - Nur: Krankenschwester, Bildungswissenschaftlerin (B. A.), arbeitet in der Pflegebildung.
-- Nichts darüber hinaus. Keine Angaben zu Studium, Prüfungen oder Arbeiten, keine Hochschulnamen, keine Lebensgeschichte, keine privaten Pfade oder Dateinamen.
+- Nichts darüber hinaus. Keine Angaben zu Ausbildungsweg, Prüfungen oder Arbeiten, keine Hochschulnamen, keine Lebensgeschichte, keine privaten Pfade oder Dateinamen.
 - Keine Abschlussarbeit nennen oder verlinken.
 - Zu Rechten, Lizenzen und Verkauf steht nichts auf der Seite, solange Barbara nichts anderes sagt.
 
