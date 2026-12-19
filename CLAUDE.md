@@ -1,3 +1,5 @@
+**Wort „Verstehbarkeit“ (Barbara, 19.12.2026):** Nur im Sinn von Antonovsky (Kohärenzgefühl, Salutogenese) verwenden. Für Textverständlichkeit „Verständlichkeit“ oder „Erkennbarkeit der Anforderung“ schreiben. Adressen und ids wie `lernfall/verstehbar-schreiben.html` und `#verstehbar` bleiben, damit Links nicht brechen.
+
 # Regeln für diese Seite
 
 Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftrag von Barbara.
