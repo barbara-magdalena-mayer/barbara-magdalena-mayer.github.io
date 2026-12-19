@@ -5,7 +5,7 @@ Damit kein Spiel irgendwo fehlt. Jeder Punkt muss erledigt sein, bevor ein Spiel
 ## 1. Ablage
 - [ ] Eigener Ordner: `spiele/<kurzer-name>/index.html` – oder ein eigenes Repo (dann erreichbar unter `https://barbara-magdalena-mayer.github.io/<repo>/`; Rückweg und Figur mit voller Adresse)
 - [ ] Bilder als eigene Dateien daneben (WebP), **nicht** in die HTML-Datei eingebettet
-- [ ] Figur aus `bilder/barbara-figur.webp` einbauen (Pfad im Spiel: `../../bilder/barbara-figur.webp`): auf normalen Seiten den `bmm-figur`-Block vor `</body>` kopieren (z. B. aus `index.html`) – fest unten rechts in der Ecke wie ein Knopf (Figur 132 px hoch und ruhig, darunter das runde Logo barmagmay+ (`bilder/logo/barmagmay.svg`), das alle paar Sekunden hüpft; Platz am Seitenende frei), auf dem Handy am Seitenende; im Schulrechner oben rechts; in Spielen ohne Seitenscrollen unten rechts im Spielbereich – wenn dort Bedienelemente liegen (z. B. Nachtdienst: Hilfe oben rechts), links in der Mitte (`position:fixed;left:12px;top:50%`), auf dem Handy ausblenden
+- [ ] Figur aus `bilder/barbara-figur.webp` einbauen (Pfad im Spiel: `../../bilder/barbara-figur.webp`): auf normalen Seiten den `bmm-figur`-Block vor `</body>` kopieren (z. B. aus `index.html`) – fest unten rechts in der Ecke wie ein Knopf (Figur 132 px hoch und ruhig, darunter das runde Logo barmagmay+ (`bilder/logo/barmagmay.svg`), das alle paar Sekunden hüpft; Platz am Seitenende frei), auf dem Handy am Seitenende; in Spielen ohne Seitenscrollen unten rechts im Spielbereich – wenn dort Bedienelemente liegen (z. B. Nachtdienst: Hilfe oben rechts), links in der Mitte (`position:fixed;left:12px;top:50%`), auf dem Handy ausblenden
 
 ## 2. Im Spiel selbst
 - [ ] Logo barmagmay+ als Browser-Symbol im Kopf: `<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">` und `apple-touch-icon.png` (aus einer bestehenden Seite kopieren)
@@ -22,7 +22,7 @@ Damit kein Spiel irgendwo fehlt. Jeder Punkt muss erledigt sein, bevor ein Spiel
 - [ ] **`arbeitsproben.html`** (Arbeitsproben, früher Startseite) – kurz halten! Aufbau: Zwischenüberschrift „Helfende Berufe“ mit 2–3 Arbeiten, „Handwerkliche Berufe“ mit 2–3 Arbeiten, dann „Alles auf einen Blick“. Die neue Arbeit kommt mit „Neu ·“ und dunkler Karte an den Anfang ihres Bereichs; was dafür rausfällt, steht weiter in `ueber-mich.html`. Volle Adressen, Farben abwechseln.
 - [ ] **`ueber-mich.html`** – eigener `<article class="work">`-Eintrag im richtigen Bereich, Etikett beginnt mit dem Blick, mit Form, Interaktion, Lernabsicht, KI
 - [ ] **`grundbegriffe.html`** – Abschnitt „Die Arbeitsproben erklärt“, im richtigen Bereich, Buchstaben neu durchzählen
-- [ ] Gegenprobe: Suche nach dem Namen eines bestehenden Spiels (z. B. `schulrechner`) – überall, wo es auftaucht, muss auch das neue Spiel stehen
+- [ ] Gegenprobe: Suche nach dem Namen eines bestehenden Spiels (z. B. `maschine`) – überall, wo es auftaucht, muss auch das neue Spiel stehen
 
 - [ ] **`index.html`** (Startseite „Bildungswissenschaft und KI“): nur wenn die Arbeit zum Thema unter „Aktuell“ gehört
 

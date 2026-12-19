@@ -553,7 +553,7 @@ const NET = [
     say: "Schreibt jeden Schritt auf, wie ein Bautagebuch auf der Baustelle: auch was schiefging und wie es behoben wurde.",
     code: "Du · hast dich korrigiert · KI-Vorschlag 1" },
   { k: "speicher", way: "tagebuch", name: "Speicher", tech: "Fachwort LRS", color: "var(--teal)",
-    say: "Sammelt die Bautagebücher an einem Ort, zum Beispiel bei der Schule.",
+    say: "Sammelt die Bautagebücher an einem Ort, zum Beispiel bei der Einrichtung.",
     code: "POST /xapi/statements → 200 OK" }
 ];
 const Q4 = [
@@ -562,7 +562,7 @@ const Q4 = [
   { q: "Welches Teil schreibt auf, dass du dich bei der KI erst geirrt und dann korrigiert hast?", a: "schreiber",
     why: "Das Abnahmeprotokoll kennt nur das Ende: bestanden, 100. Den Weg mit Irrtum und Korrektur kennt nur das Bautagebuch." },
   { q: "Die Lehrkraft soll wissen, dass du bestanden hast. Dein Lernweg soll aber bei dir bleiben. Welches Teil schaltest du aus?", a: "speicher",
-    why: "Ohne Speicher bleibt das Bautagebuch auf deinem Gerät. Du siehst deinen Weg, die Schule nicht. Das Abnahmeprotokoll kommt trotzdem an. Ob der Weg bei dir bleiben soll oder bei der Schule, das ist die Frage dieses Lernpfads." }
+    why: "Ohne Speicher bleibt das Bautagebuch auf deinem Gerät. Du siehst deinen Weg, die Einrichtung nicht. Das Abnahmeprotokoll kommt trotzdem an. Ob der Weg bei dir bleiben soll oder bei der Einrichtung, das ist die Frage dieses Lernpfads." }
 ];
 let net = { bote: true, moodle: true, schreiber: true, speicher: true };
 function round4() {
@@ -579,7 +579,7 @@ function round4() {
   $("#stage").innerHTML = `
     <span class="eyebrow" style="color:var(--green)">Wem gehört dein Lernweg?</span>
     <h2>Runde 4 · Wie kommt das Ergebnis zur Lehrkraft?</h2>
-    <div class="task">Deine kleine Einheit rechnet. Aber in der Berufsschule läuft sie in einer Lernplattform, und die Lehrkraft will wissen, wie es gelaufen ist.<br>
+    <div class="task">Deine kleine Einheit rechnet. Aber am Ausbildungsort läuft sie in einer Lernplattform, und die Lehrkraft will wissen, wie es gelaufen ist.<br>
       <b>Stell dir vor: Du bist 16 und im ersten Lehrjahr.</b> Du machst die große Wand-Einheit. Du rechnest drei Wände, glaubst erst der KI, rechnest nach und korrigierst dich. Im Test hast du 100 Punkte.<br>
       <b>Schalte die Teile aus und wieder an.</b> Was erfährt die Lehrkraft? Was behältst du?</div>
     ${way("abnahme", "Weg 1 · Das Abnahmeprotokoll: Ist es geschafft?")}
@@ -634,7 +634,7 @@ function drawNet(changed) {
     bote: n.bote ? "Der Bote ist wieder da. Das Ergebnis kommt in der Lernplattform an." : "Ohne Bote rechnest du ganz normal, aber niemand bringt dein Ergebnis zur Lernplattform. Dort steht: nicht begonnen.",
     moodle: n.moodle ? "Die Lernplattform ist wieder da." : "Ohne Lernplattform läuft die Einheit trotzdem, zum Beispiel auf einer Website. Aber ein Abnahmeprotokoll gibt es nicht.",
     schreiber: n.schreiber ? "Der Schreiber ist wieder da. Jeder Schritt wird aufgeschrieben." : "Ohne Schreiber gibt es kein Bautagebuch. Das Abnahmeprotokoll kommt trotzdem an: bestanden, 100. Der Weg dahin ist weg.",
-    speicher: n.speicher ? "Der Speicher ist wieder da. Die Schule sammelt die Bautagebücher." : "Ohne Speicher bleibt das Bautagebuch auf deinem Gerät. Du siehst deinen Weg, die Lehrkraft nicht. Bestanden hast du trotzdem, das steht im Abnahmeprotokoll."
+    speicher: n.speicher ? "Der Speicher ist wieder da. Die Einrichtung sammelt die Bautagebücher." : "Ohne Speicher bleibt das Bautagebuch auf deinem Gerät. Du siehst deinen Weg, die Lehrkraft nicht. Bestanden hast du trotzdem, das steht im Abnahmeprotokoll."
   }[changed];
   $("#netSay").innerHTML = `<b>Was passiert?</b>${say}`;
 }

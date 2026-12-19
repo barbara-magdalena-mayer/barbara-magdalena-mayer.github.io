@@ -15,7 +15,6 @@
     optimum:{t:'Lernen am Optimum',s:'Gut handeln, in deinem Tempo',u:G+'#t7',a:'t7'},
     zweiseiten:{t:'Die Idee hinter meinen Lernfällen',s:'Handlungs- und Lernoptimum',u:U+'artikel/optimum-zwei-seiten/'},
     acht:{t:'Handreichung: Acht Schritte',s:'mit dem Fürsorge-Kompass',u:U+'artikel/psychische-gesundheit-im-pflegeberuf/'},
-    kischule:{t:'KI an der Schule',s:'Handreichung: Was ist erlaubt?',u:U+'artikel/ki-an-der-berufsbildenden-schule/'},
     glossar:{t:'Mein mitwachsendes Glossar',s:'Wörter von A bis Z',u:U+'spiele/glossar/'},
     lernpfad:{t:'Lernpfad Digitale Bildung',s:'Grundbegriffe in vier Teilen',u:U+'lernen-am-optimum-digitale-bildung.html'}
   };
