@@ -21,17 +21,6 @@ window.BEITRAEGE = [
     url: "https://barbara-magdalena-mayer.github.io/artikel/tun-bevor-man-es-kann/"
   },
   {
-    datum: "2026-11-12",
-    titel: "Deine berufsbildende Schule will KI nutzen. Was ist erlaubt?",
-    art: "Digitale Bildung · Handreichung",
-    kurz: "Datenschutz, Schweigepflicht und KI-Regeln an berufsbildenden Schulen, mit Pflege als Beispiel.",
-    url: "https://barbara-magdalena-mayer.github.io/artikel/ki-an-der-berufsbildenden-schule/",
-    links: [
-      { text: "PDF herunterladen", url: "https://barbara-magdalena-mayer.github.io/artikel/ki-an-der-berufsbildenden-schule/ki-an-der-berufsbildenden-schule.pdf", download: true },
-      { text: "Zum Spiel", url: "https://barbara-magdalena-mayer.github.io/spiele/darf-das-in-den-chat/" }
-    ]
-  },
-  {
     datum: "2026-10-15",
     titel: "Die Idee hinter meinen Lernfällen",
     art: "Didaktik · Lernen am Optimum",

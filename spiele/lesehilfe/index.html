@@ -275,14 +275,14 @@ const ZIELE = [
   "Du erklärst Begriffe wie Open Source, Cloud und Anbieterabhängigkeit in eigenen Worten.",
   "Du unterscheidest Open Source, Open Weight und proprietäre Software.",
   "Du prüfst eine KI-Zusammenfassung und findest, was nicht stimmt.",
-  "Du begründest, worauf eine Klinik oder Schule bei neuer Software achten sollte."
+  "Du begründest, worauf eine Klinik oder Einrichtung bei neuer Software achten sollte."
 ];
 function kopf(){
   const n = Math.min(Math.max((st.stufe||1)-1,0), STUFEN);
   return `<nav class="top" aria-label="Navigation"><a href="../../arbeitsproben.html">← Zurück zu den Arbeitsproben</a><button type="button" id="restart">↺ Neu beginnen</button></nav>
   <div><span class="eyebrow">Digitale Bildung · Lernen am Optimum: Lesehilfe 1</span>
   <h1>Wem gehört die Software? <span class="q">Einen Bericht über Digitales verstehen</span></h1></div>
-  <p class="lead">In Berichten über Kliniken, Schulen und KI stehen Wörter wie Open Source, Cloud oder Anbieterabhängigkeit. Hier liest du einen kurzen Bericht und entschlüsselst die Wörter Schritt für Schritt. Am Ende hast du eine eigene Begriffsliste.</p><div data-korb="ki glossar"></div>
+  <p class="lead">In Berichten über Kliniken, Einrichtungen und KI stehen Wörter wie Open Source, Cloud oder Anbieterabhängigkeit. Hier liest du einen kurzen Bericht und entschlüsselst die Wörter Schritt für Schritt. Am Ende hast du eine eigene Begriffsliste.</p><div data-korb="ki glossar"></div>
   <details class="ziele"><summary>Das kannst du hier üben: ${n} von ${STUFEN} geschafft</summary><ul>${ZIELE.map((z,i)=>`<li class="${i<n?"got":""}">${z}</li>`).join("")}</ul></details>`;
 }
 function go(n){ st.stufe = Math.max(st.stufe, n); st.cur = n; save(); render(); const h = app.querySelector("h2"); if (h) { h.setAttribute("tabindex","-1"); try { h.focus({preventScroll:true}); } catch(e){} } const p = $("#stage"); if (p) window.scrollTo({top: p.offsetTop - 12, behavior:"smooth"}); }
@@ -401,15 +401,15 @@ function s4(){
     }};
 }
 
-/* ---------- Stufe 5: Was heißt das für eine Klinik oder Schule? ---------- */
+/* ---------- Stufe 5: Was heißt das für eine Klinik oder Einrichtung? ---------- */
 const WAHL = [
   {t:"Sofort alles auf Open Source umstellen. Das ist kostenlos und sicher.", v:"nein", f:"Open Source ist nicht automatisch kostenlos und auch nicht automatisch sicher. Ohne Plan für Betrieb, Schulung und Betreuung wird ein schneller Wechsel teuer."},
   {t:"Beim bisherigen Anbieter bleiben. Ein Wechsel ist zu anstrengend.", v:"teil", f:"Das kann eine Zeit lang vernünftig sein. Aber genau so entsteht Anbieterabhängigkeit: Jedes Jahr wird der Wechsel schwerer."},
-  {t:"Erst prüfen: Wo liegen die Daten? Kann man sie später mitnehmen? Wer betreut die Software? Was kann die KI, und wer prüft sie?", v:"gut", f:"Du stellst die Fragen, um die es im Bericht eigentlich geht: Datenschutz, offene Standards, Betreuung und eine KI, die sich irren kann. Mit diesen Fragen kann eine Klinik oder Schule begründet entscheiden."}
+  {t:"Erst prüfen: Wo liegen die Daten? Kann man sie später mitnehmen? Wer betreut die Software? Was kann die KI, und wer prüft sie?", v:"gut", f:"Du stellst die Fragen, um die es im Bericht eigentlich geht: Datenschutz, offene Standards, Betreuung und eine KI, die sich irren kann. Mit diesen Fragen kann eine Klinik oder Einrichtung begründet entscheiden."}
 ];
 function s5(){
-  return { html: head(5,"Was heißt das für eine Klinik oder Schule?") + `
-    <p class="sub">Stell dir vor, deine Klinik oder Pflegeschule steht vor derselben Entscheidung. Was rätst du? Wähl aus und schreib einen Satz dazu. Erst dann bekommst du eine Rückmeldung.</p>
+  return { html: head(5,"Was heißt das für eine Klinik oder Einrichtung?") + `
+    <p class="sub">Stell dir vor, deine Klinik oder Einrichtung steht vor derselben Entscheidung. Was rätst du? Wähl aus und schreib einen Satz dazu. Erst dann bekommst du eine Rückmeldung.</p>
     <div class="list">${WAHL.map((w,i)=>`<button type="button" class="choice${st.wahl===i?" picked":""}" data-i="${i}"><span class="k">${"ABC"[i]}</span><span>${esc(w.t)}</span></button>`).join("")}</div>
     <label for="grund">Ich rate das, weil …</label>
     <textarea id="grund" placeholder="Ich rate das, weil …"></textarea>

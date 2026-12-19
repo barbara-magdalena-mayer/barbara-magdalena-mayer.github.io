@@ -18,13 +18,13 @@ const B = {
     bsp:"Viele Programme in Kliniken sind proprietär. Wenn etwas fehlt, kann nur der Hersteller es ändern."},
   lizenz: {wort:"Lizenz", f:"gehoert",
     kurz:"Die Erlaubnis, eine Software zu nutzen, mit Regeln: wie viele Personen, wie lange, was man damit darf. Bei proprietärer Software kostet sie meist jedes Jahr Geld.",
-    bsp:"Eine Pflegeschule zahlt pro Lehrkraft und Jahr für ihr Büroprogramm. Steigt der Preis, steigen die Kosten für alle."},
+    bsp:"Eine Einrichtung zahlt pro Lehrkraft und Jahr für ihr Büroprogramm. Steigt der Preis, steigen die Kosten für alle."},
   quellcode: {wort:"Quellcode", f:"gehoert",
     kurz:"Der Bauplan eines Programms, geschrieben in einer Programmiersprache. Wer ihn lesen kann, sieht, was das Programm genau tut.",
     bsp:"In den Spielen zu Messwerten und Wunden liest du kleine Stücke Quellcode in Python.", also:["messwert","wunde"]},
   opensource: {wort:"Open Source", f:"gehoert",
     kurz:"Der Quellcode ist offen. Jede und jeder darf ihn lesen, verändern und weitergeben. Das regelt eine offene Lizenz. Open Source heißt nicht automatisch kostenlos: Einrichtung, Betrieb und Betreuung kosten trotzdem.",
-    bsp:"Moodle, die Lernplattform vieler Schulen, ist Open Source. Eine Schule kann sie selbst betreiben oder einen Dienstleister bezahlen."},
+    bsp:"Moodle, die Lernplattform vieler Einrichtungen, ist Open Source. Eine Einrichtung kann sie selbst betreiben oder einen Dienstleister bezahlen."},
   cloud: {wort:"Cloud", f:"daten",
     kurz:"Die Software läuft nicht auf deinem Gerät oder im eigenen Haus, sondern auf den Rechnern eines Anbieters. Du greifst über das Internet darauf zu.",
     bsp:"Du öffnest die Dokumentation im Browser. Die Daten liegen dann in einem Rechenzentrum des Anbieters, vielleicht in einem anderen Land."},
@@ -33,7 +33,7 @@ const B = {
     bsp:"Fällt ein Rechner aus, kümmert sich die IT-Abteilung der Klinik, nicht ein Anbieter irgendwo auf der Welt."},
   dsgvo: {wort:"DSGVO", f:"daten",
     kurz:"Die Datenschutz-Grundverordnung der EU. Sie regelt, wer personenbezogene Daten wie verarbeiten darf. Gesundheitsdaten sind dort besonders geschützt. Daten in Länder außerhalb der EU zu geben, ist nur unter strengen Bedingungen erlaubt.",
-    bsp:"Ein Pflegebericht enthält Gesundheitsdaten. Wo er gespeichert wird, ist deshalb keine Nebensache.", also:["ueberleitung","darf-das-in-den-chat"]},
+    bsp:"Ein Pflegebericht enthält Gesundheitsdaten. Wo er gespeichert wird, ist deshalb keine Nebensache.", also:["ueberleitung"]},
   souveraenitaet: {wort:"digitale Souveränität", f:"daten",
     kurz:"Selbst entscheiden können: welche Software man nutzt, wo die Daten liegen und ob man später wechseln kann. Das Gegenteil ist Abhängigkeit.",
     bsp:"Eine Klinik ist souverän, wenn sie ihre Daten jederzeit mitnehmen und den Anbieter wechseln könnte, auch wenn sie es nicht tut."},
@@ -56,7 +56,6 @@ const B = {
 const SPIELE = {
   messwert:{t:"Messwerte in der Pflegedokumentation", u:"../messwert/"},
   wunde:{t:"Wunden messen und dokumentieren", u:"../wunde/"},
-  "darf-das-in-den-chat":{t:"Darf das in den Chat?", u:"../darf-das-in-den-chat/"},
   maschine:{t:"Wie lernt eine Maschine?", u:"../maschine/"},
   zucker:{t:"Blutzucker-Sensor auf der Haut", u:"../zucker/"},
   ueberleitung:{t:"Was kommt beim Pflegedienst an?", u:"../ueberleitung/"},
@@ -88,7 +87,7 @@ Object.assign(B, {
     bsp:"Du fragst nach Maßnahmen bei Atemnot, und die KI schreibt eine flüssige Liste. Ob sie stimmt, musst du selbst prüfen.", also:["ueberleitung"]}, MA),
   chatbot: Object.assign({wort:"Chatbot", f:"ki",
     kurz:"Ein Programm, mit dem man sich in Sätzen unterhält, wie in einem Chat. Viele Chatbots arbeiten heute mit generativer KI.",
-    bsp:"Ein Chatbot auf der Lernplattform beantwortet Fragen zum Pflegeprozess, auch spät am Abend.", also:["darf-das-in-den-chat"]}, MA),
+    bsp:"Ein Chatbot auf der Lernplattform beantwortet Fragen zum Pflegeprozess, auch spät am Abend.", also:["lesehilfe"]}, MA),
   llm: Object.assign({wort:"Sprachmodell (LLM)", f:"ki",
     kurz:"LLM steht für Large Language Model, großes Sprachmodell. Es hat aus sehr vielen Texten gelernt, welches Wort wahrscheinlich als Nächstes kommt. Darauf beruhen die bekannten Chatbots.",
     bsp:"Das Sprachmodell weiß nicht, wie es Person X geht. Es berechnet nur, welche Antwort zu deiner Frage passt.", also:["maschine"]}, MA),
@@ -100,7 +99,7 @@ Object.assign(B, {
     bsp:"Eine Studie mit Schülerinnen und Schülern zeigte: Wer ohne Leitplanken mit KI übte, schnitt später in der Prüfung ohne KI schlechter ab."}, MA),
   kikompetenz: Object.assign({wort:"KI-Kompetenz", f:"koennen",
     kurz:"Die Fähigkeit, KI zu verstehen, kritisch zu bewerten, sinnvoll mit ihr zusammenzuarbeiten und sie als Werkzeug zu nutzen. Einrichtungen, die KI einsetzen, müssen nach der EU-KI-Verordnung etwas dafür tun.",
-    bsp:"Du merkst, dass die KI aus dem Wort „Tagesstruktur“ einen ganzen Tagesplan erfunden hat, und widersprichst mit Begründung. Das ist KI-Kompetenz.", also:["ueberleitung","darf-das-in-den-chat","lesehilfe"]}, MA)
+    bsp:"Du merkst, dass die KI aus dem Wort „Tagesstruktur“ einen ganzen Tagesplan erfunden hat, und widersprichst mit Begründung. Das ist KI-Kompetenz.", also:["ueberleitung","lesehilfe"]}, MA)
 });
 
 /* Aus dem Lernpfad „Lernen am Optimum: Digitale Bildung“ (Lernplattform und Lerneinheit, November 2026) */
