@@ -8,6 +8,7 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 - Sachliches wissenschaftliches Profil zur Pflegebildung. Startseite: Profil, Forschungsinteresse, drei Lernspiele in Weiterentwicklung, Literatur, Beiträge, Material.
 - Frühere Prototypen liegen im Spielzimmer (`spielzimmer/`), mit Datum und dem Vermerk „nicht erprobt“. Neue Prototypen kommen ins Spielzimmer, nicht auf die Startseite.
 - Ton: sachlich, klar, ehrlich. Den Stand benennen und nichts größer darstellen, als es ist. Keine Erprobung oder Wirkung behaupten, die es nicht gibt.
+- **Zwei Arten von Seiten (Barbara, 19.12.2026):** Neben den sachlichen Seiten gibt es persönliche, spielerische Seiten (z. B. Spielzimmer, Ideenlandkarte, Fürsorge-Ecke in der Ankerbucht, Workbooks). Sie dürfen verspielt gestaltet sein, müssen aber immer professionell wirken und sich immer auf benannte Theorien mit Quelle stützen. Eine fachkundige Person soll sehen: Hier ist jemand noch unterwegs, weiß aber schon, wie es geht. „Persönlich“ heißt eigene Projekte und eigene Gestaltung, nicht Lebensgeschichte (siehe „Angaben zur Person“).
 
 ## Angaben zur Person
 - Nur: Krankenschwester, Bildungswissenschaftlerin (B. A.), arbeitet in der Pflegebildung.
