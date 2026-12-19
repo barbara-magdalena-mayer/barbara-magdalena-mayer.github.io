@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/apple-touch-icon.png">
+<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.bmm-probe b{color:#ffd1df;font-weight:600}
+.rueck{display:inline-block;margin:0 0 10px;font-size:.95rem;color:#6d8570;font-weight:600;text-decoration:none}.rueck:hover{text-decoration:underline}</style>
+<title>Klarheit in Begegnungen · Ein theoriegeleitetes Workbook | Barbara Magdalena Mayer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Literata:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Klarheit in Begegnungen (Barbara, 19.12.2026): theoriegeleitet, sechs Brillen, drei Stile zum Umschalten.
+   Keine KI: Die Nachfragen jeder Brille sind aus der Theorie geschrieben. Alles bleibt im Browser. */
+:root{--salbei:#8ba48c;--salbei-zart:#e6ece2;--salbei-tief:#6d8570;--rose:#cda3ae;--rose-zart:#f6eaed;--rose-tief:#a97a89;
+--ink:#3a4240;--muted:#6b7268;--bg:#eef0ea;--karte:#fdfcf9;--linie:#dde2d8;
+--serif:"Literata",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif;--hand:"Caveat",cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 70px}
+.eyebrow{font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rose-tief);margin:0}
+h1{font:600 1.75rem/1.2 var(--serif);margin:.15em 0 .3em}
+.lead{margin:0 0 .6em}
+.hinweis{font-size:.92rem;color:var(--muted);background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:10px 14px;margin:12px 0}
+.hinweis b{color:var(--ink)}
+/* Stilwahl */
+.stilwahl{margin:16px 0 18px}
+.stilwahl .knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.stilwahl button{font:inherit;font-size:.95rem;border:1.5px solid var(--salbei);background:var(--karte);color:var(--salbei-tief);border-radius:999px;padding:8px 14px;cursor:pointer}
+.stilwahl button[aria-pressed="true"]{background:var(--salbei-tief);border-color:var(--salbei-tief);color:#fff}
+.pfeilhinweis{display:flex;align-items:flex-start;gap:6px;color:var(--rose-tief);font-size:.92rem;margin:6px 0 0 6px}
+.pfeil{flex:none}
+@media(prefers-reduced-motion:no-preference){.pfeil{animation:stups 1.8s ease-in-out infinite}@keyframes stups{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,-5px)}}}
+/* Schrittleiste */
+.leiste{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none}
+.leiste button{font:inherit;font-size:.82rem;border:1.5px solid var(--linie);background:var(--karte);color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.leiste button.fertig{border-color:var(--salbei);color:var(--salbei-tief)}
+.leiste button.fertig:before{content:"✓ "}
+.leiste button[aria-current="step"]{background:var(--rose);border-color:var(--rose-tief);color:#fff}
+/* Karte */
+.blatt{background:var(--karte);border-radius:18px;padding:20px 18px;box-shadow:0 2px 14px rgba(60,70,60,.08)}
+.schritt-nr{font:600 .8rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--rose-tief);margin:0}
+h2{font:600 1.35rem/1.25 var(--serif);margin:.15em 0 .4em}
+h3{font:600 1.1rem/1.3 var(--serif);margin:1.1em 0 .3em}
+label.f{display:block;font-weight:600;margin:14px 0 4px}
+label.f small{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+textarea{width:100%;font:inherit;font-size:1rem;border:1.5px solid var(--linie);border-radius:10px;padding:10px;min-height:84px;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--salbei)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font:inherit;font-size:.92rem;padding:6px 12px;border-radius:999px;border:1.5px solid var(--salbei);color:var(--salbei-tief);background:#fff;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--salbei-zart);font-weight:600}
+.warn{background:var(--rose-zart);border:1px solid var(--rose);border-radius:10px;padding:8px 12px;font-size:.93rem;margin:8px 0}
+.warn b{color:var(--rose-tief)}
+.erkl{background:var(--salbei-zart);border-radius:12px;padding:10px 14px;margin:8px 0}
+.nachfrage{border-left:4px solid var(--rose);background:var(--rose-zart);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0}
+.btn{display:inline-block;font:inherit;font-size:.98rem;border:0;border-radius:999px;padding:10px 20px;background:var(--salbei-tief);color:#fff;cursor:pointer;text-decoration:none}
+.btn.zart{background:var(--rose-zart);color:var(--rose-tief);border:1.5px solid var(--rose)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.paar{display:block}
+.paar>div{margin-bottom:4px}
+.wer{font:700 1.25rem var(--hand)}
+.wer.ich{color:var(--rose-tief)}.wer.andere{color:var(--salbei-tief)}
+/* Brillenwahl */
+.brillen{display:grid;gap:10px;margin:10px 0}
+.brille{display:block;text-align:left;font:inherit;border:1.5px solid var(--linie);background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+.brille b{font-family:var(--serif);font-size:1.05rem}
+.brille span{display:block;font-size:.93rem;color:var(--muted)}
+.brille[aria-pressed="true"]{border-color:var(--rose-tief);background:var(--rose-zart);box-shadow:0 2px 0 var(--rose)}
+.ebenen{display:flex;gap:6px;margin:8px 0}
+.ebenen span{flex:1;text-align:center;font-size:.78rem;padding:4px;border-radius:8px;background:var(--salbei-zart);color:var(--salbei-tief)}
+.ebene{border-top:1px dashed var(--linie);margin-top:14px;padding-top:4px}
+.ebene-kopf{font:600 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--salbei-tief);margin:8px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:.97rem}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--salbei-tief)}
+.zusammen{white-space:pre-wrap;background:#fff;border:1.5px solid var(--linie);border-radius:12px;padding:12px;font-size:.93rem;max-height:340px;overflow:auto}
+.grenze{margin-top:20px;padding:12px 16px;border-left:4px solid var(--salbei);background:var(--salbei-zart);border-radius:0 12px 12px 0;font-size:.95rem}
+.quellen{margin-top:26px;font-size:.9rem}
+.quellen h2{font-size:1.1rem}
+.quellen li{margin:.35em 0}
+.fuss{color:var(--muted);font-size:.85rem;margin-top:16px}
+
+/* ===== Stil A: Notizbuch ===== */
+body.stil-a .blatt{position:relative;padding-left:52px;background-image:repeating-linear-gradient(transparent 0 31px,#e9ece4 31px 32px);border-radius:6px 18px 18px 6px}
+body.stil-a .blatt:before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:var(--rose)}
+body.stil-a h2{font:700 2rem/1.1 var(--hand);color:var(--salbei-tief)}
+body.stil-a h3{font:700 1.5rem/1.1 var(--hand);color:var(--rose-tief)}
+body.stil-a .nachfrage{transform:rotate(-.8deg);box-shadow:2px 3px 0 #ead9de;border-left:0;border-radius:4px}
+body.stil-a .erkl{background:rgba(230,236,226,.75)}
+
+/* ===== Stil B: Roter Faden ===== */
+body.stil-b .leiste{flex-direction:column;gap:0;position:relative;padding-left:4px}
+body.stil-b .leiste:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:3px;background:repeating-linear-gradient(var(--salbei) 0 9px,transparent 9px 15px)}
+body.stil-b .leiste li{position:relative}
+body.stil-b .leiste button{border:0;background:none;padding:5px 0 5px 40px;font-size:.95rem;border-radius:0;color:var(--muted);text-align:left}
+body.stil-b .leiste button:after{content:attr(data-n);position:absolute;left:3px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--karte);border:2.5px solid var(--salbei);color:var(--salbei-tief);font:600 .8rem/23px var(--sans);text-align:center}
+body.stil-b .leiste button.fertig:before{content:""}
+body.stil-b .leiste button.fertig:after{content:"✓";background:var(--salbei);color:#fff}
+body.stil-b .leiste button[aria-current="step"]{background:none;color:var(--ink);font-weight:600}
+body.stil-b .leiste button[aria-current="step"]:after{background:var(--rose);border-color:var(--rose-tief);color:#fff;box-shadow:0 0 0 5px var(--rose-zart)}
+body.stil-b .blatt{border:1.5px solid var(--rose);box-shadow:0 4px 0 var(--rose-zart)}
+
+/* ===== Stil C: Zwei Stühle ===== */
+body.stil-c .paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.stil-c .paar>div{border-radius:14px;padding:8px 10px}
+body.stil-c .paar>div:first-child{background:var(--rose-zart);border:1.5px solid var(--rose)}
+body.stil-c .paar>div:last-child{background:var(--salbei-zart);border:1.5px solid var(--salbei)}
+body.stil-c .wer{font-size:1.4rem}
+@media(max-width:520px){body.stil-c .paar{grid-template-columns:1fr}}
+@media print{.stilwahl,.leiste,.nav,.pfeilhinweis{display:none}}
+</style>
+</head>
+<body class="stil-b">
+<p class="bmm-probe" role="note"><b>Arbeitsprobe, nicht erprobt.</b> Ein Werkzeug zum Selbstklären, keine Beratung und keine Therapie.</p>
+
+<div class="wrap">
+<a class="rueck" href="../">← Zur Fürsorge-Ecke</a>
+
+<p class="eyebrow">Ankerbucht · Fürsorge-Ecke · Arbeitsprobe, nicht erprobt</p>
+<h1>Klarheit in Begegnungen</h1>
+<p class="lead">Ein Workbook für eine Begegnung, die nachwirkt. Du schaust sie dir in Ruhe an, durch zwei oder drei Brillen. Jede Brille ist eine Theorie und stellt ihre eigenen Fragen.</p>
+<div class="hinweis"><b>Bevor du anfängst:</b> Schreib keine Namen und nichts, woran man eine Person erkennen kann. Deine Einträge bleiben nur in diesem Browser auf diesem Gerät. Niemand sonst sieht sie.</div>
+
+<div class="stilwahl">
+  <div class="knoepfe" role="group" aria-label="Wie soll es aussehen?">
+    <button type="button" data-stil="a">Notizbuch</button>
+    <button type="button" data-stil="b">Roter Faden</button>
+    <button type="button" data-stil="c">Zwei Stühle</button>
+  </div>
+  <p class="pfeilhinweis"><svg class="pfeil" width="46" height="30" viewBox="0 0 46 30" aria-hidden="true"><path d="M42 26C30 26 14 22 8 8M2 13l6-7 7 5" fill="none" stroke="#cda3ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> <span id="stilsatz">Wähl, wie es aussehen soll. Du kannst jederzeit umschalten, deine Einträge bleiben.</span></p>
+</div>
+
+<ol class="leiste" id="leiste" aria-label="Schritte"></ol>
+<main class="blatt" id="blatt" tabindex="-1"></main>
+
+<div class="grenze">Dieses Workbook ist ein Werkzeug zum Selbstklären, keine Beratung und keine Therapie. Wenn etwas zu schwer wird, sprich mit einem Menschen, dem du vertraust, oder hol dir Supervision.</div>
+
+<section class="quellen">
+<h2>Woher kommt das Wissen?</h2>
+<ul>
+<li>Bion, W. R. (1962). <i>Learning from Experience.</i> Heinemann.</li>
+<li>French, J. R. P., Jr. &amp; Raven, B. (1959). The bases of social power. In D. Cartwright (Hrsg.), <i>Studies in Social Power</i> (S. 150–167). Institute for Social Research, University of Michigan.</li>
+<li>Karasek, R. A. (1979). Job demands, job decision latitude, and mental strain: Implications for job redesign. <i>Administrative Science Quarterly, 24</i>(2), 285–308.</li>
+<li>Neckel, S. (1991). <i>Status und Scham. Zur symbolischen Reproduktion sozialer Ungleichheit.</i> Campus.</li>
+<li>Peplau, H. E. (1952). <i>Interpersonal Relations in Nursing.</i> G. P. Putnam’s Sons.</li>
+<li>Watzlawick, P., Beavin, J. H. &amp; Jackson, D. D. (1969). <i>Menschliche Kommunikation. Formen, Störungen, Paradoxien.</i> Huber.</li>
+</ul>
+<p class="fuss">Erklärungen in eigenen Worten, in Anlehnung an die Quellen. Aufbau und Fragen: eigene Gestaltung. Stand: 19.12.2026.</p>
+</section>
+</div>
+
+<script>
+(function(){
+var KEY='klarheit-begegnungen-v2', STILKEY='klarheit-stil';
+var D={};
+try{D=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){D={};}
+function speichern(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
+/* ---------- Die sechs Brillen ---------- */
+var BR={
+ watzlawick:{name:'Watzlawick',titel:'Inhalt und Beziehung',satz:'Ging es um Worte? Jede Mitteilung sagt etwas zur Sache und zugleich etwas über eure Beziehung.',
+  verstehen:'Nach Watzlawick, Beavin und Jackson hat jede Mitteilung zwei Seiten: einen <b>Inhalt</b> (worum es geht) und einen <b>Beziehungsaspekt</b> (wie ich dich sehe und wie ich gesehen werden will). Der Beziehungsaspekt bestimmt, wie der Inhalt verstanden wird. Dazu kommt die <b>Interpunktion</b>: Beide erleben sich oft nur als Reagierende. „Ich schweige, weil du nörgelst.“ – „Ich nörgle, weil du schweigst.“',
+  frage:'Wie würdest du einer Kollegin in einem Satz erklären, was der Beziehungsaspekt ist?',
+  fall:[['Welcher Satz fiel? Was war der Inhalt, und was hat er über eure Beziehung gesagt?','Inhalt: … Über uns hieß das: …'],
+        ['Wo hat es aus deiner Sicht angefangen?','Wo könnte es aus Sicht der anderen Person angefangen haben?',true]],
+  nachfrage:'Hast du auf den Inhalt geantwortet oder auf die Beziehung? Oft streitet man über die Sache und meint eigentlich, wie man behandelt wurde.',
+  grenze:'Diese Brille zeigt das Muster zwischen euch. Sie zeigt nicht, wer recht hat. Und sie zeigt nicht, welche Regeln, Machtverhältnisse oder Arbeitsbedingungen um euch herum wirken.'},
+ bion:{name:'Bion',titel:'Was wurde ausgehalten?',satz:'Waren starke Gefühle im Raum? Manchmal trägt man ein Gefühl, das eigentlich jemand anderem gehört.',
+  verstehen:'Bion beschreibt <b>Containment</b>: Ein Mensch gibt ein Gefühl, das er allein nicht aushält, an einen anderen weiter. Der andere nimmt es auf, hält es aus und gibt es in einer erträglicheren Form zurück. Gelingt das nicht, kommt das Gefühl oft stärker zurück. Bion hat das zuerst für die Beziehung zwischen Mutter und Kind beschrieben. Es wird auch auf Beziehungen in helfenden Berufen übertragen.',
+  frage:'Was heißt „halten“ in diesem Sinn? Es heißt nicht: ein Problem lösen. Was dann?',
+  fall:[['Welches Gefühl lag im Raum, das vielleicht gar nicht deins war?','Ich habe gespürt …'],
+        ['Was hast du mit dem Gefühl gemacht?','Was hat die andere Person mit deinem Gefühl gemacht?',true]],
+  nachfrage:'Manchmal spüren wir genau das, was die andere Person gerade nicht aushält: Hilflosigkeit, Wut, Angst. Was davon könnte von ihr kommen? Und was davon ist sicher deins?',
+  grenze:'Diese Brille deutet. Ob ein Gefühl wirklich von der anderen Person kam, kannst du nur vermuten. Sie ersetzt kein Gespräch und keine Supervision.'},
+ peplau:{name:'Peplau',titel:'Rollen und Angst',satz:'War unklar, wer welche Rolle hat? Oder war viel Angst im Spiel, bei dir oder bei der anderen Person?',
+  verstehen:'Peplau beschreibt Pflege als Beziehung, in der Pflegende verschiedene <b>Rollen</b> einnehmen: Fremde, Ansprechpartnerin, Lehrende, Beraterin, Stellvertreterin, Führende. Passen die Rollen nicht zusammen, reden beide aneinander vorbei. Peplau beschreibt auch <b>Angst</b>: Bei leichter Angst ist man wach und aufmerksam. Je stärker die Angst, desto enger wird die Wahrnehmung. Dann kann man kaum noch zuhören oder lernen.',
+  frage:'Warum kann man einer Person mit starker Angst nicht einfach etwas erklären?',
+  fall:[['In welcher Rolle warst du?','In welcher Rolle hat die andere Person dich gesehen?',true],
+        ['Wie viel Angst war im Spiel, bei dir und bei ihr? Was konnte dadurch nicht mehr gehört werden?','Ich glaube, …']],
+  nachfrage:'Wenn du erklärt hast und die andere Person eigentlich wollte, dass jemand für sie entscheidet oder einfach da ist: Dann hattet ihr verschiedene Rollen im Kopf.',
+  grenze:'Peplau beschreibt die Beziehung zwischen Pflegenden und den Menschen, die sie pflegen. Für Begegnungen unter Kolleginnen oder im Unterricht passt sie nur übertragen.'},
+ macht:{name:'French und Raven',titel:'Worauf stützt sich Einfluss?',satz:'Ging es darum, wer bestimmt? Oder gab es Druck? Diese Brille fragt, woher der Einfluss kam.',
+  verstehen:'French und Raven unterscheiden fünf Grundlagen von Macht: <b>Belohnung</b> (jemand kann etwas geben), <b>Zwang</b> (jemand kann bestrafen), <b>Position</b> (jemand darf es laut Rolle bestimmen), <b>Fachwissen</b> (jemand weiß, was andere brauchen) und <b>Ansehen</b> (jemand wird gemocht oder bewundert). Später kam die Macht durch <b>Information</b> dazu.',
+  frage:'Nenne ein Beispiel aus deinem Berufsalltag für Macht durch Fachwissen.',
+  fall:[['Worauf stützte sich dein Einfluss?','Worauf stützte sich der Einfluss der anderen Person?',true],
+        ['Welche Macht hast du unterschätzt, deine oder ihre?','Ich habe unterschätzt, …']],
+  nachfrage:'Macht liegt nicht nur oben in der Hierarchie. Auch wer neu ist, kann Einfluss haben: durch Wissen, durch Ansehen bei anderen, oder weil andere auf sie angewiesen sind.',
+  grenze:'Die Brille zeigt, worauf Einfluss beruht. Ob er fair genutzt wurde, beantwortet sie nicht. Und sie sagt wenig darüber, wie es sich angefühlt hat.'},
+ neckel:{name:'Neckel',titel:'Scham und Anerkennung',satz:'Ging es um Anerkennung? Hat sich jemand bloßgestellt oder klein gefühlt?',
+  verstehen:'Scham entsteht, wenn wir uns vor den Augen anderer als unterlegen oder mangelhaft erleben. Der Soziologe Neckel zeigt, dass Scham mit <b>Status</b> und <b>Anerkennung</b> zusammenhängt. Beschämung kann Rangordnungen herstellen und festigen, oft ohne dass jemand es so nennt. Wer sich schämt, will meist unsichtbar werden.',
+  frage:'Was ist der Unterschied zwischen „ich habe einen Fehler gemacht“ und „ich bin ein Fehler“?',
+  fall:[['Gab es einen Moment, in dem jemand vor anderen kleiner wurde? Wer hat zugesehen?','In dem Moment, als …'],
+        ['Ging es um die Sache oder um Achtung?','Für mich ging es um …']],
+  nachfrage:'Scham versteckt sich oft hinter Ärger oder Rückzug. Wenn du sehr wütend warst oder schnell weg wolltest: Hast du dich vielleicht auch geschämt? Und die andere Person?',
+  grenze:'Neckel erklärt, was Scham in einer Gesellschaft bewirkt. Wie man Scham im Einzelfall auflöst, beschreibt er nicht.'},
+ verhaeltnisse:{name:'Karasek',titel:'Die Verhältnisse',satz:'War es zu viel? Zeitnot, zu wenig Personal, kein Spielraum: Diese Brille schaut auf die Bedingungen, nicht auf die Personen.',
+  verstehen:'Belastung entsteht nicht nur in Menschen, sondern auch in Arbeitsbedingungen. Karasek beschreibt: Besonders belastend sind <b>hohe Anforderungen</b> bei <b>wenig Entscheidungsspielraum</b>. Wer viel leisten muss, aber wenig selbst bestimmen darf, gerät leichter unter Druck. Das kann eine Begegnung prägen, bevor jemand ein Wort sagt.',
+  frage:'Warum macht ein großer Spielraum dieselbe Arbeit oft leichter?',
+  fall:[['Wie viel Zeit, Personal und Spielraum hattet ihr in dem Moment?','Es war …'],
+        ['Wäre die Begegnung unter besseren Bedingungen anders gelaufen? Was genau wäre anders gewesen?','Mit mehr …']],
+  nachfrage:'Wenn du die Ursache nur in Personen suchst, auch in dir selbst, übersiehst du vielleicht die Verhältnisse. Und umgekehrt: Was hätte auch unter guten Bedingungen gleich bleiben können?',
+  grenze:'Diese Brille kann entlasten, manchmal zu sehr. Auch unter schlechten Bedingungen bleibt ein eigener Anteil.'}
+};
+var ORDER=['watzlawick','bion','peplau','macht','neckel','verhaeltnisse'];
+var DEUTUNG=['frech','arrogant','unverschämt','faul','respektlos','zickig','aggressiv','empfindlich','absichtlich','typisch','immer','nie','übertrieben','hysterisch','unfähig','lächerlich'];
+var GEF=['ärgerlich','beschämt','ängstlich','traurig','hilflos','überrumpelt','gekränkt','schuldig','leer','erleichtert'];
+
+/* ---------- Schritte ---------- */
+var S=[
+ {id:'szene',t:'Die Szene'},
+ {id:'blick',t:'Mein erster Blick'},
+ {id:'wahl',t:'Brillen wählen'},
+ {id:'brillen',t:'Durch die Brillen'},
+ {id:'andere',t:'Der Blick der anderen'},
+ {id:'anteil',t:'Mein Anteil'},
+ {id:'satz',t:'Ein Satz'},
+ {id:'ende',t:'Verstanden?'}
+];
+var cur=D._schritt||0;
+function v(k){return D[k]||'';}
+function ta(k,ph,label,klein){return (label?'<label class="f" for="f-'+k+'">'+label+(klein?'<small>'+klein+'</small>':'')+'</label>':'')+'<textarea id="f-'+k+'" data-k="'+k+'" placeholder="'+esc(ph||'')+'">'+esc(v(k))+'</textarea>';}
+function paar(k,a,b){return '<div class="paar"><div><span class="wer ich">Mein Stuhl</span>'+ta(k+'_ich','',a)+'</div><div><span class="wer andere">Der andere Stuhl</span>'+ta(k+'_andere','',b)+'</div></div>';}
+function gewaehlt(){return (D._brillen||[]).filter(function(x){return BR[x]});}
+
+function fertig(i){
+  var id=S[i].id;
+  if(id==='szene')return v('szene').trim().length>=60;
+  if(id==='blick')return (D._gef||[]).length>0 && v('gedanke').trim().length>=5;
+  if(id==='wahl')return gewaehlt().length>=2 && gewaehlt().length<=3;
+  if(id==='brillen')return gewaehlt().length>=2 && gewaehlt().every(function(b){return v(b+'_eigen').trim().length>=20 && v(b+'_f1').trim().length+v(b+'_f1_ich').trim().length>=20 && v(b+'_grenze').trim().length>=10;});
+  if(id==='andere')return ['h1','h2','h3'].filter(function(h){return v(h).trim().length>=15}).length>=3;
+  if(id==='anteil')return v('mein').trim().length>=15 && v('nichtmein').trim().length>=15;
+  if(id==='satz')return v('satz').trim().length>=10;
+  return true;
+}
+
+function render(){
+  // Leiste
+  var L=document.getElementById('leiste');
+  L.innerHTML=S.map(function(s,i){return '<li><button type="button" data-i="'+i+'" data-n="'+(i+1)+'"'+(i===cur?' aria-current="step"':'')+(fertig(i)&&i!==cur?' class="fertig"':'')+'>'+s.t+'</button></li>';}).join('');
+  var B=document.getElementById('blatt'),h='<p class="schritt-nr">Schritt '+(cur+1)+' von '+S.length+'</p>';
+  var id=S[cur].id;
+  if(id==='szene'){
+    h+='<h2>Was ist passiert?</h2><p>Erzähl die Begegnung so, wie eine Kamera sie gesehen hätte: Wer war da, was wurde gesagt, was wurde getan? Deutungen kommen später.</p>'
+     +ta('szene','Es war … Die andere Person sagte … Ich antwortete …','Die Szene','mindestens zwei, drei Sätze')
+     +'<div id="deutung"></div>';
+  }
+  if(id==='blick'){
+    h+='<h2>Mein erster Blick</h2><p>Bevor du mit den Brillen schaust: Was war in dir? Hier darf alles stehen, auch Ungerechtes.</p>'
+     +'<label class="f">Was hast du gefühlt?<small>Tippe an, was passt. Mehrere sind möglich.</small></label><div class="chips" id="gef">'
+     +GEF.map(function(g){return '<button type="button" class="chip" data-g="'+g+'" aria-pressed="'+((D._gef||[]).indexOf(g)>-1)+'">'+g+'</button>';}).join('')+'</div>'
+     +ta('koerper','Mir wurde heiß, ich war wie erstarrt …','Was hat dein Körper gemacht?')
+     +ta('gedanke','„Die …“ / „Ich …“','Welcher Satz war als Erstes in deinem Kopf?','So, wie er wirklich war.');
+  }
+  if(id==='wahl'){
+    var g=gewaehlt();
+    h+='<h2>Welche Brillen passen?</h2><p>Jede Brille ist eine Theorie. Lies die Sätze und wähl <b>zwei oder drei</b>, die zu deiner Begegnung passen. Später kannst du die Szene mit anderen Brillen noch einmal ansehen.</p><div class="brillen">'
+     +ORDER.map(function(k){var b=BR[k];return '<button type="button" class="brille" data-b="'+k+'" aria-pressed="'+(g.indexOf(k)>-1)+'"><b>'+b.name+' · '+b.titel+'</b><span>'+b.satz+'</span></button>';}).join('')
+     +'</div><p id="wahlinfo" class="fuss"></p>';
+  }
+  if(id==='brillen'){
+    var g2=gewaehlt();
+    h+='<h2>Durch die Brillen</h2>';
+    if(g2.length<2){h+='<p class="warn">Wähl zuerst im Schritt davor zwei oder drei Brillen.</p>';}
+    g2.forEach(function(k){var b=BR[k];
+      h+='<h3>'+b.name+': '+b.titel+'</h3><div class="ebenen"><span>1 · Verstehen</span><span>2 · Am Fall</span><span>3 · Grenze</span></div>'
+       +'<p class="ebene-kopf">Ebene 1 · Verstehen</p><div class="erkl">'+b.verstehen+'</div>'
+       +ta(k+'_eigen','Mit meinen Worten: …',b.frage)
+       +'<div class="ebene"><p class="ebene-kopf">Ebene 2 · Am Fall</p>';
+      b.fall.forEach(function(f,i){
+        if(f[2]) h+=paar(k+'_f'+(i+1),f[0],f[1]);
+        else h+=ta(k+'_f'+(i+1),f[1],f[0]);
+      });
+      h+='<p><button type="button" class="btn zart" data-nf="'+k+'">Nachfrage der Brille</button></p><div id="nf-'+k+'"'+(D['_nf_'+k]?'':' hidden')+'><div class="nachfrage">'+b.nachfrage+'</div>'+ta(k+'_nf','Darauf antworte ich: …','')+'</div></div>'
+       +'<div class="ebene"><p class="ebene-kopf">Ebene 3 · Grenze</p><div class="erkl">'+b.grenze+'</div>'
+       +ta(k+'_grenze','Was diese Brille bei meiner Begegnung nicht zeigt: …','Was übersieht diese Brille bei deiner Begegnung?')+'</div>';
+    });
+  }
+  if(id==='andere'){
+    h+='<h2>Der Blick der anderen</h2><p>Setz dich auf den anderen Stuhl. Schreib <b>drei Vermutungen</b>, was die andere Person gebraucht oder befürchtet haben könnte. Mindestens eine soll dich nicht entlasten.</p>'
+     +ta('h1','Vielleicht brauchte sie …, weil …','Vermutung 1')
+     +ta('h2','Vielleicht hatte sie Angst, dass …','Vermutung 2')
+     +ta('h3','Vielleicht hat sie mich erlebt als …','Vermutung 3','Diese darf unbequem sein.')
+     +'<p class="fuss">Es bleiben Vermutungen. Was die andere Person wirklich erlebt hat, weißt nur sie.</p>';
+  }
+  if(id==='anteil'){
+    h+='<h2>Mein Anteil, nicht mein Anteil</h2><p>Schau auf alles, was du bisher geschrieben hast. Was gehört zu dir? Und was gehört nicht zu dir?</p>'
+     +'<div class="paar"><div><span class="wer ich">Meins</span>'+ta('mein','Ich habe …','Das ist mein Anteil:')+'</div><div><span class="wer andere">Nicht meins</span>'+ta('nichtmein','Das lag an … / Das gehört zu …','Das ist nicht mein Anteil:')+'</div></div>';
+  }
+  if(id==='satz'){
+    h+='<h2>Ein Satz für das nächste Mal</h2><p>Kein Vorsatz für ein ganzes Leben. Ein Satz, den du in einer ähnlichen Begegnung denken, sagen oder tun könntest.</p>'
+     +ta('satz','Wenn ich merke, dass …, dann …','Mein Satz');
+  }
+  if(id==='ende'){
+    var chk=[['k1','Ich kann die Szene erzählen, ohne zu urteilen.'],['k2','Ich habe eine Vermutung über die andere Person, die mich nicht entlastet.'],['k3','Ich kann sagen, was eine Brille gezeigt hat und was sie nicht zeigt.'],['k4','Ich weiß, was mein Anteil ist und was nicht.'],['k5','Ich weiß jetzt etwas, das ich vorher nicht wusste.']];
+    h+='<h2>Woran merkst du, dass du verstanden hast?</h2><p>Hak nur an, was wirklich stimmt. Es ist in Ordnung, wenn nicht alles stimmt. Dann lohnt sich vielleicht eine andere Brille.</p>'
+     +chk.map(function(c){return '<label class="check"><input type="checkbox" data-c="'+c[0]+'"'+(D['_'+c[0]]?' checked':'')+'><span>'+c[1]+'</span></label>';}).join('')
+     +ta('neu','Mir ist klar geworden, dass …','Was weißt du jetzt, was du vorher nicht wusstest?')
+     +'<h3>Deine Zusammenfassung</h3><div class="zusammen" id="zusammen"></div>'
+     +'<p><button type="button" class="btn" id="kopieren">Kopieren</button> <button type="button" class="btn zart" id="laden">Als Textdatei sichern</button> <button type="button" class="btn zart" id="neu">Neue Begegnung</button></p>'
+     +'<p class="fuss" id="kopiert" aria-live="polite"></p>';
+  }
+  h+='<div class="nav">'+(cur>0?'<button type="button" class="btn zart" id="zurueck">← Zurück</button>':'<span></span>')
+    +(cur<S.length-1?'<button type="button" class="btn" id="weiter">Weiter →</button>':'')+'</div>';
+  B.innerHTML=h;
+  binden();
+}
+
+function zusammenfassung(){
+  var t='KLARHEIT IN BEGEGNUNGEN\n\nDie Szene\n'+v('szene')+'\n\nMein erster Blick\nGefühle: '+(D._gef||[]).join(', ')+'\nKörper: '+v('koerper')+'\nErster Satz im Kopf: '+v('gedanke')+'\n';
+  gewaehlt().forEach(function(k){var b=BR[k];
+    t+='\nBrille '+b.name+': '+b.titel+'\nMit meinen Worten: '+v(k+'_eigen');
+    b.fall.forEach(function(f,i){var n=k+'_f'+(i+1); if(f[2]) t+='\n'+f[0]+' '+v(n+'_ich')+'\n'+f[1]+' '+v(n+'_andere'); else t+='\n'+f[0]+' '+v(n);});
+    if(v(k+'_nf'))t+='\nZur Nachfrage: '+v(k+'_nf');
+    t+='\nGrenze: '+v(k+'_grenze')+'\n';});
+  t+='\nDer Blick der anderen\n1. '+v('h1')+'\n2. '+v('h2')+'\n3. '+v('h3')+'\n\nMein Anteil: '+v('mein')+'\nNicht mein Anteil: '+v('nichtmein')+'\n\nMein Satz für das nächste Mal\n'+v('satz')+'\n\nNeu verstanden\n'+v('neu')+'\n';
+  return t;
+}
+
+function deutungPruefen(){
+  var el=document.getElementById('deutung'); if(!el)return;
+  var txt=v('szene').toLowerCase(), f=DEUTUNG.filter(function(w){return new RegExp('(^|[^a-zäöüß])'+w).test(txt);});
+  el.innerHTML=f.length?'<div class="warn"><b>Deutungswörter gefunden:</b> „'+f.join('“, „')+'“. Eine Kamera sieht das nicht. Was genau hat die Person gesagt oder getan, dass du es so genannt hast?</div>':'';
+}
+
+function binden(){
+  document.querySelectorAll('#blatt textarea').forEach(function(t){
+    t.addEventListener('input',function(){D[t.dataset.k]=t.value;speichern();if(t.dataset.k==='szene')deutungPruefen();leiste();if(S[cur].id==='ende')zf();});
+  });
+  deutungPruefen();
+  document.querySelectorAll('#gef .chip').forEach(function(c){c.addEventListener('click',function(){
+    var a=D._gef||[],g=c.dataset.g,i=a.indexOf(g); if(i>-1)a.splice(i,1); else a.push(g); D._gef=a; speichern();
+    c.setAttribute('aria-pressed',a.indexOf(g)>-1); leiste();});});
+  document.querySelectorAll('.brille').forEach(function(c){c.addEventListener('click',function(){
+    var a=gewaehlt(),k=c.dataset.b,i=a.indexOf(k);
+    if(i>-1)a.splice(i,1); else { if(a.length>=3){wahlInfo('Höchstens drei Brillen auf einmal. Nimm erst eine ab.');return;} a.push(k);}
+    D._brillen=a; speichern(); c.setAttribute('aria-pressed',a.indexOf(k)>-1); wahlInfo(); leiste();});});
+  wahlInfo();
+  document.querySelectorAll('[data-nf]').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.nf; D['_nf_'+k]=1; speichern(); document.getElementById('nf-'+k).hidden=false;});});
+  document.querySelectorAll('[data-c]').forEach(function(c){c.addEventListener('change',function(){D['_'+c.dataset.c]=c.checked;speichern();});});
+  var w=document.getElementById('weiter'),z=document.getElementById('zurueck');
+  if(w)w.addEventListener('click',function(){gehe(cur+1)});
+  if(z)z.addEventListener('click',function(){gehe(cur-1)});
+  if(S[cur].id==='ende'){zf();
+    document.getElementById('kopieren').addEventListener('click',function(){
+      var t=zusammenfassung(),m=document.getElementById('kopiert');
+      try{navigator.clipboard.writeText(t).then(function(){m.textContent='Kopiert.'},function(){m.textContent='Kopieren ging nicht. Markiere den Text oben und kopiere ihn selbst.'});}catch(e){m.textContent='Kopieren ging nicht. Markiere den Text oben und kopiere ihn selbst.';}
+    });
+    document.getElementById('laden').addEventListener('click',function(){
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([zusammenfassung()],{type:'text/plain;charset=utf-8'}));a.download='klarheit-in-begegnungen.txt';document.body.appendChild(a);a.click();a.remove();});
+    document.getElementById('neu').addEventListener('click',function(){
+      if(!confirmLeise())return; var st=D._stil; D={}; if(st)D._stil=st; speichern(); gehe(0);});
+  }
+}
+var neuKlick=0;
+function confirmLeise(){ // kein Browser-Dialog: zweimal tippen
+  var m=document.getElementById('kopiert');
+  if(neuKlick&&Date.now()-neuKlick<4000){neuKlick=0;return true;}
+  neuKlick=Date.now(); m.textContent='Alles löschen und neu beginnen? Tippe zur Bestätigung noch einmal auf „Neue Begegnung“. Sichere vorher deine Zusammenfassung.'; return false;
+}
+function zf(){var z=document.getElementById('zusammen'); if(z)z.textContent=zusammenfassung();}
+function wahlInfo(msg){var e=document.getElementById('wahlinfo'); if(!e)return; var n=gewaehlt().length;
+  e.textContent=msg||(n<2?'Gewählt: '+n+' von 2 bis 3.':'Gewählt: '+n+'. Gut, weiter geht es mit Ebene 1 bis 3.');}
+function leiste(){document.querySelectorAll('#leiste button').forEach(function(b){var i=+b.dataset.i;b.classList.toggle('fertig',fertig(i)&&i!==cur);});}
+function gehe(i){cur=Math.max(0,Math.min(S.length-1,i));D._schritt=cur;speichern();render();
+  var bl=document.getElementById('blatt'); try{bl.focus({preventScroll:true});}catch(e){}
+  var y=bl.getBoundingClientRect().top+window.scrollY-12; if(window.scrollY>y) window.scrollTo(0,y);}
+document.getElementById('leiste').addEventListener('click',function(e){var b=e.target.closest('button');if(b)gehe(+b.dataset.i);});
+
+/* ---------- Stil ---------- */
+var SATZ={a:'Notizbuch: für alle, die schreibend nachdenken.',b:'Roter Faden: Schritt für Schritt, wie Bojen auf einer Route.',c:'Zwei Stühle: dein Blick und der Blick der anderen nebeneinander.'};
+function stil(s){document.body.className='stil-'+s;D._stil=s;speichern();
+  document.querySelectorAll('[data-stil]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.stil===s)});
+  document.getElementById('stilsatz').textContent=SATZ[s]+' Du kannst jederzeit umschalten, deine Einträge bleiben.';}
+document.querySelectorAll('[data-stil]').forEach(function(b){b.addEventListener('click',function(){stil(b.dataset.stil)});});
+stil(D._stil||'b');
+if(cur>=S.length)cur=0;
+render();
+})();
+</script>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="../../" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="../../bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
+<script src="https://barbara-magdalena-mayer.github.io/antippen.js" defer></script>
+</body>
+</html>

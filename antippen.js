@@ -30,7 +30,7 @@
   function figurSchild(){
     var fs=document.querySelectorAll('a.bmm-figur'); if(!fs.length) return;
     var c=document.createElement('style');
-    c.textContent='.bmm-schild{display:block;position:relative;line-height:1.2;text-align:center;background:#f6eaed;color:#7d5462;border:1.5px solid #cda3ae;border-radius:14px;padding:5px 10px 6px;margin:0 0 4px;font:600 14px/1.2 "Source Sans 3",system-ui,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 2px 6px #0002}'
+    c.textContent='a.bmm-figur,a.bmm-figur:hover{text-decoration:none}.bmm-schild{display:block;position:relative;line-height:1.2;text-align:center;background:#f6eaed;color:#7d5462;border:1.5px solid #cda3ae;border-radius:14px;padding:5px 10px 6px;margin:0 0 4px;font:600 14px/1.2 "Source Sans 3",system-ui,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 2px 6px #0002}'
       +'.bmm-schild small{display:block;font-weight:400;font-size:12px;color:#6b7268}'
       +'.bmm-schild:after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-6px;background:#f6eaed;border-right:1.5px solid #cda3ae;border-bottom:1.5px solid #cda3ae;transform:rotate(45deg)}'
       +'@media (prefers-reduced-motion:no-preference){.bmm-schild.wink{animation:ap-wackel .8s ease-in-out 2}}'
