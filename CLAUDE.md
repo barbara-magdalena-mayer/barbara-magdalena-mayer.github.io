@@ -1,0 +1,31 @@
+**Wort „Verstehbarkeit“ (Barbara, 19.12.2026):** Nur im Sinn von Antonovsky (Kohärenzgefühl, Salutogenese) verwenden. Für Textverständlichkeit „Verständlichkeit“ oder „Erkennbarkeit der Anforderung“ schreiben. Adressen und ids wie `lernfall/verstehbar-schreiben.html` und `#verstehbar` bleiben, damit Links nicht brechen.
+
+# Regeln für diese Seite
+
+Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftrag von Barbara.
+
+## Wofür die Seite steht
+- Sachliches wissenschaftliches Profil zur Pflegebildung. Startseite: Profil, Forschungsinteresse, drei Lernspiele in Weiterentwicklung, Literatur, Beiträge, Material.
+- Frühere Prototypen liegen im Spielzimmer (`spielzimmer/`), mit Datum und dem Vermerk „nicht erprobt“. Neue Prototypen kommen ins Spielzimmer, nicht auf die Startseite.
+- Ton: sachlich, klar, ehrlich. Den Stand benennen und nichts größer darstellen, als es ist. Keine Erprobung oder Wirkung behaupten, die es nicht gibt.
+
+## Angaben zur Person
+- Nur: Krankenschwester, Bildungswissenschaftlerin (B. A.), arbeitet in der Pflegebildung.
+- Nichts darüber hinaus. Keine Angaben zu Ausbildungsweg, Prüfungen oder Arbeiten, keine Hochschulnamen, keine Lebensgeschichte, keine privaten Pfade oder Dateinamen.
+- Keine Abschlussarbeit nennen oder verlinken.
+- Zu Rechten, Lizenzen und Verkauf steht nichts auf der Seite, solange Barbara nichts anderes sagt.
+
+## Quellen und Links
+- Nur wissenschaftliche Quellen: Bücher, Fachartikel, Studien. Gesetze und Leitlinien nur dort, wo ein Beitrag sie erklärt.
+- Keine Positionspapiere, Umfragen oder Pressemitteilungen von Verbänden, Firmen und Interessengruppen.
+- Immer die frei zugängliche Originalquelle verlinken (Verlag, DOI, Behörde, Hochschule). Nie Werbe- oder Anbieterseiten.
+- Tote Links werden durch ein frei zugängliches Original ersetzt oder entfernt. Dann steht nur der Titel da.
+- Keine Quelle löschen, ohne Barbara zu nennen, was entfernt wurde.
+
+## Theorie und Forschung
+- Theorierahmen: Interaktionistische Pflegedidaktik (Darmann-Finck, 2010).
+- Forschungsinteresse: Lautes Denken beim Lernen mit fallbasierten Lernspielen in der Pflegeausbildung. Stand: Ideenskizze, in Planung. Es gibt noch keine Erhebung.
+
+## Technik
+- Beim Einbinden oder Ändern eines Spiels `CHECKLISTE.md` abarbeiten.
+- `CITATION.cff` liegt im Hauptordner. Eine DOI wird erst nachgetragen, wenn sie vorhanden ist.
