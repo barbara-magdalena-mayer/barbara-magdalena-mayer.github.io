@@ -26,8 +26,32 @@
       try{ if(getComputedStyle(el).cursor==='pointer') el.classList.add('ap-tipp'); }catch(e){}
     });
   }
+  // Schild an der Figur (Barbara, 19.12.2026): „Zurück ins Atelier“ – wer die Figur antippt, kommt zur Startseite (nicht „raus“, klingt nach Flucht).
+  function figurSchild(){
+    var fs=document.querySelectorAll('a.bmm-figur'); if(!fs.length) return;
+    var c=document.createElement('style');
+    c.textContent='.bmm-schild{display:block;position:relative;line-height:1.2;text-align:center;background:#f6eaed;color:#7d5462;border:1.5px solid #cda3ae;border-radius:14px;padding:5px 10px 6px;margin:0 0 4px;font:600 14px/1.2 "Source Sans 3",system-ui,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 2px 6px #0002}'
+      +'.bmm-schild small{display:block;font-weight:400;font-size:12px;color:#6b7268}'
+      +'.bmm-schild:after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-6px;background:#f6eaed;border-right:1.5px solid #cda3ae;border-bottom:1.5px solid #cda3ae;transform:rotate(45deg)}'
+      +'@media (prefers-reduced-motion:no-preference){.bmm-schild.wink{animation:ap-wackel .8s ease-in-out 2}}'
+      +'@media print{.bmm-schild{display:none}}';
+    document.head.appendChild(c);
+    fs.forEach(function(f){
+      if(f.querySelector('.bmm-schild')) return;
+      var box=f.querySelector('.bmm-box')||f;
+      var sch=document.createElement('span'); sch.className='bmm-schild'; sch.setAttribute('aria-hidden','true');
+      sch.innerHTML='Zurück ins Atelier<small>alles auf einen Blick</small>';
+      box.insertBefore(sch, box.firstChild);
+      f.setAttribute('aria-label','Zurück ins Atelier: alles auf einen Blick');
+      if('IntersectionObserver' in window){
+        var io3=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io3.unobserve(f); setTimeout(function(){ sch.classList.add('wink'); },600); } }); },{threshold:.5});
+        io3.observe(f);
+      }
+    });
+  }
   function start(){
     markiere();
+    figurSchild();
     // Neue Knöpfe, die ein Spiel später einblendet, auch markieren
     try{ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1){ if(n.matches && n.matches(SEL)) n.classList.add('ap-tipp'); markiere(n); } }); }); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
     // Grüne Grundlagen-Knöpfe: auf allen Geräten einmal nacheinander wackeln, wenn sie ins Bild kommen (Barbara: man soll sehen, dass man sie antippen kann)
