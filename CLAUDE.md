@@ -28,7 +28,7 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 - Forschungsinteresse: Lautes Denken beim Lernen mit fallbasierten Lernspielen in der Pflegeausbildung. Stand: Ideenskizze, in Planung. Es gibt noch keine Erhebung.
 
 ## Gestaltung (Barbara, 20.12.2026)
-- Farben: Salbeigrün und Gold-Rosé, edel, nicht blass. Startseite hat eigenen Stil im `<style>`; die sachlichen Seiten laden zusätzlich `atelier.css` (nach dem eigenen Stil, kurz vor `</head>`). Neue sachliche Seiten bekommen diese Zeile auch. Spiele, Lernfälle, Landkarte, Spielebucht und Ankerbucht behalten ihr eigenes Aussehen.
+- Farben: Salbeigrün und Gold-Rosé, edel, nicht blass. Startseite hat eigenen Stil im `<style>`; die sachlichen Seiten laden zusätzlich `atelier.css` (nach dem eigenen Stil, kurz vor `</head>`). Der Kopf einer Seite (Überschrift mit Einleitung) bekommt die Klasse `atelier-kopf` für das grüne Band mit Goldrahmen. Neue sachliche Seiten bekommen diese Zeile auch. Spiele, Lernfälle, Landkarte, Spielebucht und Ankerbucht behalten ihr eigenes Aussehen.
 
 ## Technik
 - Beim Einbinden oder Ändern eines Spiels `CHECKLISTE.md` abarbeiten.
