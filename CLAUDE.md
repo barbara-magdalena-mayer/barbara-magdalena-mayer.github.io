@@ -11,7 +11,7 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 - **Zwei Arten von Seiten (Barbara, 19.12.2026):** Neben den sachlichen Seiten gibt es persönliche, spielerische Seiten (z. B. Spielzimmer, Ideenlandkarte, Fürsorge-Ecke in der Ankerbucht, Workbooks). Sie dürfen verspielt gestaltet sein, müssen aber immer professionell wirken und sich immer auf benannte Theorien mit Quelle stützen. Eine fachkundige Person soll sehen: Hier ist jemand noch unterwegs, weiß aber schon, wie es geht. „Persönlich“ heißt eigene Projekte und eigene Gestaltung, nicht Lebensgeschichte (siehe „Angaben zur Person“).
 
 ## Angaben zur Person
-- Nur: Krankenschwester, Bildungswissenschaftlerin (B. A.), arbeitet in der Pflegebildung.
+- Nur: Bildungswissenschaftlerin, ohne Abschlussangabe (kein B. A., kein Master; Barbara, 20.12.2026: „geht keinem was an, kann ja jemand fragen“). Krankenschwester und Pflegebildung nicht hervorheben.
 - Nichts darüber hinaus. Keine Angaben zu Ausbildungsweg, Prüfungen oder Arbeiten, keine Hochschulnamen, keine Lebensgeschichte, keine privaten Pfade oder Dateinamen.
 - Keine Abschlussarbeit nennen oder verlinken.
 - Zu Rechten, Lizenzen und Verkauf steht nichts auf der Seite, solange Barbara nichts anderes sagt.
