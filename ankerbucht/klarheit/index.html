@@ -11,7 +11,7 @@
 <title>Klarheit in Begegnungen · Ein theoriegeleitetes Workbook | Barbara Magdalena Mayer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Literata:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* Klarheit in Begegnungen (Barbara, 19.12.2026): theoriegeleitet, sechs Brillen, drei Stile zum Umschalten.
+/* Klarheit in Begegnungen (Barbara, 19.12.2026): theoriegeleitet, sieben Brillen, drei Stile zum Umschalten.
    Keine KI: Die Nachfragen jeder Brille sind aus der Theorie geschrieben. Alles bleibt im Browser. */
 :root{--salbei:#8ba48c;--salbei-zart:#e6ece2;--salbei-tief:#6d8570;--rose:#cda3ae;--rose-zart:#f6eaed;--rose-tief:#a97a89;
 --ink:#3a4240;--muted:#6b7268;--bg:#eef0ea;--karte:#fdfcf9;--linie:#dde2d8;
@@ -136,17 +136,29 @@ body.stil-c .wer{font-size:1.4rem}
 
 <div class="grenze">Dieses Workbook ist ein Werkzeug zum Selbstklären, keine Beratung und keine Therapie. Wenn etwas zu schwer wird, sprich mit einem Menschen, dem du vertraust, oder hol dir Supervision.</div>
 
+<section class="quellen" aria-label="Zusatzkarte Erwartungen">
+<h2>Ein zusätzlicher Blick: Erwartungen</h2>
+<div class="erkl">
+<p>In Anlehnung an die Transaktionsanalyse: Eine sachliche Frage bekommt Ermahnung oder Trost statt Information, Kriterien werden erst in der Rückmeldung sichtbar, eine Person passt sich an oder zieht sich zurück, statt nachzufragen. Das kann man als gekreuzte Erwartung lesen. Nicht therapeutisch, immer im Setting Lernen und im Setting Prüfen.</p>
+<p><b>Drei Fragen vorher:</b> Was ist die Aufgabe, in eigenen Worten? Welche Regeln und Kriterien gelten, und wo stehen sie? Welche Begründung wird erwartet, und woran erkennt man sie?</p>
+<p><b>Der ehrliche Satz:</b> Ich nehme dich ernst. Ich habe hier eine Information. Stimmt die?</p>
+<p>Eine Prüfung ist keine Begegnung auf gleicher Ebene. Sprache allein löscht kein Machtgefälle. Aufgabe, Regeln und erwartete Begründung müssen erkennbar sein, nachfragbar ohne Nachteil.</p>
+</div>
+</section>
+
 <section class="quellen">
 <h2>Woher kommt das Wissen?</h2>
 <ul>
+<li>Berne, E. (1964). <i>Games people play.</i> Grove Press.</li>
 <li>Bion, W. R. (1962). <i>Learning from Experience.</i> Heinemann.</li>
 <li>French, J. R. P., Jr. &amp; Raven, B. (1959). The bases of social power. In D. Cartwright (Hrsg.), <i>Studies in Social Power</i> (S. 150–167). Institute for Social Research, University of Michigan.</li>
 <li>Karasek, R. A. (1979). Job demands, job decision latitude, and mental strain: Implications for job redesign. <i>Administrative Science Quarterly, 24</i>(2), 285–308.</li>
 <li>Neckel, S. (1991). <i>Status und Scham. Zur symbolischen Reproduktion sozialer Ungleichheit.</i> Campus.</li>
 <li>Peplau, H. E. (1952). <i>Interpersonal Relations in Nursing.</i> G. P. Putnam’s Sons.</li>
+<li>Stewart, I., &amp; Joines, V. (2012). <i>TA today: A new introduction to transactional analysis</i> (2nd ed.). Lifespace Publishing.</li>
 <li>Watzlawick, P., Beavin, J. H. &amp; Jackson, D. D. (1969). <i>Menschliche Kommunikation. Formen, Störungen, Paradoxien.</i> Huber.</li>
 </ul>
-<p class="fuss">Erklärungen in eigenen Worten, in Anlehnung an die Quellen. Aufbau und Fragen: eigene Gestaltung. Stand: 19.12.2026.</p>
+<p class="fuss">Erklärungen in eigenen Worten, in Anlehnung an die Quellen. Aufbau und Fragen: eigene Gestaltung. Stand: 20.12.2026.</p>
 </section>
 </div>
 
@@ -158,7 +170,7 @@ try{D=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){D={};}
 function speichern(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
 
-/* ---------- Die sechs Brillen ---------- */
+/* ---------- Die sieben Brillen ---------- */
 var BR={
  watzlawick:{name:'Watzlawick',titel:'Inhalt und Beziehung',satz:'Ging es um Worte? Jede Mitteilung sagt etwas zur Sache und zugleich etwas über eure Beziehung.',
   verstehen:'Nach Watzlawick, Beavin und Jackson hat jede Mitteilung zwei Seiten: einen <b>Inhalt</b> (worum es geht) und einen <b>Beziehungsaspekt</b> (wie ich dich sehe und wie ich gesehen werden will). Der Beziehungsaspekt bestimmt, wie der Inhalt verstanden wird. Dazu kommt die <b>Interpunktion</b>: Beide erleben sich oft nur als Reagierende. „Ich schweige, weil du nörgelst.“ – „Ich nörgle, weil du schweigst.“',
@@ -201,9 +213,16 @@ var BR={
   fall:[['Wie viel Zeit, Personal und Spielraum hattet ihr in dem Moment?','Es war …'],
         ['Wäre die Begegnung unter besseren Bedingungen anders gelaufen? Was genau wäre anders gewesen?','Mit mehr …']],
   nachfrage:'Wenn du die Ursache nur in Personen suchst, auch in dir selbst, übersiehst du vielleicht die Verhältnisse. Und umgekehrt: Was hätte auch unter guten Bedingungen gleich bleiben können?',
-  grenze:'Diese Brille kann entlasten, manchmal zu sehr. Auch unter schlechten Bedingungen bleibt ein eigener Anteil.'}
+  grenze:'Diese Brille kann entlasten, manchmal zu sehr. Auch unter schlechten Bedingungen bleibt ein eigener Anteil.'},
+ erwartungen:{name:'Transaktionsanalyse',titel:'Erwartungen, die aneinander vorbeigehen',satz:'Gingen Erwartungen aneinander vorbei? Eine sachliche Frage, und beantwortet wurde etwas anderes.',
+  verstehen:'In Anlehnung an die Transaktionsanalyse kann man eine irritierende Begegnung als <b>gekreuzte Erwartung</b> lesen: Eine Person spricht aus einer Erwartung heraus, die andere Person antwortet aus einer anderen Erwartung heraus. Drei <b>Ich-Zustände</b> können als Linse dienen, nicht als Etikett. <b>Eltern-Ich</b>: übernommene Regeln und Urteile, kritisch oder fürsorglich. <b>Erwachsenen-Ich</b>: Gegenwart prüfen, Informationen sammeln, Folgen abwägen. <b>Kind-Ich</b>: Gefühle, Neugier, aber auch Anpassung und Angst. Kein Zustand ist an sich gut oder schlecht. Hier geht es nicht um Therapie, sondern um das Setting Lernen und das Setting Prüfen: Waren Aufgabe, Regeln und erwartete Begründung vorher erkennbar?',
+  frage:'Was heißt gekreuzte Erwartung in deinen eigenen Worten, ohne eine Person zu etikettieren?',
+  fall:[['Was hast du in dieser Begegnung erwartet: eine Information, eine Erlaubnis, eine Bewertung oder Ermutigung? Was wurde tatsächlich beantwortet?','Ich erwartete … Beantwortet wurde …'],
+        ['Waren Aufgabe, Regeln und erwartete Begründung vorher erkennbar, oder erst in der Rückmeldung?','Vorher erkennbar war … Erst später sichtbar wurde …',true]],
+  nachfrage:'Wo hast du dich angepasst oder zurückgezogen, statt nachzufragen? Was wäre der ehrliche Satz gewesen: Ich nehme dich ernst. Ich habe hier eine Information. Stimmt die?',
+  grenze:'Eine Prüfung ist keine Begegnung auf gleicher Ebene. Diese Brille löscht kein Machtgefälle. Sie hilft nur zu sehen, welche Erwartung unausgesprochen blieb und wer ihre Folgen trägt. Sie ist keine Therapie und keine Diagnose.'}
 };
-var ORDER=['watzlawick','bion','peplau','macht','neckel','verhaeltnisse'];
+var ORDER=['watzlawick','bion','peplau','macht','neckel','verhaeltnisse','erwartungen'];
 var DEUTUNG=['frech','arrogant','unverschämt','faul','respektlos','zickig','aggressiv','empfindlich','absichtlich','typisch','immer','nie','übertrieben','hysterisch','unfähig','lächerlich'];
 var GEF=['ärgerlich','beschämt','ängstlich','traurig','hilflos','überrumpelt','gekränkt','schuldig','leer','erleichtert'];
 
