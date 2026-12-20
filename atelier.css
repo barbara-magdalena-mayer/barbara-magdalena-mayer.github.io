@@ -2,23 +2,22 @@
 :root{
 --bg:#faf7f2;--surface:#fff;--karte:#fff;--sunk:#f3ede6;--soft:#eef3ea;
 --ink:#2f3e36;--muted:#5f6d66;--line:#e8d7c8;--linie:#e8d7c8;
---green:#4f6f56;--green-soft:#e6eee2;--pink:#c9968c;--pink-dark:#a26c63;--pink-soft:#f7e9e6;--rose:#d4a5a0;
---salbei:#8fa98c;--salbei-tief:#4f6f56;--salbei-zart:#e6eee2;--rose-tief:#a26c63;--rose-zart:#f7e9e6;
---tief:#3f5a45;--akzent:#b07f6a;--zart:#eef3ea;
+--green:#5b7a62;--green-soft:#e6eee2;--pink:#d47f97;--pink-dark:#b8576f;--pink-soft:#fbe9ee;--rose:#e3a6b6;
+--salbei:#8fa98c;--salbei-tief:#4f6f56;--salbei-zart:#e6eee2;--rose-tief:#b8576f;--rose-zart:#fbe9ee;
+--tief:#3f5a45;--akzent:#b8576f;--zart:#eef3ea;
 --atelier-gold:linear-gradient(90deg,#d8b49a,#c8968a 50%,#e2c4a6)}
-html body{background:radial-gradient(1100px 480px at 90% -8%,#f3dfd8 0,transparent 60%),radial-gradient(900px 600px at -12% 28%,#e3ece0 0,transparent 55%),#faf7f2;background-attachment:fixed}
+html body{background:radial-gradient(1100px 520px at 90% -8%,#f7dbe3 0,transparent 62%),radial-gradient(900px 600px at -12% 30%,#eef3ea 0,transparent 55%),#fcf8f6;background-attachment:fixed}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;background:var(--atelier-gold);z-index:9999;pointer-events:none}
 h1{color:#3f5a45}
 a{text-decoration-color:#c49a7c}
-/* Kopfband wie auf der Startseite */
-.atelier-kopf{position:relative;margin:14px 0 26px!important;padding:30px 32px 26px!important;border:0!important;border-radius:22px;background:linear-gradient(135deg,#6f8f73 0%,#8fa98c 55%,#b7c7b0 100%)!important;box-shadow:0 14px 34px -18px rgba(63,90,69,.55)}
-.atelier-kopf::after{content:"";position:absolute;inset:9px;border:1px solid rgba(240,214,196,.85);border-radius:15px;pointer-events:none}
-.atelier-kopf,.atelier-kopf h1,.atelier-kopf p,.atelier-kopf span,.atelier-kopf strong,.atelier-kopf time{color:#fff!important}
-.atelier-kopf h1{margin-top:.15em!important}
-.atelier-kopf .schriftzug,.atelier-kopf .caveat,.atelier-kopf .eyebrow,.atelier-kopf .kicker,.atelier-kopf .label,.atelier-kopf .schrift{color:#f6dccd!important}
-.atelier-kopf a{color:#fbe6d8!important;text-decoration-color:rgba(251,230,216,.7)}
+/* Kopfband: blasses Himbeer-Rosé mit Hauch Salbei, Goldrahmen */
+.atelier-kopf{position:relative;margin:14px 0 26px!important;padding:30px 32px 26px!important;border:0!important;border-radius:22px;background:linear-gradient(135deg,#f6d9e1 0%,#fbecef 55%,#eef3ea 100%)!important;box-shadow:0 14px 32px -20px rgba(176,90,115,.45)}
+.atelier-kopf::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,150,120,.75);border-radius:15px;pointer-events:none}
+.atelier-kopf,.atelier-kopf p,.atelier-kopf span,.atelier-kopf strong,.atelier-kopf time{color:#3d4a43!important}
+.atelier-kopf h1{color:#3f5a45!important;margin-top:.15em!important}
+.atelier-kopf .schriftzug,.atelier-kopf .caveat,.atelier-kopf .eyebrow,.atelier-kopf .kicker,.atelier-kopf .label,.atelier-kopf .schrift{color:#b8576f!important}
+.atelier-kopf a{color:#9e4a63!important;text-decoration-color:rgba(184,87,111,.55)}
 .atelier-kopf > *{position:relative;z-index:1}
-@media (max-width:560px){.atelier-kopf{padding:24px 20px 20px!important}}
-.atelier-kopf .tag,.atelier-kopf .stand,.atelier-kopf .chip,.atelier-kopf .tag *,.atelier-kopf .stand *{color:#3f5a45!important;background:#f4f7f1!important}
+.atelier-kopf .tag,.atelier-kopf .stand,.atelier-kopf .chip,.atelier-kopf .tag *,.atelier-kopf .stand *,.atelier-kopf .toc a{color:#3f5a45!important;background:#fff!important;text-decoration:none}
 .atelier-kopf .cta,.atelier-kopf .cta *,.atelier-kopf .knopf{color:#fff!important}
-.atelier-kopf .toc a{color:#3f5a45!important;background:#f4f7f1!important;text-decoration:none}
+@media (max-width:560px){.atelier-kopf{padding:24px 20px 20px!important}}
