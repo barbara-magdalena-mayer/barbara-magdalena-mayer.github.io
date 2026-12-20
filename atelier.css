@@ -1,0 +1,12 @@
+/* Gemeinsamer Stil (Salbeigrün und Gold-Rosé), passend zur Startseite. Wird nach den seiteneigenen Stilen geladen. */
+:root{
+--bg:#faf7f2;--surface:#fff;--karte:#fff;--sunk:#f3ede6;--soft:#eef3ea;
+--ink:#2f3e36;--muted:#5f6d66;--line:#e8d7c8;--linie:#e8d7c8;
+--green:#4f6f56;--green-soft:#e6eee2;--pink:#c9968c;--pink-dark:#a26c63;--pink-soft:#f7e9e6;--rose:#d4a5a0;
+--salbei:#8fa98c;--salbei-tief:#4f6f56;--salbei-zart:#e6eee2;--rose-tief:#a26c63;--rose-zart:#f7e9e6;
+--tief:#3f5a45;--akzent:#b07f6a;--zart:#eef3ea;
+--atelier-gold:linear-gradient(90deg,#d8b49a,#c8968a 50%,#e2c4a6)}
+html body{background:radial-gradient(1100px 480px at 90% -8%,#f3dfd8 0,transparent 60%),radial-gradient(900px 600px at -12% 28%,#e3ece0 0,transparent 55%),#faf7f2;background-attachment:fixed}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;background:var(--atelier-gold);z-index:9999;pointer-events:none}
+h1{color:#3f5a45}
+a{text-decoration-color:#c49a7c}
