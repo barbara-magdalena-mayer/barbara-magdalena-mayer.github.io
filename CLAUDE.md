@@ -30,6 +30,8 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 ## Gestaltung (Barbara, 20.12.2026)
 - Farben: vor allem blasses, frisches Himbeer-Rosé, dazu ein Hauch blasses Salbeigrün und feine Goldlinien; edel, nicht weiß-blass, aber auch nicht zu grün (Barbara, 20.12.2026). Startseite hat eigenen Stil im `<style>`; die sachlichen Seiten laden zusätzlich `atelier.css` (nach dem eigenen Stil, kurz vor `</head>`). Der Kopf einer Seite (Überschrift mit Einleitung) bekommt die Klasse `atelier-kopf` für das rosé Band mit Goldrahmen. Neue sachliche Seiten bekommen diese Zeile auch. Spiele, Lernfälle, Landkarte, Spielebucht und Ankerbucht behalten ihr eigenes Aussehen.
 
+- Anrede (Barbara, 20.12.2026): Lernspiele duzen bewusst. Einzelne Prototypen bekommen einen du/Sie-Schalter (zuerst „Ein Satz, vier Bedeutungen“: Wörterbuch MAP im letzten Script, Dialoge in .bub und Antwortsätze in .opts bleiben unverändert). Berufliche Texte (LinkedIn, Beiträge) siezen. Klare Sprache heißt nicht duzen.
+
 ## Technik
 - Beim Einbinden oder Ändern eines Spiels `CHECKLISTE.md` abarbeiten.
 - `CITATION.cff` liegt im Hauptordner. Eine DOI wird erst nachgetragen, wenn sie vorhanden ist.
