@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Die Schatzinsel · Lernwerkstatt</title>
+<meta name="description" content="Eine stille Insel mit einer Truhe voller Lernorte.">
+<style>
+@font-face{font-family:"Literata";font-weight:600;font-display:swap;src:url("../fonts/literata-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2")}
+:root{--blau:#2c4566;--gold:#c9a45c;--rose:#e3a6b4;--creme:#fbf5ea}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#dfe4e4;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--blau);overscroll-behavior:none}
+.rahmen{position:fixed;inset:0;overflow:hidden;touch-action:none}
+.buehne{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.buehne img.bild{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.nebel{position:absolute;left:-20%;width:140%;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.n1{top:57%;height:16%;background:radial-gradient(40% 60% at 30% 50%,rgba(255,255,255,.9),transparent 70%),radial-gradient(35% 55% at 75% 45%,rgba(255,255,255,.8),transparent 70%);animation:zieh 38s ease-in-out infinite alternate}
+.n2{top:66%;height:12%;background:radial-gradient(30% 60% at 20% 50%,rgba(255,255,255,.7),transparent 70%),radial-gradient(40% 55% at 65% 50%,rgba(255,255,255,.6),transparent 70%);animation:zieh 52s ease-in-out infinite alternate-reverse;opacity:.45}
+.n3{top:20%;height:30%;background:radial-gradient(45% 40% at 60% 50%,rgba(255,235,225,.5),transparent 70%);animation:zieh 70s ease-in-out infinite alternate;opacity:.35}
+@keyframes zieh{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.glanz{position:absolute;left:66%;top:69%;width:20%;height:5%;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,240,225,.55) 14px 18px,transparent 18px 34px);filter:blur(1px);mask-image:radial-gradient(closest-side,#000,transparent);-webkit-mask-image:radial-gradient(closest-side,#000,transparent);animation:glitzer 4s ease-in-out infinite}
+@keyframes glitzer{50%{opacity:.35;transform:translateX(10px)}}
+.kerze{position:absolute;width:8%;aspect-ratio:1;left:58.6%;top:75.5%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,214,140,.75),rgba(255,200,120,.25) 45%,transparent 75%);mix-blend-mode:screen;animation:flacker 2.4s ease-in-out infinite}
+.kerze.k2{left:57.3%;top:77.5%;width:6%;animation-duration:1.9s;animation-delay:.4s}
+@keyframes flacker{0%,100%{opacity:.9;transform:translate(-50%,-50%) scale(1)}30%{opacity:.7}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}70%{opacity:.78}}
+.truhe{position:absolute;left:55%;top:73%;width:8%;height:10%;transform:translate(-50%,-50%);border:0;background:transparent;border-radius:14px;cursor:pointer}
+.truhe::after{content:"";position:absolute;inset:-30%;border-radius:50%;border:2px solid rgba(255,230,170,.0);animation:ruf 3s ease-out infinite}
+@keyframes ruf{0%{border-color:rgba(255,230,170,.7);transform:scale(.6)}100%{border-color:rgba(255,230,170,0);transform:scale(1.3)}}
+.truhe.auf::after{animation:none}
+.truhe:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.blitz{position:absolute;left:55%;top:71%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(255,214,140,.4) 40%,transparent 70%);mix-blend-mode:screen;opacity:0;pointer-events:none;transition:transform 1.6s ease-out,opacity 1.6s ease-out}
+.blitz.an{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+.licht{position:absolute;left:55%;top:71%;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:left 1.8s cubic-bezier(.2,.8,.2,1),top 1.8s cubic-bezier(.2,.8,.2,1),opacity 1.2s,transform 1.8s;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.licht.an{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.licht .kugel{width:clamp(18px,1.6vw,30px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,#ffdc96 45%,rgba(255,200,110,.0) 75%);box-shadow:0 0 22px 10px rgba(255,214,140,.55);animation:schweb 5s ease-in-out infinite}
+.licht:nth-child(2n) .kugel{animation-delay:-2s}.licht:nth-child(3n) .kugel{animation-delay:-3.5s}
+@keyframes schweb{50%{transform:translateY(-8px)}}
+.licht .name{font:600 clamp(13px,1.15vw,19px)/1.15 Literata,Georgia,serif;color:var(--blau);background:rgba(251,245,234,.82);border:1px solid rgba(201,164,92,.7);border-radius:999px;padding:5px 12px;white-space:nowrap;box-shadow:0 6px 18px rgba(44,69,102,.15);backdrop-filter:blur(2px)}
+.licht:hover .name,.licht:focus-visible .name{background:var(--blau);color:var(--creme)}
+.licht:focus-visible{outline:none}
+.kopf{position:fixed;top:0;left:0;right:0;z-index:5;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none}
+.kopf a{pointer-events:auto}
+.zurueck{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));color:var(--blau);font-size:15px;font-weight:600;text-decoration:none;background:rgba(251,245,234,.7);border:1px solid rgba(201,164,92,.8);border-radius:10px;padding:6px 10px}
+.titel{font:600 clamp(28px,5.5vw,50px)/1.05 Literata,Georgia,serif;margin:50px 0 4px;color:var(--blau);text-shadow:0 1px 12px rgba(255,255,255,.6)}
+.unter{margin:0;font-size:17px;color:#4a5a6e;text-shadow:0 1px 8px rgba(255,255,255,.8)}
+.tipp{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:5;text-align:center;font-size:16px;color:var(--blau);text-shadow:0 1px 8px rgba(255,255,255,.9);padding:0 90px;transition:opacity .6s;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.papier{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:reduce){.nebel,.glanz,.kerze,.licht .kugel,.truhe::after{animation:none}.licht{transition:none}}
+.bmm-figur{z-index:9;position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;padding:0!important;display:block!important}.bmm-figur img{height:66px!important}.bmm-figur img.bmm-plus{display:none!important}body{padding-bottom:0!important}
+</style>
+</head>
+<body>
+<div class="rahmen" id="rahmen">
+<div class="buehne" id="buehne">
+<img class="bild" src="../bilder/schatzinsel.webp" alt="Aquarell: eine flache Sandinsel im stillen, nebligen Wasser bei Sonnenaufgang. Auf der Insel steht eine goldene Truhe, daneben drei Kerzen in Gläsern." draggable="false">
+<div class="nebel n3"></div><div class="nebel n1"></div><div class="nebel n2"></div>
+<div class="glanz"></div>
+<div class="kerze"></div><div class="kerze k2"></div>
+<div class="blitz" id="blitz"></div>
+<div id="lichter"></div>
+<button class="truhe" id="truhe" type="button" aria-label="Truhe öffnen und die Lernorte zeigen"></button>
+</div>
+</div>
+<div class="papier" aria-hidden="true"></div>
+<header class="kopf">
+<a class="zurueck" href="../">← Startseite</a>
+<p class="titel">Die Schatzinsel</p>
+<p class="unter">Hier liegt, was du lernen kannst.</p>
+</header>
+<p class="tipp" id="tipp">Tipp auf die Truhe.</p>
+<nav class="sr" aria-label="Alle Orte"><ul id="sr"></ul></nav>
+<script>
+(function(){
+const W=2288,H=1088,FX=.55,FY=.70;
+const ORTE=[
+ {t:"Wie fange ich an?",u:"../einstieg/",x:.40,y:.60},
+ {t:"Grundlagen Bau",u:"../grundlagen-bau/",x:.31,y:.69},
+ {t:"Grundlagen Pflege",u:"../grundlagen-pflege/",x:.72,y:.62},
+ {t:"Grundlagen Digitales",u:"../fachuebergreifend/",x:.53,y:.53},
+ {t:"Ideengarten",u:"../landkarte/",x:.79,y:.73},
+ {t:"Wer hat sich das ausgedacht?",u:"../einstieg/theorien/",x:.62,y:.82}
+];
+const B=document.getElementById("buehne"),R=document.getElementById("rahmen"),L=document.getElementById("lichter");
+document.getElementById("sr").innerHTML=ORTE.map(o=>`<li><a href="${o.u}">${o.t}</a></li>`).join("");
+ORTE.forEach(o=>L.insertAdjacentHTML("beforeend",`<a class="licht" href="${o.u}" tabindex="-1"><span class="kugel"></span><span class="name">${o.t}</span></a>`));
+let zoom=1,px=0,py=0,ziel=1,basis=1;
+function passe(){const w=innerWidth,h=innerHeight;basis=Math.max(w/W,h/H);
+ // auf dem Hochformat-Handy die Lichter etwas enger um die Insel legen
+ const eng=w<h;ORTE.forEach((o,i)=>{const el=L.children[i];const vis=innerWidth/(W*basis*Math.max(zoom,1));el.dataset.x=eng?FX+(o.x-FX)*Math.min(1,vis*1.6):o.x;el.dataset.y=eng?FY+(o.y-FY)*(o.y>FY?0.9:1.6):o.y;if(el.classList.contains("an")){el.style.left=el.dataset.x*100+"%";el.style.top=el.dataset.y*100+"%"}});
+ B.style.width=W+"px";B.style.height=H+"px";setze()}
+function setze(){const w=innerWidth,h=innerHeight,s=basis*zoom;
+ let x=w/2-FX*W*s,y=h*0.58-FY*H*s;x=Math.min(0,Math.max(w-W*s,x));y=Math.min(0,Math.max(h-H*s,y));
+ B.style.transform=`translate(${x+px}px,${y+py}px) scale(${s})`}
+addEventListener("resize",passe);passe();
+// sanftes Näherkommen: wischen oder scrollen
+const ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let ty=null;R.addEventListener("pointerdown",e=>{ty=e.clientY});R.addEventListener("pointerup",()=>ty=null);
+R.addEventListener("pointermove",e=>{if(ty==null)return;ziel=Math.min(1.9,Math.max(1,ziel+(ty-e.clientY)*.004));ty=e.clientY});
+addEventListener("wheel",e=>{ziel=Math.min(1.9,Math.max(1,ziel+e.deltaY*.0015))},{passive:true});
+let t0=performance.now();
+function los(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;zoom+=(ziel-zoom)*Math.min(1,dt*(ruhig?20:3));
+ if(!ruhig&&!offen){ziel=Math.min(1.25,ziel+dt*0.006)}
+ setze();requestAnimationFrame(los)}requestAnimationFrame(los);
+// Truhe
+let offen=false;const T=document.getElementById("truhe");
+T.onclick=()=>{if(offen)return;offen=true;T.classList.add("auf");T.setAttribute("aria-label","Die Truhe ist offen");document.getElementById("blitz").classList.add("an");
+ document.getElementById("tipp").textContent="Tipp auf ein Licht und geh hinein.";
+ [...L.children].forEach((el,i)=>setTimeout(()=>{el.style.left=el.dataset.x*100+"%";el.style.top=el.dataset.y*100+"%";el.classList.add("an");el.tabIndex=0},ruhig?0:350+i*260));
+ setTimeout(()=>{document.getElementById("blitz").classList.remove("an");L.children[0].focus({preventScroll:true})},ruhig?0:2600)};
+if(location.hash==="#offen")T.click();
+})();
+</script>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="../" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="../bilder/barbara-weihnacht.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
+</body>
+</html>
