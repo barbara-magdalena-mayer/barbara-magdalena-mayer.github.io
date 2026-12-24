@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wer hat sich das ausgedacht? · Barbara Magdalena Mayer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
+<meta name="claude:search" content="Eine freundliche Zeitleiste der Theorien und eigenen Ideen hinter einer Bildungswerkstatt, von Dewey 1910 bis zu eigenen Lernorten 2026. Jede Station zeigt, wer wann was veröffentlicht hat, worauf die Idee aufbaut und welche späteren Ideen darauf aufbauen. Filter nach Themensträngen, Links zu Inseln und Blogbeiträgen. Rosé und Salbeigrün, wie ein Stammbaum der Ideen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcf8f6,#1d1a1b);--card:light-dark(#fff,#272223);--ink:light-dark(#2f3e36,#efe7e4);--muted:light-dark(#5f6d66,#b9b0ad);--line:light-dark(#e8d7c8,#4a3e3a);--rose:light-dark(#b8576f,#e79ab0);--rosebg:light-dark(#fbe9ee,#3a262c);--sage:light-dark(#4f6f56,#a9c4ad);--sagebg:light-dark(#eef3ea,#25302a);--gold:linear-gradient(90deg,#d8b49a,#c8968a 50%,#e2c4a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+a{color:var(--sage);text-decoration-color:#c49a7c;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #c4677f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+</style>
+</head>
+<body>
+<style>
+.kopf{background:linear-gradient(135deg,light-dark(#f6d9e1,#3b2730) 0%,light-dark(#fbecef,#2e2629) 55%,light-dark(#eef3ea,#25302a) 100%);border-bottom:4px solid transparent;border-image:var(--gold) 1;padding:34px 20px 26px}
+.kopf>div{max-width:1100px;margin:0 auto}
+.kopf h1{font-size:clamp(32px,5vw,50px);color:var(--sage)}
+.kopf p{max-width:62ch;margin:12px 0 0;font-size:17.5px}
+.lesen{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px;color:var(--muted)}
+.lesen span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<header class="kopf"><div>
+<p style="margin:0 0 8px;font-size:15px"><a href="../">← Zurück zum Einstieg</a></p>
+<h1>Wer hat sich das ausgedacht?</h1>
+<p>Hinter meinen Lernorten stecken Ideen von Menschen, die lange darüber nachgedacht haben. Hier lernst du sie kennen, ohne Fachchinesisch: wer, wann, was, und wer auf wem aufbaut. Ideen wachsen nämlich wie Familien. Die Jüngeren lernen von den Älteren und machen manches anders.</p>
+<div class="lesen"><span style="--c:#c4677f">meine eigene Idee</span><span style="--c:#8fa98c">Idee von anderen, auf meiner Website zu finden</span><span style="--c:#d8b49a">Idee aus dem Einstieg</span></div>
+</div></header>
+
+<style>
+.leiste{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.leiste>div{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.leiste b{font-size:14px;color:var(--muted);font-weight:600;margin-right:4px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+#suche{flex:1 1 200px;max-width:280px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:16px;min-height:40px}
+</style>
+<style>.so{max-width:1100px;margin:22px auto 0;padding:0 20px}.so>div{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 20px}.so h2{font-size:20px;margin-bottom:6px}.so ol{margin:6px 0 0;padding-left:1.3em}.so li{margin:3px 0}</style>
+<section class="so"><div><h2>So lernst du eine neue Idee kennen</h2>
+<p style="margin:0">Du kannst diese vier Fragen an jede Idee stellen, auch an eine KI:</p>
+<ol><li>Wer hat das gedacht, und wann?</li><li>Welche Frage wollte die Person beantworten?</li><li>Wo begegnet mir das im Alltag?</li><li>Von wem hat sie gelernt, und wer hat danach weitergedacht?</li></ol></div></section>
+<nav class="leiste" aria-label="Filter"><div id="filter"><b>Strang:</b></div></nav>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:26px 20px 40px}
+.zeit{position:relative;list-style:none;margin:0;padding:0 0 0 0}
+.zeit::before{content:"";position:absolute;left:86px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--gold)}
+.st{display:grid;grid-template-columns:72px 1fr;gap:0 34px;padding:10px 0;position:relative}
+.st[hidden]{display:none}
+.jahr{font-family:Literata,serif;font-weight:600;font-size:22px;text-align:right;color:var(--sage);padding-top:12px}
+.st::after{content:"";position:absolute;left:80px;top:24px;width:15px;height:15px;border-radius:50%;background:var(--dot);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.karte{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:0 10px 24px -20px rgba(120,80,70,.55)}
+.st.eigen .karte{background:var(--rosebg);border-color:light-dark(#e3a6b6,#7a4352)}
+.st.plan .karte{border-style:dashed}
+.karte h2{font-size:21px;color:var(--ink)}
+.wer{color:var(--muted);font-size:15px;margin-top:2px}
+.karte p{margin:8px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px;font-size:14.5px}
+.tags>i{font-style:normal;color:var(--muted);margin-right:2px}
+.tags a,.tags button{border:1px solid var(--line);background:var(--sagebg);color:var(--sage);border-radius:999px;padding:3px 11px;text-decoration:none;font-size:14.5px}
+.tags .web{background:var(--rosebg);color:var(--rose)}
+.wandel{margin-top:10px;font-size:15px;border-left:3px solid #d8b49a;padding:2px 0 2px 10px;color:var(--muted)}
+.quelle{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.st.hl .karte{outline:3px solid #c4677f;outline-offset:2px}
+.leer{color:var(--muted);padding:20px 0}
+@media(max-width:600px){.zeit::before{left:14px}.st{grid-template-columns:1fr;padding-left:36px}.st::after{left:8px;top:6px}.jahr{text-align:left;padding:0 0 4px;font-size:19px}}
+</style>
+<main>
+<ol class="zeit" id="zeit"></ol>
+<p class="leer" id="leer" hidden>Keine Station passt zu diesem Filter.</p>
+</main>
+
+<style>
+.fuss{border-top:4px solid transparent;border-image:var(--gold) 1;background:var(--sagebg);padding:24px 20px 30px}
+.fuss>div{max-width:1100px;margin:0 auto;font-size:15px;color:var(--muted)}
+.fuss h3{font-size:18px;color:var(--ink);margin-bottom:6px}
+.fuss p{margin:6px 0;max-width:75ch}
+</style>
+<footer class="fuss"><div>
+<h3>So ist diese Seite gemeint</h3>
+<p>Die Jahreszahl ist das Jahr der Veröffentlichung, auf die sich meine Insel oder mein Beitrag stützt. Wo eine Idee später überarbeitet wurde, steht das unter „Später verändert“. „Hat gelernt von“ heißt: Die Person beruft sich ausdrücklich darauf, oder die Idee ist erkennbar daraus entstanden. Das ist eine Lesehilfe, kein vollständiger Stammbaum.</p>
+<p>Unter jeder Idee steht klein die Originalquelle, damit du nachlesen kannst. Manche Titel sind englisch, weil die Bücher so erschienen sind.</p>
+</div></footer>
+
+<script>
+{
+const W="https://barbara-magdalena-mayer.github.io/";
+const L=id=>W+"landkarte/#"+id;
+const STR={lernen:"Lernen und Nachdenken",pflege:"Pflege und Beziehung",person:"Person und Demenz",sprache:"Sprache und Lesen",rolle:"Rolle und Gespräch",ki:"KI und Quellen prüfen",gesund:"Gesundheit",eigen:"Meine Ideen"};
+const D=[
+{id:"dewey",j:1910,n:"Reflektierendes Denken",w:"John Dewey",s:"lernen",t:"Denken beginnt, wenn etwas nicht mehr glatt läuft. Man prüft Vermutungen, statt sofort zu handeln.",wa:"1933 überarbeitet als zweite Auflage.",web:[["Insel Reflektierendes Denken",L("dewey")]],q:"Dewey (1910/1933): How We Think."},
+{id:"wygotski",j:1934,n:"Zone der nächsten Entwicklung",w:"Lew Wygotski",s:"lernen",t:"Man lernt am besten, was man mit Hilfe schon schafft, allein aber noch nicht.",wa:"Auf Englisch erst 1978 bekannt geworden (Mind in Society).",web:[["Beitrag Tun, bevor man es kann",W+"artikel/tun-bevor-man-es-kann/"]],q:"Wygotski (1934): Denken und Sprechen."},
+{id:"robinson",j:1946,n:"Erst mal gucken",w:"Francis P. Robinson",s:"lernen",plan:1,t:"Erst überblicken, dann Fragen stellen, lesen, mit eigenen Worten wiedergeben und wiederholen. Die Methode heißt nach den englischen Anfangsbuchstaben SQ3R.",web:[["Einstieg, Schritt 1",W+"einstieg/#spiel"]],q:"Robinson (1946): Effective Study."},
+{id:"flesch",j:1948,n:"Lesbarkeit messen",w:"Rudolf Flesch",s:"sprache",t:"Eine Formel aus Satz- und Wortlänge schätzt, wie leicht ein Text zu lesen ist.",wa:"Für andere Sprachen weiterentwickelt: Björnsson 1968, McLaughlin 1969, Bamberger und Vanecek 1984.",web:[["Insel Verständlich schreiben",L("verstehbar")],["Beitrag Lesbar heißt noch nicht fair",W+"artikel/lesbar-heisst-noch-nicht-fair/"]],q:"Flesch (1948), Journal of Applied Psychology 32(3)."},
+{id:"rogers",j:1951,n:"Personzentrierter Ansatz",w:"Carl Rogers",s:"rolle",t:"Echtheit, Wertschätzung und Einfühlung tragen eine helfende Beziehung.",web:[["Insel Die Pflegerolle verstehen",L("pflegerolle")]],q:"Rogers (1951): Client-Centered Therapy."},
+{id:"peplau",j:1952,n:"Beziehung in der Pflege",w:"Hildegard E. Peplau",s:"pflege",t:"Pflege ist eine Beziehung in Phasen, in der beide Seiten Rollen einnehmen.",web:[["Insel Beziehung in der Pflege",L("peplau")]],q:"Peplau (1952): Interpersonal Relations in Nursing."},
+{id:"bloom",j:1956,n:"Lernziele in Stufen",w:"Benjamin S. Bloom und andere",s:"lernen",t:"Lernziele lassen sich von einfach bis anspruchsvoll ordnen, vom Erinnern bis zum Beurteilen.",wa:"2001 überarbeitet von Anderson und Krathwohl: Erinnern bis Erschaffen.",web:[["Insel Lernziele in Stufen",L("bloom")]],q:"Bloom u. a. (1956): Taxonomy of Educational Objectives."},
+{id:"merton",j:1957,n:"Rollenset",w:"Robert K. Merton",s:"rolle",t:"Eine Rolle hat viele Gegenüber mit verschiedenen Erwartungen.",web:[["Insel Die Pflegerolle verstehen",L("pflegerolle")]],q:"Merton (1957): The Role-Set."},
+{id:"klafki",j:1958,n:"Didaktische Analyse",w:"Wolfgang Klafki",s:"lernen",t:"Fragen an einen Inhalt: Was ist daran bedeutsam, jetzt und für die Zukunft?",web:[["Boje Fälle als Lernanlass",W+"landkarte/#boje-2"]],q:"Klafki (1958): Didaktische Analyse als Kern der Unterrichtsvorbereitung."},
+{id:"goffman",j:1959,n:"Wir alle spielen Theater",w:"Erving Goffman",s:"rolle",t:"Menschen stellen sich im Alltag dar, mit Vorderbühne und Hinterbühne.",web:[["Insel Die Pflegerolle verstehen",L("pflegerolle")]],q:"Goffman (1959): The Presentation of Self in Everyday Life."},
+{id:"adorno",j:1959,n:"Halbverstandenes reicht nicht",w:"Theodor W. Adorno",s:"lernen",plan:1,t:"Wer Wissen nur vorzeigt, ohne es selbst durchdacht zu haben, glaubt fertig zu sein und fragt nicht weiter.",wa:"1972 in den Gesammelten Schriften, Band 8.",web:[["Einstieg, Schritt 4",W+"einstieg/#spiel"]],q:"Adorno (1959): Theorie der Halbbildung."},
+{id:"ausubel",j:1960,n:"Neues braucht einen Haken",w:"David P. Ausubel",s:"lernen",plan:1,t:"Eine kurze Ordnungshilfe vor dem Stoff gibt dem Neuen einen Platz in dem, was man schon weiß.",web:[["Einstieg, Schritt 2",W+"einstieg/#spiel"]],q:"Ausubel (1960), Journal of Educational Psychology 51(5)."},
+{id:"henderson",j:1960,n:"Grundbedürfnisse",w:"Virginia Henderson",s:"pflege",t:"Pflege unterstützt dort, wo einem Menschen Kraft, Wille oder Wissen fehlen.",wa:"1966 ausgebaut in The Nature of Nursing.",web:[["Insel Grundbedürfnisse",L("henderson")]],q:"Henderson (1960): Basic Principles of Nursing Care."},
+{id:"heimann",j:1965,n:"Berliner Modell",w:"Paul Heimann, Gunter Otto, Wolfgang Schulz",s:"lernen",t:"Unterricht hat Bausteine, die zusammenhängen: Ziele, Inhalte, Methoden, Medien und die Voraussetzungen der Beteiligten.",web:[["Boje Fälle als Lernanlass",W+"landkarte/#boje-2"]],q:"Heimann, Otto & Schulz (1965): Unterricht. Analyse und Planung."},
+{id:"taulbee",j:1966,n:"Realitätsorientierung",w:"Lucille Taulbee, James Folsom",s:"person",t:"Menschen mit Verwirrtheit erhalten immer wieder Orientierung zu Zeit, Ort und Person.",web:[["Insel Validation oder Orientierung",L("validation")]],q:"Taulbee & Folsom (1966), Hospital & Community Psychiatry 17(5)."},
+{id:"watzlawick",j:1967,n:"Fünf Axiome der Kommunikation",w:"Paul Watzlawick und andere",s:"rolle",t:"Man kann nicht nicht kommunizieren. Jede Nachricht hat einen Inhalts- und einen Beziehungsteil.",web:[["Spiel Ein Satz, vier Bedeutungen",W+"ein-satz-vier-seiten.html"],["Insel Die Pflegerolle verstehen",L("pflegerolle")]],q:"Watzlawick, Beavin & Jackson (1967): Pragmatics of Human Communication."},
+{id:"bowlby",j:1969,n:"Bindung",w:"John Bowlby",s:"person",t:"Wenn es unsicher wird, suchen Menschen Nähe zu vertrauten Personen.",wa:"1992 von Bère Miesen auf Demenz übertragen.",web:[["Insel Bindung und Sicherheit",L("bindung")]],q:"Bowlby (1969): Attachment and Loss, Vol. 1."},
+{id:"wbr",j:1976,n:"Hilfe wie ein Gerüst",w:"David Wood, Jerome S. Bruner, Gail Ross",s:"lernen",plan:1,t:"Hilfe wie Stützräder oder ein Baugerüst: Sie kommt weg, sobald man es allein kann.",web:[["Einstieg, Schritt 3",W+"einstieg/#spiel"],["Beitrag Tun, bevor man es kann",W+"artikel/tun-bevor-man-es-kann/"]],q:"Wood, Bruner & Ross (1976), Journal of Child Psychology and Psychiatry 17(2)."},
+{id:"dreyfus",j:1980,n:"Fünf Stufen des Könnens",w:"Stuart und Hubert Dreyfus",s:"pflege",t:"Können wächst vom Regeln-Befolgen bis zum sicheren Gespür.",web:[["Insel Erfahrung wächst in Stufen",L("benner")]],q:"Dreyfus & Dreyfus (1980): A Five-Stage Model of the Mental Activities Involved in Directed Skill Acquisition."},
+{id:"schulz",j:1981,n:"Vier Seiten einer Nachricht",w:"Friedemann Schulz von Thun",s:"rolle",t:"Jede Nachricht hat Sache, Selbstkundgabe, Beziehung und Appell.",web:[["Spiel Ein Satz, vier Bedeutungen",W+"ein-satz-vier-seiten.html"],["Insel Die Pflegerolle verstehen",L("pflegerolle")]],q:"Schulz von Thun (1981): Miteinander reden 1."},
+{id:"benner",j:1984,n:"Vom Neuling zur Expertin",w:"Patricia Benner",s:"pflege",t:"Das Stufenmodell der Dreyfus-Brüder, übertragen auf die Pflege.",web:[["Insel Erfahrung wächst in Stufen",L("benner")]],q:"Benner (1984): From Novice to Expert."},
+{id:"kolb",j:1984,n:"Lernzyklus",w:"David A. Kolb",s:"lernen",t:"Erleben, nachdenken, verstehen, ausprobieren, und wieder von vorn.",web:[["Insel Lernzyklus",L("kolb")]],q:"Kolb (1984): Experiential Learning."},
+{id:"antonovsky",j:1987,n:"Kohärenzgefühl",w:"Aaron Antonovsky",s:"gesund",t:"Gesund hält, wer die Welt als verstehbar, handhabbar und bedeutsam erlebt.",wa:"Erste Fassung 1979; deutsch 1997 als Salutogenese.",web:[["Insel Kohärenzgefühl",L("antonovsky")]],q:"Antonovsky (1987): Unraveling the Mystery of Health."},
+{id:"gibbs",j:1988,n:"Reflexionszyklus",w:"Graham Gibbs",s:"lernen",t:"Sechs Schritte des Nachdenkens, Gefühle eingeschlossen.",web:[["Insel Reflexionszyklus",L("gibbs")]],q:"Gibbs (1988): Learning by Doing."},
+{id:"feil",j:1993,n:"Validation",w:"Naomi Feil",s:"person",t:"Gefühle eines Menschen mit Demenz ernst nehmen, statt ihn zu korrigieren.",wa:"Methode seit den 1960er-Jahren entwickelt, hier zitiert nach dem Buch von 1993.",web:[["Insel Validation oder Orientierung",L("validation")]],q:"Feil (1993): The Validation Breakthrough."},
+{id:"biggs",j:1996,n:"Ziel, Methode und Prüfung passen zusammen",w:"John Biggs",s:"lernen",t:"Was als Ziel gilt, soll auch geübt und am Ende angeschaut werden.",web:[["Boje Ziel, Methode, Auftrag",W+"landkarte/#boje-4"]],q:"Biggs (1996), Higher Education 32(3)."},
+{id:"kitwood",j:1997,n:"Person-zentrierte Pflege",w:"Tom Kitwood",s:"person",t:"Die Person kommt zuerst, nicht die Krankheit.",web:[["Insel Person-zentrierte Pflege",L("kitwood")]],q:"Kitwood (1997): Dementia Reconsidered."},
+{id:"sabat",j:2001,n:"Drei Seiten des Selbst",w:"Steven R. Sabat",s:"person",t:"Das Ich, die eigene Geschichte und die Rollen: Manches bleibt, auch wenn anderes schwindet.",web:[["Insel Drei Seiten des Selbst",L("sabat")]],q:"Sabat (2001): The Experience of Alzheimer’s Disease."},
+{id:"brooker",j:2007,n:"Vier Bausteine (VIPS)",w:"Dawn Brooker",s:"person",t:"Woran man person-zentrierte Pflege im Alltag erkennt.",web:[["Insel Vier Bausteine",L("vips")]],q:"Brooker (2007): Person-Centred Dementia Care."},
+{id:"fuchs",j:2008,n:"Das Gedächtnis des Leibes",w:"Thomas Fuchs",s:"person",t:"Der Körper erinnert sich an Gewohntes, auch wenn Worte fehlen.",wa:"2020 weitergeführt zu Leib und personaler Identität.",web:[["Insel Der Körper erinnert sich",L("fuchs")]],q:"Fuchs (2008): Leib und Lebenswelt."},
+{id:"dnqp",j:2019,n:"Expertenstandard Beziehungsgestaltung bei Demenz",w:"DNQP",s:"person",t:"Ein Standard dafür, Beziehung zu Menschen mit Demenz planvoll zu gestalten.",wa:"2026 aktualisiert; meine Inseln folgen der Fassung von 2019.",web:[["Der Hafen",L("hafen-expertenstandard")],["Was will mir dieses Verhalten sagen?",L("verstehenshypothese")],["Wohlbefinden ablesen",L("wohlbefinden-ablesen")]],q:"DNQP (2019): Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz."},
+{id:"long",j:2020,n:"KI-Kompetenz",w:"Duri Long, Brian Magerko",s:"ki",t:"Was man über KI wissen muss, um sie einzuschätzen und gut zu nutzen.",wa:"Seit 2024 verlangt auch die EU-KI-Verordnung KI-Kompetenz.",web:[["Insel KI-Kompetenz",L("ki")]],q:"Long & Magerko (2020): What is AI Literacy?"},
+{id:"optimum",j:2026,n:"Lernen am Optimum",w:"eigene Idee",s:"eigen",eigen:1,t:"Lernen beginnt bei dem Besten, was jemand jetzt schon kann.",web:[["Insel Lernen am Optimum",L("optimum")],["Beitrag Die Idee hinter meinen Lernfällen",W+"artikel/optimum-zwei-seiten/"]]},
+{id:"kompass",j:2026,n:"Fürsorge-Kompass",w:"eigene Idee",s:"eigen",eigen:1,t:"Bei schweren Tagen im Beruf erkennen, ob gerade Kraft, Wille oder Wissen fehlt, und einen kleinen Schritt wählen.",web:[["Insel Fürsorge-Kompass",L("kompass")]]},
+{id:"pflegerolle",j:2026,n:"Die Pflegerolle verstehen",w:"eigene Idee",s:"eigen",eigen:1,t:"Rolle, Beziehung und Kommunikation in der Pflege durch mehrere Brillen sehen.",web:[["Insel Die Pflegerolle verstehen",L("pflegerolle")]]},
+{id:"verstaendlich",j:2026,n:"Verständlich schreiben",w:"eigene Idee",s:"eigen",eigen:1,t:"Ein guter Lesbarkeitswert heißt noch nicht, dass eine Aufgabe fair ist.",web:[["Insel Verständlich schreiben",L("verstehbar")],["Beitrag Lesbar heißt noch nicht fair",W+"artikel/lesbar-heisst-noch-nicht-fair/"]]},
+{id:"satz",j:2026,n:"Ein Satz, vier Bedeutungen",w:"eigene Idee",s:"eigen",eigen:1,t:"Ein Lernspiel: Gespräche aus dem Pflegealltag mit Schulz von Thun und Watzlawick deuten, mit einer KI, die man prüft.",web:[["Zum Spiel",W+"ein-satz-vier-seiten.html"]]},
+{id:"kislop",j:2026,n:"KI-Slop und die Fake-Insel",w:"eigene Idee",s:"eigen",eigen:1,t:"Zwei Lehrbeispiele: glatte KI-Texte ohne Beleg und eine schön erfundene Studie.",web:[["Insel KI-Slop",L("ki-slop")],["Die Fake-Insel",L("fake-insel")]]},
+{id:"einstieg",j:2026,n:"Einstieg",w:"eigene Idee",s:"eigen",eigen:1,t:"Wie fange ich an, etwas Neues zu lernen? Erst gucken, an Bekanntes anknüpfen, mit Stützrädern üben, nachfragen.",web:[["Zum Spiel",W+"einstieg/#spiel"]]}
+];
+const B={kolb:["dewey"],gibbs:["kolb"],benner:["dreyfus"],kitwood:["rogers"],brooker:["kitwood"],dnqp:["kitwood"],feil:["taulbee"],wbr:["wygotski"],biggs:["bloom"],
+ optimum:["henderson","wygotski"],kompass:["henderson","peplau"],pflegerolle:["goffman","merton","watzlawick","schulz","rogers"],verstaendlich:["flesch"],satz:["schulz","watzlawick","long"],kislop:["long"],
+ einstieg:["robinson","ausubel","wbr","adorno"],schulz:["watzlawick"]};
+const by=Object.fromEntries(D.map(d=>[d.id,d]));
+const A={};for(const[k,v]of Object.entries(B))for(const x of v)(A[x]=A[x]||[]).push(k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jump=id=>{const d=by[id];const t=d.eigen?d.n:d.w.split(",")[0].replace(/ und andere$/,"")+" "+d.j;return `<button type="button" data-go="${id}">${esc(t)}</button>`};
+document.getElementById("zeit").innerHTML=D.map(d=>{
+ const col=d.eigen?"#c4677f":d.plan?"#d8b49a":"#8fa98c";
+ const auf=(B[d.id]||[]).map(jump).join("");const dar=(A[d.id]||[]).map(jump).join("");
+ const web=d.web.map(([t,u])=>`<a class="web" href="${esc(u)}">${esc(t)}</a>`).join("");
+ return `<li class="st${d.eigen?" eigen":""}${d.plan?" plan":""}" id="${d.id}" data-s="${d.s}" style="--dot:${col}">
+ <div class="jahr">${d.j}</div><div class="karte">
+ <h2>${esc(d.n)}</h2><div class="wer">${esc(d.w)} · ${esc(STR[d.s])}${d.plan?" · im Einstieg":""}</div>
+ <p>${esc(d.t)}</p>
+ ${d.wa?`<div class="wandel"><b>Später verändert:</b> ${esc(d.wa)}</div>`:""}
+ ${auf?`<div class="tags"><i>Hat gelernt von:</i>${auf}</div>`:""}
+ ${dar?`<div class="tags"><i>Danach weitergedacht haben:</i>${dar}</div>`:""}
+ ${web?`<div class="tags"><i>Auf der Website:</i>${web}</div>`:""}
+ ${d.q?`<div class="quelle">${esc(d.q)}</div>`:""}
+ </div></li>`}).join("");
+const F=document.getElementById("filter");
+F.insertAdjacentHTML("beforeend",[["alle","Alle"],...Object.entries(STR)].map(([k,t])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k==="alle"}">${t}</button>`).join("")+`<input id="suche" type="search" placeholder="Name oder Stichwort" aria-label="Suchen">`);
+let f="alle";
+const apply=()=>{const q=document.getElementById("suche").value.trim().toLowerCase();let n=0;
+ document.querySelectorAll(".st").forEach(li=>{const d=by[li.id];const ok=(f==="alle"||d.s===f||(f==="eigen"&&d.eigen))&&(!q||(d.n+" "+d.w+" "+d.t+" "+d.j).toLowerCase().includes(q));li.hidden=!ok;if(ok)n++});
+ document.getElementById("leer").hidden=n>0;};
+F.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;f=b.dataset.f;F.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply()});
+document.getElementById("suche").addEventListener("input",apply);
+document.getElementById("zeit").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const t=document.getElementById(b.dataset.go);
+ if(t.hidden){f="alle";F.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f==="alle")));document.getElementById("suche").value="";apply()}
+ t.scrollIntoView({block:"center"});t.classList.add("hl");setTimeout(()=>t.classList.remove("hl"),1600)});
+}
+</script>
+</body>
+</html>

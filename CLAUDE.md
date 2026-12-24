@@ -33,6 +33,7 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 - Anrede (Barbara, 20.12.2026): Lernspiele duzen bewusst. Einzelne Prototypen bekommen einen du/Sie-Schalter (zuerst „Ein Satz, vier Bedeutungen“: Wörterbuch MAP im letzten Script, Dialoge in .bub und Antwortsätze in .opts bleiben unverändert). Berufliche Texte (LinkedIn, Beiträge) siezen. Klare Sprache heißt nicht duzen.
 
 ## Wie die Website wächst (Barbara, 24.12.2026)
+- Einstieg (Barbara, 24.12.2026): erste Tür im Flur (`einstieg/`). Spielerisch und warm, „als ob man von Kindesbeinen an gute, ehrliche und offene Eltern gehabt hätte“: kein Theorie-Anspruch im Vordergrund, Theorien nur leise als Herkunft genannt. Darunter `einstieg/theorien/` („Wer hat sich das ausgedacht?“): Ideen freundlich erklärt, nach Jahren, mit „Hat gelernt von“ und „Danach weitergedacht haben“. Neue Theorien auf der Website dort ergänzen.
 - „Mein GitHub wächst mit mir“: Barbaras Theorien und Erkenntnisse werden zu **Spielen und Handreichungen** verarbeitet. Keine Rohdateien, Notizen oder Studienunterlagen ins Repository.
 - Prüfungsarbeiten (A1, A3, A4) und ihre Kerngedanken erst nach der Bewertung verarbeiten.
 

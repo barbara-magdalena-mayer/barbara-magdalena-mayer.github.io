@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Einstieg: Wie fange ich an, etwas Neues zu lernen? Vier Schritte zum Mitmachen – Überblick, Anknüpfen, Gerüst, Weiterfragen.">
+<title>Einstieg · Wie fange ich an? · Barbara Magdalena Mayer</title>
+<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fcf8f6;--card:#fff;--ink:#2f3e36;--muted:#5f6d66;--line:#e8d7c8;--rose:#b8576f;--rosebtn:#c4677f;--rosebg:#fbe9ee;--sage:#4f6f56;--sagebg:#eef3ea;--gold:linear-gradient(90deg,#d8b49a,#c8968a 50%,#e2c4a6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+.wrap{width:min(860px,100%);margin:auto;padding:22px 20px 60px}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.18;color:#3f5a45}
+h1{font-size:clamp(2rem,5vw,2.9rem);margin:.15em 0 .3em}
+h2{font-size:1.55rem;margin:0 0 .4em}
+a{color:var(--sage);text-decoration-color:#c49a7c;text-underline-offset:3px}
+.zurueck{font-size:15px}
+.schriftzug{font-family:"Dancing Script","Segoe Script",cursive;font-size:1.4rem;margin:0}
+.lead{font-size:1.12rem;max-width:62ch}
+.lehr{background:var(--card);border:1px solid var(--line);border-left:4px solid #c49a7c;border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 26px;font-size:16px}
+.lehr summary{cursor:pointer;font-weight:600;color:var(--sage)}
+.weg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.weg li{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;font-size:14.5px;line-height:1.3;text-align:center;color:var(--muted)}
+.weg li b{display:block;font-family:Literata,serif;font-size:1.25rem;color:var(--line)}
+.weg li.jetzt{border-color:var(--rosebtn);background:var(--rosebg);color:var(--ink)}.weg li.jetzt b{color:var(--rose)}
+.weg li.fertig{border-color:#c9d8c4;background:var(--sagebg);color:var(--ink)}.weg li.fertig b{color:var(--sage)}
+.station{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:0 12px 28px -22px rgba(120,80,70,.55);position:relative}
+.station::before{content:"";position:absolute;left:24px;right:24px;top:-2px;height:6px;border-radius:0 0 6px 6px;background:var(--gold)}
+.wer{font-size:14.5px;color:var(--muted);margin:-.2em 0 .8em}
+.text{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fffdfb;margin:12px 0}
+.text h3{font-size:1.15rem;margin:.6em 0 .2em}.text h3:first-child{margin-top:0}
+.text p{margin:.2em 0 .6em}
+.text.unscharf p.rest{filter:blur(5px);user-select:none}
+.bild{font-size:15px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.wahl{display:grid;gap:8px;margin:12px 0}
+.wahl button,.knopf,.zweit{font:inherit;cursor:pointer;border-radius:14px;padding:11px 16px;min-height:44px;text-align:left}
+.wahl button{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.wahl button[aria-pressed=true]{border-color:var(--rosebtn);background:var(--rosebg)}
+.wahl button.gut{border-color:#8fa98c;background:var(--sagebg)}
+.knopf{border:0;background:var(--rosebtn);color:#fff;font-weight:600;box-shadow:inset 0 0 0 3px rgba(230,201,179,.6)}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+.zweit{border:1.5px solid var(--line);background:var(--card);color:var(--sage);font-weight:600}
+.leiste{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rueck{border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--sagebg);border:1px solid #c9d8c4}
+.rueck.hm{background:var(--rosebg);border-color:#e3a6b6}
+textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:84px;background:#fff;color:var(--ink)}
+label{font-weight:600;display:block;margin:12px 0 4px}
+.gerüst{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.stufe{font:inherit;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;color:var(--ink)}
+.stufe[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.hilfe{font-size:16px;background:#fffdfb;border:1px dashed #c49a7c;border-radius:12px;padding:10px 14px;margin:8px 0}
+.ki{background:#f4f1f8;border:1px solid #d9d0e6;border-radius:14px;padding:12px 16px;margin:12px 0}
+.ki b{color:#5b4a7a}
+.theorie{font-size:15.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.quellen{font-size:14.5px;color:var(--muted);margin-top:34px}
+.quellen h2{font-size:1.2rem}
+.quellen li{margin:4px 0}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.tor{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;position:relative;box-shadow:0 10px 24px -20px rgba(120,80,70,.55)}
+.tor::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#e7a9b9,#d47f97)}
+.tor:nth-child(2)::before{background:var(--gold)}
+.tor b{display:block;font-family:Literata,serif;font-size:1.2rem;color:#3f5a45;margin:6px 0 4px}.tor span{color:var(--muted);font-size:16px}
+.theorie i{font-size:14.5px}
+@media(max-width:600px){.zwei{grid-template-columns:1fr}}
+@media(max-width:600px){.weg{grid-template-columns:repeat(2,minmax(0,1fr))}.station{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="../atelier.css">
+</head>
+<body>
+<p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
+<div class="wrap">
+<p class="zurueck"><a href="../">← Zur Startseite</a></p>
+<div class="atelier-kopf">
+<p class="schriftzug">Einstieg</p>
+<h1>Wie fange ich an, etwas Neues zu lernen?</h1>
+<p class="lead">Hier darfst du einfach anfangen. Niemand erwartet, dass du schon etwas weißt. Fragen sind willkommen, Fehler auch. So, wie es gute Eltern einem Kind erklären würden: ehrlich, in Ruhe und Schritt für Schritt.</p>
+</div>
+
+<div class="zwei">
+<a class="tor" href="#spiel"><b>Wie fange ich an zu lernen?</b><span>Ein kleines Spiel in vier Schritten, mit einem Text über Schimmel in der Zimmerecke.</span></a>
+<a class="tor" href="theorien/"><b>Wer hat sich das ausgedacht?</b><span>Die Ideen hinter meinen Lernorten, freundlich erklärt und nach Jahren geordnet.</span></a>
+</div>
+
+<details class="lehr" id="spiel">
+<summary>Für Lehrkräfte: Worum geht es hier?</summary>
+<p>Dieser Einstieg zeigt vier Schritte, mit denen Lernende sich ein neues Thema erschließen können. Jeder Schritt beruht auf einer Theorie: Überblick verschaffen (Robinson, 1946), an Bekanntes anknüpfen (Ausubel, 1960), mit einem Gerüst üben, das Schritt für Schritt wegfällt (Wood, Bruner &amp; Ross, 1976), und weiterfragen statt beim Halbverstandenen stehen zu bleiben (Adorno, 1959). Der Fachtext ist bewusst fachfremd gewählt, damit die Schritte selbst sichtbar werden. Sie lassen sich auf jeden Text Ihres Fachs übertragen.</p>
+<p>Woher diese und weitere Ideen kommen, zeigt die Seite <a href="theorien/">Wer hat sich das ausgedacht?</a></p>
+</details>
+
+<ol class="weg" id="weg">
+<li><b>1</b>Erst mal gucken</li><li><b>2</b>Kenn ich das schon?</li><li><b>3</b>Mit Stützrädern</li><li><b>4</b>Nachfragen</li>
+</ol>
+
+<section class="station" id="station" aria-live="polite"></section>
+<div id="spielende"></div>
+
+<section class="quellen">
+<h2>Quellen</h2>
+<ul>
+<li>Adorno, T. W. (1959). Theorie der Halbbildung. In Verhandlungen des 14. Deutschen Soziologentages (S. 169–191). Ferdinand Enke. <a href="https://nbn-resolving.org/urn:nbn:de:0168-ssoar-160841">Frei bei SSOAR</a>. Auch in: Gesammelte Schriften, Bd. 8 (1972), S. 93–121.</li>
+<li>Ausubel, D. P. (1960). The use of advance organizers in the learning and retention of meaningful verbal material. Journal of Educational Psychology, 51(5), 267–272.</li>
+<li>Robinson, F. P. (1946). Effective study. Harper &amp; Brothers.</li>
+<li>Wood, D., Bruner, J. S., &amp; Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89–100.</li>
+</ul>
+<p>Der Fachtext ist für dieses Spiel geschrieben und vereinfacht. Die KI-Zusammenfassung in Schritt 4 ist absichtlich unvollständig und fest vorgegeben, es arbeitet keine echte KI mit.</p>
+</section>
+</div>
+
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="../" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="../bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
+<script src="../spielende.js"></script>
+<script>
+{
+const TEXT=`<h3>Warum schimmelt es in der Zimmerecke?</h3>
+<p>Im Winter findet man Schimmel oft in den Ecken von Außenwänden. Das hat mit Luft, Wasser und Kälte zu tun.</p>
+<h3>Luft trägt Wasser</h3>
+<p class="rest">Raumluft enthält Wasserdampf, zum Beispiel vom Atmen, Kochen und Duschen. Warme Luft kann mehr Wasserdampf tragen als kalte. Kühlt Luft ab, kann sie das Wasser nicht mehr halten. Dann schlägt es sich nieder, so wie an einer kalten Fensterscheibe.</p>
+<h3>Die Ecke ist kälter</h3>
+<p class="rest">An einer Außenecke ist die Fläche außen größer als innen. Deshalb fließt dort mehr Wärme nach draußen. Die Innenseite der Ecke wird kälter als die übrige Wand. Fachleute nennen so eine Stelle Wärmebrücke.</p>
+<h3>Schimmel braucht keine Pfütze</h3>
+<p class="rest">Schimmel wächst schon, wenn die Oberfläche über mehrere Tage sehr feucht ist. Sichtbare Tropfen braucht er nicht. Steht ein Schrank dicht vor der Ecke, kommt dort kaum warme Luft hin, und die Ecke wird noch kälter.</p>
+<h3>Was hilft</h3>
+<p class="rest">Regelmäßig stoßlüften, damit feuchte Luft hinauskommt. Gleichmäßig heizen. Möbel mit etwas Abstand zur Außenwand stellen. Auf Dauer hilft eine Dämmung: Sie macht die Innenseite der Wand wärmer.</p>
+<div class="bild">Bild: Grundriss einer Zimmerecke. Außen ist die Fläche größer als innen.</div>`;
+
+const S=[
+{titel:"Schritt 1: Erst mal gucken",wer:"Wie beim Puzzle: Erst schaut man aufs Bild auf der Schachtel.",
+ render:()=>`<p>Lies den Text noch <b>nicht</b> ganz. Schau nur auf die Überschriften, den ersten Satz und das Bild. Das nennt man Querlesen.</p>
+ <div class="text unscharf">${TEXT}</div>
+ <p><b>Welche Frage beantwortet dieser Text wahrscheinlich?</b></p>
+ <div class="wahl" id="w1">
+  <button type="button" data-v="a">Wie man Schimmel mit Chemie entfernt</button>
+  <button type="button" data-v="b">Warum sich Schimmel gerade in kalten Ecken bildet und was dagegen hilft</button>
+  <button type="button" data-v="c">Welche Schimmelarten gefährlich sind</button>
+ </div><div id="r1"></div>
+ <label for="f1">Welche Frage hast du selbst an den Text? Jede Frage ist erlaubt.</label>
+ <textarea id="f1" placeholder="Zum Beispiel: Warum gerade in der Ecke?"></textarea>
+ <p class="theorie">Gucken ist der erste Schritt, nicht der letzte. Wer weiß, wo was steht, und eine eigene Frage hat, liest danach leichter. <i>Die Idee stammt von Francis P. Robinson (1946).</i></p>`,
+ bind:(el,ok)=>{let v=null;el.querySelector("#w1").onclick=e=>{const b=e.target.closest("button");if(!b)return;v=b.dataset.v;el.querySelectorAll("#w1 button").forEach(x=>{x.setAttribute("aria-pressed",x===b);x.classList.toggle("gut",x===b&&v==="b")});
+  el.querySelector("#r1").innerHTML=v==="b"?`<div class="rueck">Genau. Die Überschriften verraten es: Luft, Kälte, Ecke, was hilft.</div>`:`<div class="rueck hm">Gute Überlegung. Schau noch einmal auf die Überschriften: Kommt dort Chemie oder eine Schimmelart vor?</div>`;check()};
+  const check=()=>ok(v==="b"&&el.querySelector("#f1").value.trim().length>=5);el.querySelector("#f1").oninput=check;}},
+
+{titel:"Schritt 2: Kenn ich das schon?",wer:"Neues braucht einen Haken, an dem es hängen kann.",
+ render:()=>`<p>Neues bleibt besser hängen, wenn es einen Haken im Kopf findet. Hier ist so ein Haken:</p>
+ <div class="hilfe"><b>Ordnungshilfe:</b> Warme Luft ist wie ein großer Schwamm, kalte Luft wie ein kleiner. Wird der Schwamm kleiner, tropft Wasser heraus.</div>
+ <p><b>Welche dieser Erfahrungen kennst du? Wähle alle, die passen.</b></p>
+ <div class="wahl" id="w2">
+  <button type="button" data-v="1">Die Brille beschlägt, wenn ich im Winter in einen warmen Raum komme.</button>
+  <button type="button" data-v="2">Das Badezimmerfenster ist nach dem Duschen nass.</button>
+  <button type="button" data-v="3">Eine kalte Flasche aus dem Kühlschrank wird außen feucht.</button>
+  <button type="button" data-v="4">Nichts davon.</button>
+ </div><div id="r2"></div>
+ <p class="theorie">Alle drei Beispiele zeigen dasselbe wie der Text: Warme, feuchte Luft trifft auf etwas Kaltes, und Wasser schlägt sich nieder. Die Zimmerecke ist die kalte Flasche. <i>Die Idee mit dem Haken stammt von David P. Ausubel (1960).</i></p>`,
+ bind:(el,ok)=>{const sel=new Set();el.querySelector("#w2").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;
+  if(v==="4"){sel.clear();sel.add("4")}else{sel.delete("4");sel.has(v)?sel.delete(v):sel.add(v)}
+  el.querySelectorAll("#w2 button").forEach(x=>x.setAttribute("aria-pressed",sel.has(x.dataset.v)));
+  el.querySelector("#r2").innerHTML=sel.size?(sel.has("4")?`<div class="rueck hm">Das ist völlig in Ordnung. Dann denk an ein Glas mit Eiswürfeln im Sommer: Außen bilden sich Tropfen. Genau das passiert in der Ecke.</div>`:`<div class="rueck">Gut. Daran knüpft der Text an. Du weißt also schon mehr, als du dachtest.</div>`):"";ok(sel.size>0)}}},
+
+{titel:"Schritt 3: Mit Stützrädern üben",wer:"Wie beim Fahrradfahren lernen: Die Stützräder kommen ab, wenn du sie nicht mehr brauchst.",
+ render:()=>`<p>Jetzt liest du den ganzen Text.</p>
+ <div class="text">${TEXT}</div>
+ <p><b>Aufgabe:</b> Erkläre in eigenen Worten, warum sich gerade in der Ecke Schimmel bildet.</p>
+ <p>Wie viel Hilfe möchtest du? Fang ruhig mit viel an und nimm sie dann weg.</p>
+ <div class="gerüst" id="g3" role="group" aria-label="Hilfe wählen">
+  <button type="button" class="stufe" data-g="2" aria-pressed="false">Viel Hilfe</button>
+  <button type="button" class="stufe" data-g="1" aria-pressed="false">Wenig Hilfe</button>
+  <button type="button" class="stufe" data-g="0" aria-pressed="true">Ohne Hilfe</button>
+ </div>
+ <div id="h3"></div>
+ <label for="f3">Deine Erklärung</label>
+ <textarea id="f3"></textarea>
+ <div id="r3"></div>
+ <p class="theorie">Hilfe ist gut. Noch besser ist zu merken, wann man sie nicht mehr braucht. <i>Die Idee vom Gerüst stammt von David Wood, Jerome S. Bruner und Gail Ross (1976).</i></p>`,
+ bind:(el,ok)=>{const H={2:`<div class="hilfe"><b>Lückensatz:</b> Die Ecke ist ______ als die übrige Wand, weil außen die Fläche ______ ist. Die warme Luft kühlt dort ab und kann das ______ nicht mehr halten.</div>`,
+  1:`<div class="hilfe"><b>Satzanfänge:</b> Die Ecke ist … · Deshalb … · Dann …</div>`,0:""};
+  let g=0,used=new Set([0]);const show=()=>{el.querySelector("#h3").innerHTML=H[g]};
+  el.querySelector("#g3").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;g=+b.dataset.g;used.add(g);el.querySelectorAll("#g3 .stufe").forEach(x=>x.setAttribute("aria-pressed",x===b));show()};
+  el.querySelector("#f3").oninput=e=>{const t=e.target.value.toLowerCase();const kalt=/kalt|kält|kühl/.test(t),wasser=/wasser|feucht|dampf|nass|niederschl/.test(t);
+   el.querySelector("#r3").innerHTML=t.length<25?"":(kalt&&wasser?`<div class="rueck">Das trifft den Kern: Die Ecke ist kälter, und dort schlägt sich das Wasser aus der Luft nieder.${g>0?" Probier es zum Schluss einmal ohne Hilfe.":""}</div>`:`<div class="rueck hm">Du bist auf dem Weg. Kommen in deiner Erklärung zwei Dinge vor: dass die Ecke kälter ist, und was dann mit dem Wasser in der Luft passiert?</div>`);
+   ok(t.length>=25)}}},
+
+{titel:"Schritt 4: Nachfragen ist erlaubt",wer:"Wer klingt, als wüsste er alles, hat nicht immer recht.",
+ render:()=>`<p>Eine KI hat den Text so zusammengefasst. Klingt glatt. Aber stimmt es auch ganz?</p>
+ <div class="ki"><b>KI-Zusammenfassung:</b> Schimmel in Zimmerecken entsteht, weil in der Wohnung zu viel Feuchtigkeit ist. Die Lösung ist, mehr zu lüften.</div>
+ <p><b>Was fehlt in der Zusammenfassung? Wähle alles, was fehlt.</b></p>
+ <div class="wahl" id="w4">
+  <button type="button" data-v="ecke" data-f="1">Warum es gerade die Ecke trifft: Sie ist kälter als die übrige Wand.</button>
+  <button type="button" data-v="moebel" data-f="1">Dass ein Schrank vor der Ecke sie noch kälter macht.</button>
+  <button type="button" data-v="daemm" data-f="1">Dass auch Heizen und Dämmen helfen, nicht nur Lüften.</button>
+  <button type="button" data-v="chem" data-f="0">Welches Mittel man gegen Schimmel kaufen sollte.</button>
+ </div><div id="r4"></div>
+ <p class="theorie">Die Zusammenfassung ist nicht falsch, aber halb. Wer bei ihr stehen bleibt, glaubt, er habe es verstanden, und lüftet vielleicht, während der Schrank weiter vor der kalten Ecke steht. Deshalb: weiterfragen, im Text nachsehen, selbst prüfen. <i>Dass Halbverstandenes gefährlicher ist als Nichtwissen, schrieb Theodor W. Adorno (1959).</i></p>`,
+ bind:(el,ok)=>{const sel=new Set();el.querySelector("#w4").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);
+  el.querySelectorAll("#w4 button").forEach(x=>x.setAttribute("aria-pressed",sel.has(x.dataset.v)));
+  const richtig=["ecke","moebel","daemm"],alle=richtig.every(r=>sel.has(r)),falsch=sel.has("chem");
+  el.querySelector("#r4").innerHTML=!sel.size?"":falsch?`<div class="rueck hm">Steht im Text etwas über Mittel gegen Schimmel? Schau noch einmal nach.</div>`:alle?`<div class="rueck">Genau. Die KI hat das Wichtigste weggelassen: warum es die Ecke trifft. Ohne das ist es nur halb verstanden.</div>`:`<div class="rueck hm">Da fehlt noch etwas. Vergleiche die Zusammenfassung mit den Überschriften des Textes.</div>`;
+  ok(alle&&!falsch)}}}
+];
+let i=0;const st=document.getElementById("station"),weg=document.querySelectorAll("#weg li");
+function zeige(){weg.forEach((li,k)=>{li.className=k<i?"fertig":k===i?"jetzt":"";li.setAttribute("aria-current",k===i?"step":"false")});
+ const s=S[i];st.innerHTML=`<h2>${s.titel}</h2><p class="wer">${s.wer}</p>${s.render()}<div class="leiste">${i>0?'<button type="button" class="zweit" id="zur">← Zurück</button>':""}<button type="button" class="knopf" id="vor" disabled>${i<S.length-1?"Weiter →":"Fertig"}</button></div>`;
+ const vor=st.querySelector("#vor");s.bind(st,v=>{vor.disabled=!v});
+ vor.onclick=()=>{if(i<S.length-1){i++;zeige();st.scrollIntoView({block:"start"})}else ende()};
+ const z=st.querySelector("#zur");if(z)z.onclick=()=>{i--;zeige();st.scrollIntoView({block:"start"})};}
+function ende(){weg.forEach(li=>li.className="fertig");st.innerHTML=`<h2>Das war der Einstieg</h2>
+ <p>Du hast einen neuen Text in vier Schritten erschlossen:</p>
+ <ol><li><b>Erst mal gucken:</b> Überschriften, Anfang und Bild, dann eine eigene Frage.</li><li><b>Kenn ich das schon?</b> Was kenne ich, das so ähnlich ist?</li><li><b>Mit Stützrädern üben:</b> so viel Hilfe wie nötig, so wenig wie möglich.</li><li><b>Nachfragen:</b> Eine glatte Zusammenfassung ist noch kein Verstehen.</li></ol>
+ <p>Diese vier Schritte passen auf jeden neuen Text, auch in deinem Beruf. Und wenn du dabei mal danebenliegst: Genau so lernt man.</p>`;
+ if(window.spielEnde)spielEnde("#spielende",{titel:"Du bist fertig.",text:"Beginne neu mit weniger Hilfe oder geh zurück zu den Arbeitsproben.",neu:()=>{i=0;document.getElementById("spielende").innerHTML="";zeige();window.scrollTo(0,0)}});}
+zeige();
+}
+</script>
+</body>
+</html>
