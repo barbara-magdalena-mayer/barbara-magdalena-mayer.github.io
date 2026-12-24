@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Grundlagen Bau: Bauen ganz von vorn, Raum für Raum.">
+<title>Grundlagen Bau · Bauen von vorn</title>
+<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.optima{display:none;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.optima p{margin:0;background:#fff;border:1px solid #ecd3da;border-top:3px solid #d4b07a;border-radius:14px;padding:10px 13px;font-size:15.5px;line-height:1.45;color:#3d4a43}.optima b{display:block;color:#b8576f;font-size:15px;margin-bottom:3px}.geloest .optima{display:grid}@media(max-width:560px){.geloest .optima{grid-template-columns:1fr}}
+.woerter{margin:8px 0 14px}.woerter dt{font-weight:700;color:#b8576f;margin-top:8px}.woerter dd{margin:2px 0 0}.weiter-wand{margin:14px 0}.weiter-wand .knopf{display:inline-block;text-decoration:none}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fcf8f6;--card:#fff;--ink:#2f3e36;--muted:#5f6d66;--line:#e8d7c8;--rose:#b8576f;--rosebtn:#c4677f;--rosebg:#fbe9ee;--sage:#4f6f56;--sagebg:#eef3ea;--gold:linear-gradient(90deg,#d8b49a,#c8968a 50%,#e2c4a6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+.wrap{width:min(860px,100%);margin:auto;padding:22px 20px 60px}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.18;color:#3f5a45}
+h1{font-size:clamp(2rem,5vw,2.9rem);margin:.15em 0 .3em}
+h2{font-size:1.55rem;margin:0 0 .4em}
+a{color:var(--sage);text-decoration-color:#c49a7c;text-underline-offset:3px}
+.zurueck{font-size:15px}
+.schriftzug{font-family:"Dancing Script","Segoe Script",cursive;font-size:1.4rem;margin:0}
+.lead{font-size:1.12rem;max-width:62ch}
+.lehr{background:var(--card);border:1px solid var(--line);border-left:4px solid #c49a7c;border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 26px;font-size:16px}
+.lehr summary{cursor:pointer;font-weight:600;color:var(--sage)}
+.weg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.weg li{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;font-size:14.5px;line-height:1.3;text-align:center;color:var(--muted)}
+.weg li b{display:block;font-family:Literata,serif;font-size:1.25rem;color:var(--line)}
+.weg li.jetzt{border-color:var(--rosebtn);background:var(--rosebg);color:var(--ink)}.weg li.jetzt b{color:var(--rose)}
+.weg li.fertig{border-color:#c9d8c4;background:var(--sagebg);color:var(--ink)}.weg li.fertig b{color:var(--sage)}
+.station{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:0 12px 28px -22px rgba(120,80,70,.55);position:relative}
+.station::before{content:"";position:absolute;left:24px;right:24px;top:-2px;height:6px;border-radius:0 0 6px 6px;background:var(--gold)}
+.wer{font-size:14.5px;color:var(--muted);margin:-.2em 0 .8em}
+.text{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fffdfb;margin:12px 0}
+.text h3{font-size:1.15rem;margin:.6em 0 .2em}.text h3:first-child{margin-top:0}
+.text p{margin:.2em 0 .6em}
+.text.unscharf p.rest{filter:blur(5px);user-select:none}
+.bild{font-size:15px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.wahl{display:grid;gap:8px;margin:12px 0}
+.wahl button,.knopf,.zweit{font:inherit;cursor:pointer;border-radius:14px;padding:11px 16px;min-height:44px;text-align:left}
+.wahl button{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.wahl button[aria-pressed=true]{border-color:var(--rosebtn);background:var(--rosebg)}
+.wahl button.gut{border-color:#8fa98c;background:var(--sagebg)}
+.knopf{border:0;background:var(--rosebtn);color:#fff;font-weight:600;box-shadow:inset 0 0 0 3px rgba(230,201,179,.6)}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+.zweit{border:1.5px solid var(--line);background:var(--card);color:var(--sage);font-weight:600}
+.leiste{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rueck{border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--sagebg);border:1px solid #c9d8c4}
+.rueck.hm{background:var(--rosebg);border-color:#e3a6b6}
+textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:84px;background:#fff;color:var(--ink)}
+label{font-weight:600;display:block;margin:12px 0 4px}
+.gerüst{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.stufe{font:inherit;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;color:var(--ink)}
+.stufe[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.hilfe{font-size:16px;background:#fffdfb;border:1px dashed #c49a7c;border-radius:12px;padding:10px 14px;margin:8px 0}
+.ki{background:#f4f1f8;border:1px solid #d9d0e6;border-radius:14px;padding:12px 16px;margin:12px 0}
+.ki b{color:#5b4a7a}
+.theorie{font-size:15.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.quellen{font-size:14.5px;color:var(--muted);margin-top:34px}
+.quellen h2{font-size:1.2rem}
+.quellen li{margin:4px 0}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.tor{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;position:relative;box-shadow:0 10px 24px -20px rgba(120,80,70,.55)}
+.tor::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#e7a9b9,#d47f97)}
+.tor:nth-child(2)::before{background:var(--gold)}
+.tor b{display:block;font-family:Literata,serif;font-size:1.2rem;color:#3f5a45;margin:6px 0 4px}.tor span{color:var(--muted);font-size:16px}
+.theorie i{font-size:14.5px}
+@media(max-width:600px){.zwei{grid-template-columns:1fr}}
+@media(max-width:600px){.weg{grid-template-columns:repeat(2,minmax(0,1fr))}.station{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="../atelier.css">
+<style>.weg{grid-template-columns:repeat(3,minmax(0,1fr))}.weg a{color:inherit;text-decoration:none}.weg li{list-style:none}.tor.bald{opacity:.6;border-style:dashed}.tor.bald::before{background:#ddd}.weiter-station{margin:8px 0 30px}.weiter-station .knopf{display:inline-block;text-decoration:none}</style></head>
+<body>
+<p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
+<div class="wrap">
+<p class="zurueck"><a href="../">← Zur Startseite</a></p>
+<div class="atelier-kopf">
+<p class="schriftzug">Station 1</p>
+<h1>Grundlagen Bau</h1>
+<p class="lead">Hier lernst du Bauen ganz von vorn. Vom Bauen musst du nichts wissen. Jeder Raum ist ein kleiner Schritt, und in jedem Raum lernst du ein paar neue Wörter.</p>
+</div>
+<ol class="weg"><li class="jetzt" aria-current="page"><b>1</b><a href="../grundlagen-bau/">Grundlagen Bau</a></li><li class=""><b>2</b><a href="../grundlagen-pflege/">Grundlagen Pflege</a></li><li class=""><b>3</b><a href="../fachuebergreifend/">Grundlagen Digitales</a></li></ol>
+<p class="nur-grundlagen" style="margin:0 0 16px;font-size:15.5px;color:#4f5c55">Alles hier sind Grundlagen, ein erster Schritt.</p>
+<div class="zwei">
+<a class="tor" href="../einstieg/#spiel"><b>Die Ecke</b><span>Warum schimmelt es in der Zimmerecke? Hier fängst du an. Neue Wörter: Luftfeuchte, Tauwasser, Wärmebrücke, Dämmung, U-Wert.</span></a>
+<a class="tor" href="../bauphysik-u-wert/"><b>Die Wand</b><span>Deine Wand verliert Wärme. Wie viel? Hier rechnest du mit dem U-Wert.</span></a>
+<div class="tor bald"><b>Bald: Fenster, Dach, Lüften</b><span>Diese Räume werden noch gebaut.</span></div>
+</div>
+<p class="weiter-station"><a class="knopf" href="../grundlagen-pflege/">Weiter zu den Grundlagen Pflege →</a></p>
+</div>
+</body>
+</html>
