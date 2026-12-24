@@ -32,6 +32,10 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 
 - Anrede (Barbara, 20.12.2026): Lernspiele duzen bewusst. Einzelne Prototypen bekommen einen du/Sie-Schalter (zuerst „Ein Satz, vier Bedeutungen“: Wörterbuch MAP im letzten Script, Dialoge in .bub und Antwortsätze in .opts bleiben unverändert). Berufliche Texte (LinkedIn, Beiträge) siezen. Klare Sprache heißt nicht duzen.
 
+## Wie die Website wächst (Barbara, 24.12.2026)
+- „Mein GitHub wächst mit mir“: Barbaras Theorien und Erkenntnisse werden zu **Spielen und Handreichungen** verarbeitet. Keine Rohdateien, Notizen oder Studienunterlagen ins Repository.
+- Prüfungsarbeiten (A1, A3, A4) und ihre Kerngedanken erst nach der Bewertung verarbeiten.
+
 ## Technik
 - Beim Einbinden oder Ändern eines Spiels `CHECKLISTE.md` abarbeiten.
 - `CITATION.cff` liegt im Hauptordner. Eine DOI wird erst nachgetragen, wenn sie vorhanden ist.
