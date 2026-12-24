@@ -73,15 +73,28 @@ label{font-weight:600;display:block;margin:12px 0 4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="../atelier.css">
-<style>.weg{grid-template-columns:repeat(3,minmax(0,1fr))}.weg a{color:inherit;text-decoration:none}.weg li{list-style:none}.tor.bald{opacity:.6;border-style:dashed}.tor.bald::before{background:#ddd}.weiter-station{margin:8px 0 30px}.weiter-station .knopf{display:inline-block;text-decoration:none}</style><style>.plan{display:block;width:100%;max-width:520px;margin:0 auto 18px;height:auto}
-.gelaende{fill:#f6efe6;stroke:#e8d8cb}.weg{fill:none;stroke:#e3cfc0;stroke-width:10;stroke-linecap:round}
-.eg{fill:#fff;stroke:#d47f97;stroke-width:2}.og{fill:#fbecef;stroke:#d47f97;stroke-width:1.5}
-.bald .og{fill:#f3f1ef;stroke:#cfc7c2;stroke-dasharray:4 3}.bald text{fill:#9a948f}
-.insel{fill:#eef3ea;stroke:#9fb89f;stroke-width:2}.klein{fill:#fff;stroke:#d4b07a;stroke-width:2}.eingang{fill:#c4677f}
-.plan text{text-anchor:middle;font-family:"Source Sans 3",system-ui,sans-serif}.dach{font:600 13px Literata,serif;fill:#2f3e36}
-.t2{font-size:13.5px;font-weight:600;fill:#3f5a45}.t3{font-size:12px;fill:#5b6660}.hell{fill:#fff}
-.plan a:hover rect,.plan a:hover ellipse,.plan a:focus rect,.plan a:focus ellipse{stroke-width:3.5}
-.plan a:focus{outline:none}.plan a:focus-visible rect,.plan a:focus-visible ellipse{stroke:#2f3e36;stroke-width:3.5}
+<style>.weg{grid-template-columns:repeat(3,minmax(0,1fr))}.weg a{color:inherit;text-decoration:none}.weg li{list-style:none}.tor.bald{opacity:.6;border-style:dashed}.tor.bald::before{background:#ddd}.weiter-station{margin:8px 0 30px}.weiter-station .knopf{display:inline-block;text-decoration:none}</style><style>.plan{display:block;width:100%;max-width:560px;margin:0 auto 18px;height:auto;filter:drop-shadow(0 14px 22px rgba(31,58,95,.14))}
+.weg{fill:none;stroke:#efe3d3;stroke-width:14;stroke-linecap:round}.spur{fill:none;stroke:#c9a45c;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.8}
+.eg{fill:url(#wand);stroke:#c9a45c;stroke-width:2}.og{fill:#fbf3f4;stroke:#c9a45c;stroke-width:1.5}
+.og.bald{fill:#f4f2ef;stroke:#cdc6bd;stroke-dasharray:4 3}.raum-bald text{fill:#9a948f}
+.insel{filter:url(#schatten);fill:#fbf5ea;stroke:#c9a45c;stroke-width:2}.klein{filter:url(#schatten);fill:url(#wand);stroke:#8fae94;stroke-width:2}.eingang{fill:#c4677f;stroke:#c9a45c;stroke-width:2;filter:url(#schatten)}
+.plan text{text-anchor:middle;font-family:"Source Sans 3",system-ui,sans-serif;pointer-events:none}.dach{font:600 12px Literata,serif;fill:#24382c}
+#h-bau .dach,#h-pfl .dach{fill:#24382c}
+.t2{font-size:13px;font-weight:600;fill:#24382c}.t3{font-size:11.5px;fill:#4f5c66}.hell{fill:#fff}
+.wolke{fill:#fff;opacity:.85}.welle path{fill:none;stroke:#fff;stroke-width:1.5;opacity:.7}.baum circle{fill:#8fae94;filter:url(#schatten)}
+.raum{cursor:pointer}.raum rect,.raum ellipse{transition:transform .25s ease,stroke-width .2s;transform-box:fill-box;transform-origin:center}
+.raum:hover rect,.raum:hover ellipse,.raum:focus-visible rect,.raum:focus-visible ellipse{transform:scale(1.05);stroke-width:3}
+.raum:focus{outline:none}.raum:focus-visible rect,.raum:focus-visible ellipse{stroke:#1f3a5f}
+@media (prefers-reduced-motion:no-preference){
+.w1{animation:zieh 26s linear infinite}.w2{animation:zieh 34s linear infinite reverse}
+@keyframes zieh{0%{transform:translateX(-30px)}50%{transform:translateX(60px)}100%{transform:translateX(-30px)}}
+.welle{animation:wiegen 4s ease-in-out infinite}@keyframes wiegen{50%{transform:translateX(8px)}}
+.baum circle{transform-box:fill-box;transform-origin:bottom;animation:wiegen2 5s ease-in-out infinite}@keyframes wiegen2{50%{transform:rotate(4deg)}}
+.eingang{animation:puls 2.6s ease-in-out infinite}@keyframes puls{50%{stroke-width:5}}
+.spur{animation:laufen 3s linear infinite}@keyframes laufen{to{stroke-dashoffset:-22}}
+.haus{animation:auf .7s ease-out both}#h-bau{animation-delay:.1s}#h-pfl{animation-delay:.25s}#h-dig{animation-delay:.4s}
+@keyframes auf{from{opacity:0;transform:translateY(12px)}}}
+@media (prefers-reduced-motion:reduce){.wanderer{display:none}}
 .liste{columns:2;gap:24px;font-size:16px}.liste li{margin:0 0 6px}@media(max-width:560px){.liste{columns:1}}</style></head>
 <body>
 <p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
@@ -93,32 +106,51 @@ label{font-weight:600;display:block;margin:12px 0 4px}
 <p class="lead">Tipp auf einen Ort. Wer neu ist, fängt am Eingang an. In jedem Haus liegen unten die Grundlagen. Oben geht es ein Stück weiter, aber auch dort bleibt es bei Grundlagen.</p>
 </div>
 <svg class="plan" viewBox="0 0 360 640" role="group" aria-label="Geländeplan zum Anklicken">
-<rect x="0" y="0" width="360" height="640" rx="24" class="gelaende"/>
-<path d="M180 630 L180 560 M180 560 C 90 540, 90 520, 85 470 M180 560 L180 470 M180 560 C 270 540, 270 520, 275 470" class="weg"/>
-<path d="M85 300 L85 260 M275 300 L275 260 M180 300 C 180 250, 180 240, 180 230" class="weg"/>
-<g class="haus">
-<polygon points="4,370 85,330 166,370" fill="#e7a9b9"/>
-<text x="85" y="361" class="dach">Grundlagen Bau</text>
-<g class="bald"><rect x="10" y="370" width="150" height="46" rx="6" class="og"/><text x="85" y="390" class="t2">1. Stock</text><text x="85" y="407" class="t3">weiterführend, bald</text></g>
-<a href="../grundlagen-bau/"><rect x="10" y="416" width="150" height="52" rx="6" class="eg"/><text x="85" y="437" class="t2">Erdgeschoss</text><text x="85" y="455" class="t3">Ecke und Wand</text></a>
+<defs><clipPath id="rand"><rect x="4" y="4" width="352" height="632" rx="24"/></clipPath>
+<radialGradient id="wiese" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#f7f4ec"/><stop offset=".55" stop-color="#e9efe4"/><stop offset="1" stop-color="#d4e0d2"/></radialGradient><filter id="schatten" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#2f3e36" flood-opacity=".22"/></filter><linearGradient id="d-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c3cd"/><stop offset="1" stop-color="#d48a9c"/></linearGradient><linearGradient id="d-sage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5cdb8"/><stop offset="1" stop-color="#7f9e85"/></linearGradient><linearGradient id="d-blau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb6cc"/><stop offset="1" stop-color="#5f7d9c"/></linearGradient><linearGradient id="wand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ece3"/></linearGradient>
+<linearGradient id="wasser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e4ea"/><stop offset=".6" stop-color="#b9cfd9"/><stop offset="1" stop-color="#a7c1cd"/></linearGradient>
+<path id="pfad" d="M180 612 C180 585 180 570 180 556 C180 420 180 300 180 214"/>
+<path id="pfad2" d="M180 612 C180 585 180 570 180 556 C 130 548 85 540 80 478"/>
+<path id="pfad3" d="M180 612 C180 585 180 570 180 556 C 230 548 275 540 280 478"/>
+</defs>
+<rect x="2" y="2" width="356" height="636" rx="26" fill="url(#wiese)" stroke="#1f3a5f" stroke-width="4"/><rect x="9" y="9" width="342" height="622" rx="20" fill="none" stroke="#c9a45c" stroke-width="1.6"/>
+<g class="wolke w1"><ellipse cx="60" cy="24" rx="26" ry="9"/><ellipse cx="78" cy="19" rx="16" ry="9"/></g>
+<g class="wolke w2"><ellipse cx="280" cy="36" rx="22" ry="8"/><ellipse cx="294" cy="31" rx="13" ry="8"/></g>
+<path clip-path="url(#rand)" d="M0 250 C 60 228 120 262 180 246 C 240 230 300 262 360 244 L360 300 C 300 316 240 286 180 302 C 120 318 60 290 0 306 Z" fill="url(#wasser)"/>
+<g class="welle"><path d="M20 276 q10 -5 20 0 t20 0" /><path d="M300 280 q10 -5 20 0 t20 0"/><path d="M150 286 q10 -5 20 0 t20 0"/></g>
+<path d="M180 612 C180 585 180 570 180 556 C 130 548 85 540 80 478 M180 556 C 230 548 275 540 280 478 M180 556 C180 420 180 300 180 214" class="weg"/>
+<path d="M180 612 C180 585 180 570 180 556 C 130 548 85 540 80 478 M180 556 C 230 548 275 540 280 478 M180 556 C180 420 180 300 180 214" class="spur"/>
+<g class="bruecke"><path d="M160 300 C 165 240 195 240 200 300 Z" fill="#efe3d3"/><path d="M160 236 L160 304 M200 236 L200 304" stroke="#c9a45c" stroke-width="3"/><path d="M160 248 L200 248 M160 266 L200 266 M160 284 L200 284" stroke="#c9a45c" stroke-width="1.2" opacity=".7"/><rect x="164" y="236" width="32" height="68" fill="#efe3d3" opacity=".95"/><path d="M164 236 L164 304 M196 236 L196 304" stroke="#c9a45c" stroke-width="2.5"/></g>
+<a href="../landkarte/" class="raum"><ellipse cx="64" cy="270" rx="46" ry="22" class="insel"/><text x="64" y="268" class="t2">Ideengarten</text><text x="64" y="282" class="t3">Inseln</text></a>
+<a href="../einstieg/theorien/" class="raum"><ellipse cx="294" cy="272" rx="52" ry="22" class="insel"/><text x="294" y="269" class="t2">Wer hat sich</text><text x="294" y="283" class="t3">das ausgedacht?</text></a>
+<g class="baum"><g><rect x="26" y="158" width="4" height="12" fill="#a88b6a"/><circle cx="28" cy="150" r="12"/></g><g><rect x="330" y="148" width="4" height="12" fill="#a88b6a"/><circle cx="332" cy="140" r="13"/></g><g><rect x="328" y="204" width="4" height="12" fill="#a88b6a"/><circle cx="330" cy="196" r="9"/></g></g>
+<g filter="url(#schatten)" class="haus" id="h-dig">
+<polygon points="88,98 180,52 272,98" fill="url(#d-blau)" stroke="#c9a45c" stroke-width="2"/>
+<text x="180" y="89" class="dach">Grundlagen Digitales</text>
+<a href="../lernen-am-optimum-digitale-bildung.html" class="raum"><rect x="110" y="96" width="140" height="44" class="og"/><text x="180" y="115" class="t2">1. Stock</text><text x="180" y="131" class="t3">Lernpfad in vier Teilen</text></a>
+<a href="../fachuebergreifend/" class="raum"><rect x="110" y="140" width="140" height="50" class="eg"/><text x="180" y="160" class="t2">Erdgeschoss</text><text x="180" y="177" class="t3">für alle Fächer</text></a>
+<rect x="170" y="190" width="20" height="8" fill="#c9a45c" opacity=".7"/>
 </g>
-<g class="haus">
-<polygon points="194,370 275,330 356,370" fill="#d4b07a"/>
-<text x="275" y="361" class="dach">Grundlagen Pflege</text>
-<g class="bald"><rect x="200" y="370" width="150" height="46" rx="6" class="og"/><text x="275" y="390" class="t2">1. Stock</text><text x="275" y="407" class="t3">weiterführend, bald</text></g>
-<a href="../grundlagen-pflege/"><rect x="200" y="416" width="150" height="52" rx="6" class="eg"/><text x="275" y="437" class="t2">Erdgeschoss</text><text x="275" y="455" class="t3">Fälle und Begegnungen</text></a>
-</g>
-<g class="haus">
-<polygon points="99,60 180,20 261,60" fill="#9fb89f"/>
-<text x="180" y="51" class="dach">Grundlagen Digitales</text>
-<a href="../lernen-am-optimum-digitale-bildung.html"><rect x="105" y="60" width="150" height="46" rx="6" class="og"/><text x="180" y="80" class="t2">1. Stock</text><text x="180" y="97" class="t3">Lernpfad in vier Teilen</text></a>
-<a href="../fachuebergreifend/"><rect x="105" y="106" width="150" height="52" rx="6" class="eg"/><text x="180" y="127" class="t2">Erdgeschoss</text><text x="180" y="145" class="t3">für alle Fächer</text></a>
-</g>
-<a href="../landkarte/"><ellipse cx="62" cy="230" rx="54" ry="34" class="insel"/><text x="62" y="226" class="t2">Ideengarten</text><text x="62" y="243" class="t3">Inseln</text></a>
-<a href="../einstieg/theorien/"><ellipse cx="298" cy="230" rx="56" ry="34" class="insel"/><text x="298" y="226" class="t2">Wer hat sich</text><text x="298" y="243" class="t3">das ausgedacht?</text></a>
-<a href="../didaktische-werkstatt/bibliothek/"><rect x="16" y="535" width="104" height="44" rx="10" class="klein"/><text x="68" y="562" class="t2">Bibliothek</text></a>
-<a href="../material/"><rect x="240" y="535" width="104" height="44" rx="10" class="klein"/><text x="292" y="562" class="t2">Zum Mitnehmen</text></a>
-<a href="../einstieg/"><rect x="120" y="588" width="120" height="44" rx="22" class="eingang"/><text x="180" y="615" class="t2 hell">Eingang</text></a>
+<g transform="translate(10 0)"><g filter="url(#schatten)" class="haus" id="h-bau">
+<polygon points="-4,370 80,324 164,370" fill="url(#d-rose)" stroke="#c9a45c" stroke-width="2"/>
+<text x="80" y="361" class="dach">Grundlagen Bau</text>
+<g class="raum-bald"><rect x="10" y="368" width="140" height="44" class="og bald"/><text x="80" y="387" class="t2">1. Stock</text><text x="80" y="403" class="t3">weiterführend, bald</text></g>
+<a href="../grundlagen-bau/" class="raum"><rect x="10" y="412" width="140" height="50" class="eg"/><text x="80" y="432" class="t2">Erdgeschoss</text><text x="80" y="449" class="t3">Ecke und Wand</text></a>
+<rect x="70" y="462" width="20" height="8" fill="#c9a45c" opacity=".7"/>
+</g></g>
+<g transform="translate(-10 0)"><g filter="url(#schatten)" class="haus" id="h-pfl">
+<polygon points="196,370 280,324 364,370" fill="url(#d-sage)" stroke="#c9a45c" stroke-width="2"/>
+<text x="280" y="361" class="dach">Grundlagen Pflege</text>
+<g class="raum-bald"><rect x="210" y="368" width="140" height="44" class="og bald"/><text x="280" y="387" class="t2">1. Stock</text><text x="280" y="403" class="t3">weiterführend, bald</text></g>
+<a href="../grundlagen-pflege/" class="raum"><rect x="210" y="412" width="140" height="50" class="eg"/><text x="280" y="432" class="t2">Erdgeschoss</text><text x="280" y="449" class="t3">Fälle und Begegnungen</text></a>
+<rect x="270" y="462" width="20" height="8" fill="#c9a45c" opacity=".7"/>
+</g></g>
+<a href="../didaktische-werkstatt/bibliothek/" class="raum"><rect x="14" y="540" width="100" height="40" rx="10" class="klein"/><text x="64" y="565" class="t2">Bibliothek</text></a>
+<a href="../material/" class="raum"><rect x="246" y="540" width="100" height="40" rx="10" class="klein"/><text x="296" y="565" class="t2">Zum Mitnehmen</text></a>
+<a href="../einstieg/" class="raum eingang-a"><rect x="122" y="592" width="116" height="38" rx="19" class="eingang"/><text x="180" y="616" class="t2 hell">Eingang</text></a>
+<g class="wanderer"><circle r="6" fill="#c9a45c" stroke="#fff" stroke-width="2"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#pfad"/></animateMotion></circle></g>
+<g class="wanderer"><circle r="5" fill="#e3a6b4" stroke="#fff" stroke-width="2"><animateMotion dur="7s" begin="2s" repeatCount="indefinite"><mpath href="#pfad2"/></animateMotion></circle></g>
+<g class="wanderer"><circle r="5" fill="#8fae94" stroke="#fff" stroke-width="2"><animateMotion dur="8s" begin="4s" repeatCount="indefinite"><mpath href="#pfad3"/></animateMotion></circle></g>
 </svg>
 <h2>Alle Orte als Liste</h2>
 <ul class="liste">
@@ -133,6 +165,6 @@ label{font-weight:600;display:block;margin:12px 0 4px}
 <li><a href="../material/">Zum Mitnehmen</a></li>
 </ul>
 </div>
-<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="../" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="../bilder/barbara-figur.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
+<style>.bmm-figur{position:fixed;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:30;display:block;line-height:0}@media(min-width:641px){body{padding-bottom:210px}}.bmm-figur img{height:132px;width:auto;filter:drop-shadow(0 5px 8px #0004);transition:transform .2s}.bmm-figur{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bmm-figur:active img{transform:scale(.94)}.bmm-figur:focus-visible{outline:3px solid #b04e6b;outline-offset:4px;border-radius:12px}.bmm-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.bmm-figur img.bmm-plus{display:block;height:58px;width:58px;filter:drop-shadow(0 3px 6px #0004)}@media(prefers-reduced-motion:no-preference){.bmm-plus{animation:bmm-hop 4s ease-in-out 1s infinite}@keyframes bmm-hop{0%,78%,100%{transform:none}84%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}.bmm-figur:hover .bmm-plus,.bmm-figur:focus-visible .bmm-plus{animation:bmm-hop-now .5s ease-out}@keyframes bmm-hop-now{40%{transform:translateY(-14px)}100%{transform:none}}}@media(max-width:640px){.bmm-figur{position:static;display:flex;justify-content:flex-end;padding:12px 16px 20px}.bmm-figur img{height:104px}}@media print{.bmm-figur{display:none}}</style><a class="bmm-figur" href="../" aria-label="Barbara – zur Startseite"><span class="bmm-box"><img src="../bilder/barbara-weihnacht.webp" alt=""><img class="bmm-plus" src="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" alt=""></span></a>
 </body>
 </html>
