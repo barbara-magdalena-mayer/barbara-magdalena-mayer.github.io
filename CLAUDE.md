@@ -44,3 +44,6 @@ Gilt für jede KI, die hier arbeitet. Änderungen nur auf ausdrücklichen Auftra
 ## Startseite und Online-Stellen (Barbara, 24.12.2026)
 - Erst fragen, dann online stellen: Änderungen nur lokal bauen, Vorschau zeigen, erst nach Barbaras Ja mergen.
 - Die Startseite stellt Barbara nicht vor. Der Leser muss nicht wissen, wer sie ist und warum sie das macht. Die Seite nimmt jemanden ohne Vorwissen an die Hand und fängt klein an. Pitch und Profiltexte gehören nach Über mich, LinkedIn und Instagram, nicht auf die Startseite.
+
+## Weihnachtsfigur (24.12.2026)
+- Bis Januar zeigt die Figur das runde Weihnachtsporträt bilder/barbara-weihnacht.webp. Zurück: in allen HTML-Dateien barbara-weihnacht.webp durch barbara-figur.webp ersetzen (nach Barbaras Ja).
