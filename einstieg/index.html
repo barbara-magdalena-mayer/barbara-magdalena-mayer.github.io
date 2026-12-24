@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Einstieg: Wie fange ich an, etwas Neues zu lernen? Vier Schritte zum Mitmachen – Überblick, Anknüpfen, Gerüst, Weiterfragen.">
 <title>Einstieg · Wie fange ich an? · Barbara Magdalena Mayer</title>
-<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}</style>
+<style>.bmm-probe{box-sizing:border-box;width:100%;background:#24382c;color:#fff;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;text-align:center;padding:8px 16px;margin:0}.optima{display:none;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.optima p{margin:0;background:#fff;border:1px solid #ecd3da;border-top:3px solid #d4b07a;border-radius:14px;padding:10px 13px;font-size:15.5px;line-height:1.45;color:#3d4a43}.optima b{display:block;color:#b8576f;font-size:15px;margin-bottom:3px}.geloest .optima{display:grid}@media(max-width:560px){.geloest .optima{grid-template-columns:1fr}}
+.woerter{margin:8px 0 14px}.woerter dt{font-weight:700;color:#b8576f;margin-top:8px}.woerter dd{margin:2px 0 0}.weiter-wand{margin:14px 0}.weiter-wand .knopf{display:inline-block;text-decoration:none}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="icon" href="https://barbara-magdalena-mayer.github.io/bilder/logo/barmagmay.svg" type="image/svg+xml">
@@ -75,16 +77,16 @@ label{font-weight:600;display:block;margin:12px 0 4px}
 <body>
 <p class="bmm-probe" role="note"><b>Arbeitsprobe.</b> Ein vereinfachtes Modell, um zu verstehen und Einblick zu bekommen. Es zeigt, was möglich ist. Keine Beratung, kein fertiges Produkt.</p>
 <div class="wrap">
-<p class="zurueck"><a href="../">← Zur Startseite</a></p>
+<p class="zurueck"><a href="../grundlagen-bau/">← Zu den Grundlagen Bau</a></p>
 <div class="atelier-kopf">
 <p class="schriftzug">Einstieg</p>
 <h1>Wie fange ich an, etwas Neues zu lernen?</h1>
-<p class="lead">Hier darfst du einfach anfangen. Niemand erwartet, dass du schon etwas weißt. Fragen sind willkommen, Fehler auch. So, wie es gute Eltern einem Kind erklären würden: ehrlich, in Ruhe und Schritt für Schritt.</p>
+<p class="lead">Hier darfst du einfach anfangen. Das Beispiel kommt aus dem Bauen, aber vom Bauen musst du nichts wissen. Niemand erwartet, dass du schon etwas weißt. Fragen sind willkommen, Fehler auch. So, wie es gute Eltern einem Kind erklären würden: ehrlich, in Ruhe und Schritt für Schritt.</p>
 </div>
 
 <div class="zwei">
 <a class="tor" href="#spiel"><b>Wie fange ich an zu lernen?</b><span>Ein kleines Spiel in vier Schritten, mit einem Text über Schimmel in der Zimmerecke.</span></a>
-<a class="tor" href="theorien/"><b>Wer hat sich das ausgedacht?</b><span>Die Ideen hinter meinen Lernorten, freundlich erklärt und nach Jahren geordnet.</span></a>
+<a class="tor" href="theorien/"><b>Wer hat sich das ausgedacht?</b><span>Die Ideen hinter diesen Lernorten, freundlich erklärt und nach Jahren geordnet.</span></a>
 </div>
 
 <details class="lehr" id="spiel">
@@ -140,7 +142,8 @@ const S=[
  </div><div id="r1"></div>
  <label for="f1">Welche Frage hast du selbst an den Text? Jede Frage ist erlaubt.</label>
  <textarea id="f1" placeholder="Zum Beispiel: Warum gerade in der Ecke?"></textarea>
- <p class="theorie">Gucken ist der erste Schritt, nicht der letzte. Wer weiß, wo was steht, und eine eigene Frage hat, liest danach leichter. <i>Die Idee stammt von Francis P. Robinson (1946).</i></p>`,
+ <p class="theorie">Gucken ist der erste Schritt, nicht der letzte. Wer weiß, wo was steht, und eine eigene Frage hat, liest danach leichter. <i>Die Idee stammt von Francis P. Robinson (1946).</i></p>
+ <div class="optima"><p><b>Über dein Lernen</b>Erst gucken, dann eine eigene Frage stellen. Das hilft dir bei jedem neuen Text.</p><p><b>Über die Sache</b>Neues Wort: <i>Luftfeuchte</i>. Luft trägt Wasser, das man nicht sieht. Beim Atmen, Kochen und Duschen kommt immer mehr dazu.</p></div>`,
  bind:(el,ok)=>{let v=null;el.querySelector("#w1").onclick=e=>{const b=e.target.closest("button");if(!b)return;v=b.dataset.v;el.querySelectorAll("#w1 button").forEach(x=>{x.setAttribute("aria-pressed",x===b);x.classList.toggle("gut",x===b&&v==="b")});
   el.querySelector("#r1").innerHTML=v==="b"?`<div class="rueck">Genau. Die Überschriften verraten es: Luft, Kälte, Ecke, was hilft.</div>`:`<div class="rueck hm">Gute Überlegung. Schau noch einmal auf die Überschriften: Kommt dort Chemie oder eine Schimmelart vor?</div>`;check()};
   const check=()=>ok(v==="b"&&el.querySelector("#f1").value.trim().length>=5);el.querySelector("#f1").oninput=check;}},
@@ -155,7 +158,8 @@ const S=[
   <button type="button" data-v="3">Eine kalte Flasche aus dem Kühlschrank wird außen feucht.</button>
   <button type="button" data-v="4">Nichts davon.</button>
  </div><div id="r2"></div>
- <p class="theorie">Alle drei Beispiele zeigen dasselbe wie der Text: Warme, feuchte Luft trifft auf etwas Kaltes, und Wasser schlägt sich nieder. Die Zimmerecke ist die kalte Flasche. <i>Die Idee mit dem Haken stammt von David P. Ausubel (1960).</i></p>`,
+ <p class="theorie">Alle drei Beispiele zeigen dasselbe wie der Text: Warme, feuchte Luft trifft auf etwas Kaltes, und Wasser schlägt sich nieder. Die Zimmerecke ist die kalte Flasche. <i>Die Idee mit dem Haken stammt von David P. Ausubel (1960).</i></p>
+ <div class="optima"><p><b>Über dein Lernen</b>Du weißt schon mehr, als du denkst. Such im Alltag nach etwas, das du kennst.</p><p><b>Über die Sache</b>Neue Wörter: <i>Tauwasser</i> und <i>Taupunkt</i>. Trifft feuchte Luft auf eine kalte Fläche, wird aus dem unsichtbaren Wasser Tropfen: Tauwasser. Die Temperatur, bei der das passiert, heißt Taupunkt.</p></div>`,
  bind:(el,ok)=>{const sel=new Set();el.querySelector("#w2").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;
   if(v==="4"){sel.clear();sel.add("4")}else{sel.delete("4");sel.has(v)?sel.delete(v):sel.add(v)}
   el.querySelectorAll("#w2 button").forEach(x=>x.setAttribute("aria-pressed",sel.has(x.dataset.v)));
@@ -175,7 +179,8 @@ const S=[
  <label for="f3">Deine Erklärung</label>
  <textarea id="f3"></textarea>
  <div id="r3"></div>
- <p class="theorie">Hilfe ist gut. Noch besser ist zu merken, wann man sie nicht mehr braucht. <i>Die Idee vom Gerüst stammt von David Wood, Jerome S. Bruner und Gail Ross (1976).</i></p>`,
+ <p class="theorie">Hilfe ist gut. Noch besser ist zu merken, wann man sie nicht mehr braucht. <i>Die Idee vom Gerüst stammt von David Wood, Jerome S. Bruner und Gail Ross (1976).</i></p>
+ <div class="optima"><p><b>Über dein Lernen</b>Hilfe darfst du nehmen. Mit der Zeit brauchst du weniger davon.</p><p><b>Über die Sache</b>Neues Wort: <i>Wärmebrücke</i>. Das ist eine Stelle, an der mehr Wärme nach draußen geht als nebenan. Innen wird es dort kälter, und die Feuchte schlägt sich nieder. Man könnte an eine „Feuchtebrücke“ denken. Fachleute sagen Wärmebrücke, weil die Wärme die Ursache ist. Die Feuchte ist die Folge.</p></div>`,
  bind:(el,ok)=>{const H={2:`<div class="hilfe"><b>Lückensatz:</b> Die Ecke ist ______ als die übrige Wand, weil außen die Fläche ______ ist. Die warme Luft kühlt dort ab und kann das ______ nicht mehr halten.</div>`,
   1:`<div class="hilfe"><b>Satzanfänge:</b> Die Ecke ist … · Deshalb … · Dann …</div>`,0:""};
   let g=0,used=new Set([0]);const show=()=>{el.querySelector("#h3").innerHTML=H[g]};
@@ -194,7 +199,8 @@ const S=[
   <button type="button" data-v="daemm" data-f="1">Dass auch Heizen und Dämmen helfen, nicht nur Lüften.</button>
   <button type="button" data-v="chem" data-f="0">Welches Mittel man gegen Schimmel kaufen sollte.</button>
  </div><div id="r4"></div>
- <p class="theorie">Die Zusammenfassung ist nicht falsch, aber halb. Wer bei ihr stehen bleibt, glaubt, er habe es verstanden, und lüftet vielleicht, während der Schrank weiter vor der kalten Ecke steht. Deshalb: weiterfragen, im Text nachsehen, selbst prüfen. <i>Dass Halbverstandenes gefährlicher ist als Nichtwissen, schrieb Theodor W. Adorno (1959).</i></p>`,
+ <p class="theorie">Die Zusammenfassung ist nicht falsch, aber halb. Wer bei ihr stehen bleibt, glaubt, er habe es verstanden, und lüftet vielleicht, während der Schrank weiter vor der kalten Ecke steht. Deshalb: weiterfragen, im Text nachsehen, selbst prüfen. <i>Dass Halbverstandenes gefährlicher ist als Nichtwissen, schrieb Theodor W. Adorno (1959).</i></p>
+ <div class="optima"><p><b>Über dein Lernen</b>Eine Antwort, die gut klingt, ist noch nicht ganz. Prüf sie, bevor du ihr glaubst.</p><p><b>Über die Sache</b>Neue Wörter: <i>Dämmung</i> und <i>U-Wert</i>. Dämmung bremst die Wärme auf dem Weg nach draußen. Der U-Wert sagt, wie viel Wärme durch eine Wand geht: Je kleiner er ist, desto besser hält die Wand warm. Lüften allein reicht deshalb nicht.</p></div>`,
  bind:(el,ok)=>{const sel=new Set();el.querySelector("#w4").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);
   el.querySelectorAll("#w4 button").forEach(x=>x.setAttribute("aria-pressed",sel.has(x.dataset.v)));
   const richtig=["ecke","moebel","daemm"],alle=richtig.every(r=>sel.has(r)),falsch=sel.has("chem");
@@ -203,13 +209,16 @@ const S=[
 ];
 let i=0;const st=document.getElementById("station"),weg=document.querySelectorAll("#weg li");
 function zeige(){weg.forEach((li,k)=>{li.className=k<i?"fertig":k===i?"jetzt":"";li.setAttribute("aria-current",k===i?"step":"false")});
- const s=S[i];st.innerHTML=`<h2>${s.titel}</h2><p class="wer">${s.wer}</p>${s.render()}<div class="leiste">${i>0?'<button type="button" class="zweit" id="zur">← Zurück</button>':""}<button type="button" class="knopf" id="vor" disabled>${i<S.length-1?"Weiter →":"Fertig"}</button></div>`;
- const vor=st.querySelector("#vor");s.bind(st,v=>{vor.disabled=!v});
+ const s=S[i];st.classList.remove("geloest");st.innerHTML=`<h2>${s.titel}</h2><p class="wer">${s.wer}</p>${s.render()}<div class="leiste">${i>0?'<button type="button" class="zweit" id="zur">← Zurück</button>':""}<button type="button" class="knopf" id="vor" disabled>${i<S.length-1?"Weiter →":"Fertig"}</button></div>`;
+ const vor=st.querySelector("#vor");s.bind(st,v=>{vor.disabled=!v;if(v)st.classList.add("geloest")});
  vor.onclick=()=>{if(i<S.length-1){i++;zeige();st.scrollIntoView({block:"start"})}else ende()};
  const z=st.querySelector("#zur");if(z)z.onclick=()=>{i--;zeige();st.scrollIntoView({block:"start"})};}
 function ende(){weg.forEach(li=>li.className="fertig");st.innerHTML=`<h2>Das war der Einstieg</h2>
  <p>Du hast einen neuen Text in vier Schritten erschlossen:</p>
  <ol><li><b>Erst mal gucken:</b> Überschriften, Anfang und Bild, dann eine eigene Frage.</li><li><b>Kenn ich das schon?</b> Was kenne ich, das so ähnlich ist?</li><li><b>Mit Stützrädern üben:</b> so viel Hilfe wie nötig, so wenig wie möglich.</li><li><b>Nachfragen:</b> Eine glatte Zusammenfassung ist noch kein Verstehen.</li></ol>
+ <h3>Deine neuen Wörter aus dem Bauen</h3>
+ <dl class="woerter"><dt>Luftfeuchte</dt><dd>Wasser, das unsichtbar in der Luft ist.</dd><dt>Tauwasser und Taupunkt</dt><dd>Aus feuchter Luft werden an kalten Flächen Tropfen. Der Taupunkt ist die Temperatur, ab der das passiert.</dd><dt>Wärmebrücke</dt><dd>Eine Stelle, an der mehr Wärme nach draußen geht. Innen ist es dort kälter.</dd><dt>Dämmung</dt><dd>Bremst die Wärme auf dem Weg nach draußen.</dd><dt>U-Wert</dt><dd>Sagt, wie viel Wärme durch eine Wand geht. Klein ist gut.</dd></dl>
+ <p class="weiter-wand"><a class="knopf" href="../bauphysik-u-wert/">Weiter zur Wand: Der U-Wert einer Außenwand →</a></p>
  <p>Diese vier Schritte passen auf jeden neuen Text, auch in deinem Beruf. Und wenn du dabei mal danebenliegst: Genau so lernt man.</p>`;
  if(window.spielEnde)spielEnde("#spielende",{titel:"Du bist fertig.",text:"Beginne neu mit weniger Hilfe oder geh zurück zu den Arbeitsproben.",neu:()=>{i=0;document.getElementById("spielende").innerHTML="";zeige();window.scrollTo(0,0)}});}
 zeige();
